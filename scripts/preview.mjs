@@ -40,6 +40,15 @@ for (const f of walk(DIST)) {
       let r = posix.relative(fromDir, file) || posix.basename(file);
       return `${attr}="${r}${hash}"`;
     });
+    // Images in inline styles (the logos, drawn with a CSS mask): Chrome blocks mask images on file:// pages,
+    // so the preview embeds them as data URLs. The real site keeps normal files.
+    const MIME = { svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp' };
+    html = html.replace(/url\('(\/[^'"]+)'\)/g, (_, url) => {
+      const file = join(DIST, url.slice(1).split('?')[0]);
+      const mime = MIME[file.split('.').pop().toLowerCase()];
+      if (mime && isFile(file)) return `url('data:${mime};base64,${readFileSync(file).toString('base64')}')`;
+      return `url('${posix.relative(fromDir, url.slice(1)) || url.slice(1)}')`;
+    });
     html = html.replace('<body>', '<body data-preview>');
     writeFileSync(dest, html);
   } else if (rel === 'site.css') {

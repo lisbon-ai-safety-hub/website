@@ -1,8 +1,9 @@
 // One function per page. Each returns { title, description, body } for the layout.
+import { readFileSync } from 'node:fs';
 import { esc, inline, markdown } from '../lib/html.mjs';
 import {
   button, tag, sectionTitle, mosaic, panel, newsletterPanel, subscribeForm, mailto,
-  eventRow, nextBar, programmeCards, initials, resolveHref, linkAttrs, dateParts, go, eventEnd, orgLink, venueOf,
+  eventRow, nextBar, programmeCards, initials, resolveHref, linkAttrs, dateParts, go, eventEnd, orgLink, venueOf, icon, crow,
 } from './components.mjs';
 
 const pad = (n) => String(n).padStart(2, '0');
@@ -54,12 +55,63 @@ function eventList(ctx, events, id, limit = 0) {
   </div>${empty(false)}`;
 }
 
-/** Name, role and a small round photo (advisors, volunteers). */
-function personLine(p, text, style = '') {
-  const img = p.photo
-    ? `<img class="avatar avatar--sm" src="${esc(p.photo)}" alt="" width="56" height="56" loading="lazy">`
-    : `<span class="avatar avatar--sm" aria-hidden="true">${esc(initials(p.name))}</span>`;
-  return `<div class="list-line person-line"${style ? ` style="${style}"` : ''}>${img}<span class="person-line__text"><span style="font-weight: 700">${esc(p.name)}</span><span class="muted small">${esc(text)}</span></span></div>`;
+/** Organisation in the logo wall: the logo in the site colour (CSS mask), or the name when there is no logo.
+ *  A tag names the role when it is not "affiliate" (for example "Sponsored by"). */
+/** Width and height for a logo so all logos carry the same visual weight: same area, whatever their shape.
+ *  Reads the proportions from the file (PNG header or SVG viewBox). */
+function logoSize(path, area = 6000, maxWidth = 210) {
+  let r = 3;
+  try {
+    const buf = readFileSync(new URL(`../static${path}`, import.meta.url));
+    if (path.endsWith('.png')) r = buf.readUInt32BE(16) / buf.readUInt32BE(20);
+    else {
+      const m = buf.toString('utf8', 0, 4000).match(/viewBox="[-\d.]+[ ,]+[-\d.]+[ ,]+([\d.]+)[ ,]+([\d.]+)"/);
+      if (m) r = Number(m[1]) / Number(m[2]);
+    }
+  } catch { /* keep the default shape */ }
+  const w = Math.min(Math.sqrt(area * r), maxWidth);
+  return { w: Math.round(w), h: Math.round(w / r) };
+}
+
+// Featured (sponsors): a dark tile like the crow tile, with a green triangle in the corner.
+function logoCell(o, tag = '', featured = false) {
+  const size = o.logo ? logoSize(o.logo) : null;
+  const mark = o.logo
+    ? `<span class="logo-cell__mark" style="--logo: url('${esc(o.logo)}'); --w: ${size.w}px; --h: ${size.h}px"></span><span class="visually-hidden">${esc(o.name)}</span>`
+    : `<span class="logo-cell__name">${esc(o.name)}</span>`;
+  return `<li><a class="logo-cell${featured ? ' logo-cell--featured' : ''}" href="${esc(o.url)}" rel="noopener">${tag ? `<span class="logo-cell__tag">${esc(tag)}</span>` : ''}${mark}<span class="logo-cell__arrow" aria-hidden="true">↗</span></a></li>`;
+}
+
+/** The triangle's corner comes from the person's name: it looks random but stays the same on every page. */
+const CORNERS = ['tl', 'tr', 'br', 'bl'];
+function cornerOf(name) {
+  let h = (2166136261 ^ 22) >>> 0; // FNV-1a hash; seed 22 gives no repeated corner side by side for the current people
+  for (const ch of name) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619) >>> 0; }
+  return CORNERS[(h >>> 16) % 4];
+}
+
+/** Square photo with a mosaic triangle in one corner. The colour rotates: sage, green, ink.
+ *  Small photos use sage and green only, because a small dark triangle disappears on dark photos. */
+const TRIANGLES = ['sage', 'accent', 'ink'];
+function portrait(p, i, sm = false) {
+  const size = sm ? 72 : 400;
+  const colour = sm ? TRIANGLES[i % 2] : TRIANGLES[i % TRIANGLES.length];
+  const inner = p.photo
+    ? `<img src="${esc(p.photo)}" alt="" width="${size}" height="${size}" loading="lazy">`
+    : `<span aria-hidden="true">${esc(initials(p.name))}</span>`;
+  return `<span class="portrait portrait--${colour} portrait--${cornerOf(p.name)}${sm ? ' portrait--sm' : ''}">${inner}</span>`;
+}
+
+/** Advisor or volunteer: small square photo, name and one line, aligned at the top. */
+function personLine(p, text, i) {
+  return `<li class="person-line">${portrait(p, i, true)}<span class="person-line__text"><span class="person-line__name">${esc(p.name)}</span><span class="muted small">${esc(text)}</span></span></li>`;
+}
+
+/** Team member: large square photo, name, role, one line and LinkedIn. */
+function member(m, lang, i) {
+  const t = m[lang];
+  const link = m.linkedin ? `<a class="member__link" href="${esc(m.linkedin)}" rel="noopener">LinkedIn<span class="visually-hidden">: ${esc(m.name)}</span> <span aria-hidden="true">↗</span></a>` : '';
+  return `<li class="member">${portrait(m, i)}<div class="member__text"><h3 class="title title--sm">${esc(m.name)}</h3><span class="member__role">${esc(t.role)}</span><p class="muted small">${esc(t.text)}</p>${link}</div></li>`;
 }
 
 // ------------------------------------------------------------------ Home
@@ -133,7 +185,7 @@ ${ctx.data.people.photos.items.length ? `<section class="wrap section" aria-hidd
 <section class="wrap section section--tight-bottom" aria-labelledby="advisors">
   <div class="stack" style="gap: 24px">
     <div class="section-head">${sectionTitle({ label: ctx.page('paths').advisors.label, title: ctx.page('paths').advisors.title, id: 'advisors' })}<a class="link-arrow" href="${ctx.href('about')}#team">${esc(ctx.page('paths').advisors.link)}</a></div>
-    <div class="row row--narrow" style="gap: 0 32px">${ctx.data.people.advisors.map((a) => personLine(a, a[ctx.lang], 'flex: 1 1 300px')).join('')}</div>
+    <ul class="people-grid">${ctx.data.people.advisors.map((a, i) => personLine(a, a[ctx.lang], i)).join('')}</ul>
   </div>
 </section>
 
@@ -235,20 +287,31 @@ ${hero(ctx, {
 export function events(ctx) {
   const c = ctx.page('events');
   const up = upcoming(ctx);
-  const next = up[0];
   const cats = ctx.t.events.categories;
-  const card = (ev, hidden) => {
+  const t = ctx.t.events;
+  // Hero: a carousel with every event, oldest first. It opens on the next event (see SCRIPT in layout.mjs).
+  const all = [...ctx.data.events.events].sort((a, b) => eventEnd(a) - eventEnd(b));
+  const nextIndex = all.findIndex((ev) => eventEnd(ev) > ctx.now);
+  const slide = (ev, i) => {
     const p = dateParts(ctx.lang, ev.date);
     const h = resolveHref(ctx, ev.url);
-    return `<a class="next-card" href="${esc(h)}"${linkAttrs(h)} data-next-item data-end="${eventEnd(ev)}"${hidden ? ' hidden' : ''}>
-      <span class="label">${esc(ctx.t.events.nextUp)}</span>
+    const state = eventEnd(ev) <= ctx.now ? 'past' : i === nextIndex ? 'next' : 'later';
+    return `<div class="ev-slide" data-slide data-state="${state}" data-end="${eventEnd(ev)}" role="group" aria-roledescription="slide">
+      <span class="label"><span data-when="next">${esc(t.nextUp)}</span><span data-when="later">${esc(t.later)}</span><span data-when="past">${esc(t.pastEvent)}</span></span>
       <span style="display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap"><span class="next-card__day">${p.day}</span><span class="next-card__when">${esc(p.month)} · ${esc(p.weekday)} ${esc(ev.time || '')}</span></span>
-      <span class="next-card__title">${esc(ev[ctx.lang].title)}</span>
-      <span class="next-card__text">${esc(ev[ctx.lang].summary)} ${esc(venueOf(ctx, ev))}</span>
-      <span class="btn btn--on-ink" style="align-self: flex-start">${esc(ctx.t.events.attend)} →</span>
-    </a>`;
+      <h2 class="next-card__title">${esc(ev[ctx.lang].title)}</h2>
+      <p class="next-card__text">${esc(ev[ctx.lang].summary)} ${esc(venueOf(ctx, ev))}</p>
+      <a class="btn btn--on-ink ev-slide__cta" href="${esc(h)}"${linkAttrs(h)}>${esc(t.attend)} →<span class="visually-hidden">: ${esc(ev[ctx.lang].title)}</span></a>
+    </div>`;
   };
-  const nextCard = next ? `<div data-next data-next-empty="hide">${up.slice(0, 3).map((ev, i) => card(ev, i > 0)).join('')}</div>` : '';
+  const nextCard = all.length ? `<div class="ev-carousel" data-carousel>
+    <div class="ev-carousel__track" data-track tabindex="0" role="region" aria-roledescription="carousel" aria-label="${esc(ctx.t.events.allEvents)}">${all.map(slide).join('')}</div>
+    <div class="ev-carousel__nav" data-nav hidden>
+      <span class="ev-carousel__count" data-count aria-hidden="true"></span>
+      <button class="ev-carousel__btn" type="button" data-step="-1" aria-label="${esc(t.prevEvent)}">←</button>
+      <button class="ev-carousel__btn" type="button" data-step="1" aria-label="${esc(t.nextEvent)}">→</button>
+    </div>
+  </div>` : '';
   const pastList = allByDateDesc(ctx); // all events; the ones that have not ended yet stay hidden
   const anyPast = pastList.some((ev) => eventEnd(ev) <= ctx.now);
   const body = `
@@ -262,11 +325,15 @@ ${hero(ctx, {
   <div class="wrap section stack" style="gap: 28px">
     <div class="section-head">
       ${sectionTitle({ label: c.upcoming.label, title: c.upcoming.title, id: 'upcoming' })}
-      <div class="filters" role="group" aria-label="${esc(c.upcoming.filter)}" data-filter-for="event-list" hidden>
+      <div class="filters" role="group" aria-label="${esc(c.upcoming.filter)}" data-filter-for="event-list past-list" hidden>
         ${['all', 'screening', 'discussion', 'lecture', 'social'].map((k, i) => `<button class="filter" type="button" data-filter="${k}" aria-pressed="${i === 0}">${esc(cats[k])}</button>`).join('')}
       </div>
     </div>
     ${eventList(ctx, up, 'event-list')}
+    ${pastList.length ? `<div id="past-list" class="past-list" data-past${anyPast ? '' : ' hidden'}>
+      <h3 class="label">${esc(c.past.label)}</h3>
+      <div>${pastList.map((ev) => eventRow(ctx, ev, eventEnd(ev) > ctx.now, true)).join('')}</div>
+    </div>` : ''}
   </div>
 </section>
 
@@ -277,15 +344,7 @@ ${hero(ctx, {
   </div>
 </section>
 
-${pastList.length ? `<section aria-labelledby="past" data-past${anyPast ? '' : ' hidden'}>
-  <div class="wrap section stack">
-    ${sectionTitle({ label: c.past.label, title: c.past.title, id: 'past' })}
-    <div>${pastList.map((ev) => {
-      const p = dateParts(ctx.lang, ev.date);
-      return `<article class="event" data-end="${eventEnd(ev)}"${eventEnd(ev) > ctx.now ? ' hidden' : ''}><div class="event__date"><span class="event__day">${p.day}</span><span class="event__when">${esc(p.month)} ${ev.date.slice(0, 4)}</span></div><div class="event__body"><h3 class="event__title">${esc(ev[ctx.lang].title)}</h3><p class="event__meta">${esc(ev[ctx.lang].summary || '')}</p></div>${ev.attended ? `<span class="muted small">${esc(ev.attended)} ${esc(c.past.attended)}</span>` : ''}</article>`;
-    }).join('')}</div>
-  </div>
-</section>` : ''}
+
 
 <section class="wrap section">
   <div class="card" style="flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding: 36px">
@@ -357,11 +416,55 @@ ${hero(ctx, {
   return { title: c.title, description: c.description, body };
 }
 
+/** Talent pipeline as a staircase of mosaic tiles: level n is a column of n + 1 tiles.
+ *  On the focus levels, a green triangle sits on the step: the ramp LAISH builds to the next level. */
+function climb(n, focus, focusLabel) {
+  let tiles = '';
+  for (let c = 0; c < n; c++) {
+    for (let k = 0; k <= c; k++) {
+      const tread = k === c;
+      const colour = c < focus ? 'ink' : tread ? 'sage' : 'mist';
+      tiles += `<span class="tile tile--${colour}" data-level="${c}" style="grid-area: ${n - k} / ${c + 1}"></span>`;
+    }
+    if (c < focus) tiles += `<span class="tile tile--accent tile--br climb__ramp" data-level="${c}" style="grid-area: ${n - c - 1} / ${c + 1}"></span>`;
+    // Invisible area over the whole column (gaps and number included), so pointing anywhere in it selects the level.
+    tiles += `<span class="climb__hit" data-level="${c}" style="grid-area: 1 / ${c + 1} / ${n + 2} / ${c + 2}"></span>`;
+  }
+  const axis = Array.from({ length: n }, (_, i) => `<span class="climb__n" data-level="${i}" style="grid-area: ${n + 1} / ${i + 1}">${i}</span>`).join('');
+  return `<div class="climb" aria-hidden="true">${tiles}${axis}<span class="climb__focus" style="grid-area: ${n + 2} / 1 / ${n + 3} / ${focus + 1}">${esc(focusLabel)}</span></div>`;
+}
+
+/** Icon for each plan in "What is next", in order: courses, hackathons, political outreach, a permanent home. */
+const PLAN_ICONS = ['courses', 'hackathon', 'politics', 'home'];
+
+/** Icon for each document on About, by the page it links to. */
+const DOC_ICONS = { vision: 'vision', whitepaper: 'paper', conduct: 'conduct' };
+
+/** Theory of change icons, drawn with the home mosaic tiles on a grid of 3 rows. Each cell: "colour" or "colour corner". */
+const GLYPHS = [
+  // 1. We educate: an open book with a light above it (4 columns)
+  ['', 'accent br', 'accent bl', '', 'ink', 'ink bl', 'ink br', 'ink', 'ink', 'ink', 'ink', 'ink'],
+  // 2. Talent grows: the ramp from the talent pipeline
+  ['', 'accent br', 'ink', 'accent br', 'ink', 'ink', 'ink', 'ink', 'ink'],
+  // 3. A community forms: different people in a circle
+  ['accent br', 'ink', 'sage bl', 'sage', '', 'accent', 'ink tr', 'accent', 'sage tl'],
+  // 4. The world is safer: a shield
+  ['ink', 'ink', 'ink', 'ink', 'accent', 'ink', 'ink tr', 'ink', 'ink tl'],
+];
+function glyph(i) {
+  const cells = GLYPHS[i % GLYPHS.length].map((cell) => {
+    if (!cell) return '<span></span>';
+    const [colour, corner] = cell.split(' ');
+    return `<span class="tile tile--${colour}${corner ? ' tile--' + corner : ''}"></span>`;
+  }).join('');
+  const cols = GLYPHS[i % GLYPHS.length].length / 3;
+  return `<span class="glyph" style="--cols: ${cols}" aria-hidden="true">${cells}</span>`;
+}
+
 // ------------------------------------------------------------------ About
 export function about(ctx) {
   const c = ctx.page('about');
   const P = ctx.data.people;
-  const avatar = (m) => m.photo ? `<img class="avatar" src="${esc(m.photo)}" alt="" width="96" height="96" loading="lazy">` : `<span class="avatar" aria-hidden="true">${esc(initials(m.name))}</span>`;
   const confirmedPartners = P.partners.filter((p) => p.confirmed);
   const confirmedSponsors = (P.sponsors || []).filter((p) => p.confirmed);
   const body = `
@@ -388,57 +491,70 @@ ${hero(ctx, {
 <section aria-labelledby="change">
   <div class="wrap section stack">
     ${sectionTitle({ label: c.change.label, title: c.change.title, id: 'change' })}
-    <ol class="row row--narrow" style="list-style: none; padding: 0">${c.change.items.map((it, i) => `<li class="card"><span class="index" style="font-size: 32px; line-height: 1">${i + 1}</span><h3 class="title">${esc(it.title)}</h3><p class="card__text">${esc(it.text)}</p></li>`).join('')}</ol>
+    <ol class="row row--narrow" style="list-style: none; padding: 0">${c.change.items.map((it, i) => `<li class="card change-card"><span class="change-card__top">${glyph(i)}<span class="index">${pad(i + 1)}</span></span><h3 class="title">${esc(it.title)}</h3><p class="card__text">${esc(it.text)}</p></li>`).join('')}</ol>
   </div>
 </section>
 
 <section aria-labelledby="pipeline">
   <div class="wrap section stack" style="padding-top: 0">
-    ${sectionTitle({ label: c.pipeline.label, title: c.pipeline.title, intro: c.pipeline.intro, id: 'pipeline' })}
-    <ol class="pipeline" style="list-style: none; padding: 0">${c.pipeline.levels.map(([t, d], i) => `<li class="level${i <= 2 ? ' level--focus' : ''}" style="min-height: ${150 + i * 14}px"><span class="index">${i}</span><span style="font-weight: 700">${esc(t)}</span><span class="muted small">${esc(d)}</span>${i <= 2 ? `<span class="visually-hidden">(${esc(c.pipeline.focus)})</span>` : ''}</li>`).join('')}</ol>
+    ${sectionTitle({ label: c.pipeline.label, title: c.pipeline.title, intro: c.pipeline.intro, note: c.pipeline.source, id: 'pipeline' })}
+    <div class="climb-wrap">
+      ${climb(c.pipeline.levels.length, 3, 'LAISH')}
+      <ol class="levels">${c.pipeline.levels.map(([t, d], i) => `<li class="levels__item${i <= 2 ? ' levels__item--focus' : ''}" data-level="${i}" style="--row: ${c.pipeline.levels.length - i}"><span class="levels__row"><span class="levels__num">${i}</span><span class="levels__text"><span class="levels__name">${esc(t)}</span><span class="muted small">${esc(d)}</span></span></span>${i <= 2 ? `<span class="visually-hidden">(${esc(c.pipeline.focus)})</span>` : ''}</li>`).join('')}</ol>
+    </div>
   </div>
 </section>
 
 <section class="border-top" aria-labelledby="do">
   <div class="wrap section stack">
     ${sectionTitle({ label: c.do.label, title: c.do.title, id: 'do' })}
-    <div class="row" style="gap: 0 32px">${c.do.items.map((it) => `<div class="topline" style="padding-bottom: 20px"><h3 class="title title--sm">${esc(it.title)}</h3><p class="muted">${esc(it.text)}</p></div>`).join('')}</div>
+    <ul class="do-grid">${c.do.items.map((it) => `<li class="do-item"><span class="do-item__icon">${icon(it.icon)}</span><span class="do-item__text"><h3 class="title title--sm">${esc(it.title)}</h3><p class="muted">${esc(it.text)}</p></span></li>`).join('')}</ul>
   </div>
 </section>
 
 <section id="team" class="band-card" aria-labelledby="team-title">
   <div class="wrap section stack" style="gap: 48px">
     ${sectionTitle({ label: c.team.label, title: c.team.title, id: 'team-title' })}
-    <div class="row row--narrow" style="gap: 32px">${P.team.map((m) => `<div class="person">${avatar(m)}<h3 class="title title--sm">${m.linkedin ? `<a href="${esc(m.linkedin)}" rel="noopener" style="color: inherit">${esc(m.name)}</a>` : esc(m.name)}</h3><span class="person__role">${esc(m[ctx.lang].role)}</span><p class="muted small">${esc(m[ctx.lang].text)}</p></div>`).join('')}</div>
-    <div class="row" style="gap: 48px">
-      <div style="flex: 2 1 560px"><h3 class="label" style="padding-bottom: 8px">${esc(c.team.advisors)}</h3><div class="row" style="gap: 0 32px">${P.advisors.map((a) => personLine(a, a[ctx.lang], 'flex: 1 1 320px')).join('')}</div></div>
-      <div style="flex: 1 1 280px"><h3 class="label" style="padding-bottom: 8px">${esc(c.team.volunteers)}</h3>${P.volunteers.map((v) => personLine(v, v[ctx.lang])).join('')}</div>
+    <ul class="team-grid">${P.team.map((m, i) => member(m, ctx.lang, i)).join('')}</ul>
+    <div class="people-group">
+      <h3 class="label">${esc(c.team.advisors)}</h3>
+      <ul class="people-grid">${P.advisors.map((a, i) => personLine(a, a[ctx.lang], i)).join('')}</ul>
+    </div>
+    <div class="people-group">
+      <h3 class="label">${esc(c.team.volunteers)}</h3>
+      <ul class="people-grid">${P.volunteers.map((v, i) => personLine(v, v[ctx.lang], i)).join('')}</ul>
     </div>
   </div>
 </section>
 
 <section aria-labelledby="network">
-  <div class="wrap section row" style="gap: 48px">
-    <div class="stack" style="flex: 1 1 360px; gap: 14px"><p class="label">${esc(c.network.label)}</p><h2 class="display-m" id="network">${esc(c.network.title)}</h2><p class="muted">${esc(c.network.text)}</p></div>
-    <div class="stack" style="flex: 2 1 560px; gap: 18px">
-      <div class="names"><span class="muted small" style="width: 120px; font-weight: 600">${esc(c.network.affiliates)}</span>${P.affiliates.filter((a) => a.confirmed).map(orgLink).join('')}</div>
-      ${confirmedPartners.length ? `<div class="names" style="padding-top: 18px; border-top: 1px solid var(--line)"><span class="muted small" style="width: 120px; font-weight: 600">${esc(c.network.partners)}</span>${confirmedPartners.map(orgLink).join('')}</div>` : ''}
-      ${confirmedSponsors.length ? `<div class="names" style="padding-top: 18px; border-top: 1px solid var(--line)"><span class="muted small" style="width: 120px; font-weight: 600">${esc(c.network.sponsors)}</span>${confirmedSponsors.map(orgLink).join('')}</div>` : ''}
-    </div>
+  <div class="wrap section stack">
+    ${sectionTitle({ label: c.network.label, title: c.network.title, intro: c.network.text, id: 'network' })}
+    <ul class="logo-wall">${[
+      ...P.affiliates.filter((a) => a.confirmed).map((o) => logoCell(o)),
+      ...confirmedPartners.map((o) => logoCell(o, c.network.partners)),
+      ...confirmedSponsors.map((o) => logoCell(o, c.network.sponsors, true)),
+    ].join('')}</ul>
   </div>
 </section>
 
 <section class="band-mist" aria-labelledby="next">
   <div class="wrap section stack">
     ${sectionTitle({ label: c.next.label, title: c.next.title, id: 'next' })}
-    <div class="row row--narrow">${c.next.items.map((it) => `<div class="card"><h3 class="title">${esc(it.title)}</h3><p class="card__text">${esc(it.text)}</p></div>`).join('')}</div>
+    <div class="room" data-grow>
+      <ul class="plan">
+        <li class="plan__seed"><span class="plan__crow">${crow()}</span><span class="plan__today">${esc(c.next.today)}</span></li>
+        ${c.next.items.map((it, i) => `<li class="plan__room plan__room--${'abcd'[i]}" style="--i: ${i}"><span class="plan__icon">${icon(PLAN_ICONS[i])}</span><div class="plan__head"><h3 class="plan__title">${esc(it.title)}</h3><span class="plan__n">${pad(i + 1)}</span></div><p class="plan__text">${esc(it.text)}</p></li>`).join('')}
+        <li class="plan__lot plan__lot--1" aria-hidden="true"></li><li class="plan__lot plan__lot--2" aria-hidden="true"></li><li class="plan__lot plan__lot--3" aria-hidden="true"></li>
+      </ul>
+    </div>
   </div>
 </section>
 
 <section aria-labelledby="docs">
-  <div class="wrap section row" style="gap: 48px">
-    <div style="flex: 1 1 300px">${sectionTitle({ label: c.docs.label, title: c.docs.title, id: 'docs' })}</div>
-    <div style="flex: 2 1 560px">${c.docs.items.map((d, i) => { const h = resolveHref(ctx, d.href); return `<a class="doc" href="${esc(h)}"${linkAttrs(h)}><span class="index">${pad(i + 1)}</span><span class="title doc__title">${esc(d.title)}</span><span class="doc__text">${esc(d.text)}</span><span aria-hidden="true" class="index">→</span></a>`; }).join('')}</div>
+  <div class="wrap section stack">
+    ${sectionTitle({ label: c.docs.label, title: c.docs.title, id: 'docs' })}
+    <ul class="sheets">${c.docs.items.map((d, i) => { const h = resolveHref(ctx, d.href); return `<li style="--i: ${i}"><a class="sheet" href="${esc(h)}"${linkAttrs(h)}><span class="sheet__n">${pad(i + 1)}</span>${icon(DOC_ICONS[d.href] || 'paper')}<span class="title sheet__title">${esc(d.title)}</span><span class="sheet__text">${esc(d.text)}</span><span class="sheet__read">${esc(c.docs.read)} <span aria-hidden="true">→</span></span></a></li>`; }).join('')}</ul>
   </div>
 </section>
 

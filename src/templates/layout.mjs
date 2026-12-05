@@ -137,24 +137,64 @@ export const SCRIPT = `
     });
     if (!shown && box.getAttribute('data-next-empty') === 'hide') box.hidden = true;
   });
-  // Filter buttons: <div data-filter-for="listId"> with <button data-filter="cat">.
+  // Filter buttons: <div data-filter-for="listId otherListId"> with <button data-filter="cat">.
+  // An upcoming list keeps hiding events that have ended; a past list (data-past) shows only those.
   document.querySelectorAll('[data-filter-for]').forEach(function (bar) {
-    var list = document.getElementById(bar.getAttribute('data-filter-for'));
-    if (!list) return;
+    var lists = bar.getAttribute('data-filter-for').split(' ').map(function (id) { return document.getElementById(id); }).filter(Boolean);
+    if (!lists.length) return;
     bar.hidden = false;
     bar.addEventListener('click', function (e) {
       var btn = e.target.closest('button[data-filter]');
       if (!btn) return;
       var cat = btn.getAttribute('data-filter');
       bar.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
-      list.querySelectorAll('[data-category]').forEach(function (item) {
-        var past = item.hasAttribute('data-end') && ended(item) && list.hasAttribute('data-upcoming');
-        item.hidden = past || !(cat === 'all' || item.getAttribute('data-category') === cat);
-      });
-      list.querySelectorAll('[data-group]').forEach(function (g) {
-        g.hidden = !g.querySelector('[data-category]:not([hidden])');
+      lists.forEach(function (list) {
+        var pastList = list.hasAttribute('data-past'), any = false;
+        list.querySelectorAll('[data-category]').forEach(function (item) {
+          var timeOk = !item.hasAttribute('data-end') || (pastList ? ended(item) : !(ended(item) && list.hasAttribute('data-upcoming')));
+          item.hidden = !timeOk || !(cat === 'all' || item.getAttribute('data-category') === cat);
+          if (!item.hidden) any = true;
+        });
+        list.querySelectorAll('[data-group]').forEach(function (g) {
+          g.hidden = !g.querySelector('[data-category]:not([hidden])');
+        });
+        if (pastList) list.hidden = !any;
       });
     });
+  });
+  // Events hero: a carousel with every event. It opens on the next event; the arrows, a swipe or a scroll move between events.
+  document.querySelectorAll('[data-carousel]').forEach(function (box) {
+    var track = box.querySelector('[data-track]'), nav = box.querySelector('[data-nav]');
+    var slides = [].slice.call(track.querySelectorAll('[data-slide]'));
+    if (!slides.length) return;
+    var first = -1;
+    slides.forEach(function (s, i) {
+      var past = ended(s);
+      if (!past && first < 0) first = i;
+      s.setAttribute('data-state', past ? 'past' : first === i ? 'next' : 'later');
+    });
+    var prev = nav.querySelector('[data-step="-1"]'), fwd = nav.querySelector('[data-step="1"]'), count = nav.querySelector('[data-count]');
+    var smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var current = function () { return Math.round(track.scrollLeft / track.clientWidth); };
+    var update = function () {
+      var i = current();
+      prev.disabled = i <= 0;
+      fwd.disabled = i >= slides.length - 1;
+      count.textContent = (i + 1) + ' / ' + slides.length;
+      slides.forEach(function (s, k) { s.inert = k !== i; });
+    };
+    var go = function (i, animate) { track.scrollTo({ left: i * track.clientWidth, behavior: animate && smooth ? 'smooth' : 'auto' }); };
+    var wait = null, at = 0;
+    track.addEventListener('scroll', function () { clearTimeout(wait); wait = setTimeout(function () { at = current(); update(); }, 80); }, { passive: true });
+    nav.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-step]');
+      if (b && !b.disabled) go(current() + Number(b.getAttribute('data-step')), true);
+    });
+    window.addEventListener('resize', function () { go(at, false); });
+    nav.hidden = slides.length < 2;
+    at = first < 0 ? slides.length - 1 : first;
+    go(at, false);
+    update();
   });
   // Menu dropdowns: Esc closes the open one (WCAG 1.4.13).
   document.querySelectorAll('.nav__item').forEach(function (item) {
@@ -163,6 +203,72 @@ export const SCRIPT = `
     });
     item.addEventListener('mouseleave', function () { item.classList.remove('nav__item--closed'); });
     item.addEventListener('focusout', function (e) { if (!item.contains(e.relatedTarget)) item.classList.remove('nav__item--closed'); });
+  });
+  // Talent pipeline (About): the first time the chart is in view, light each level on its own (0 to 5),
+  // then add them up (0, then 0 and 1 ... up to 0 to 5), then blink all levels like a screen that boots.
+  // Pointing at the chart stops it. No animation with reduced motion.
+  document.querySelectorAll('.climb-wrap').forEach(function (wrap) {
+    var chart = wrap.querySelector('.climb');
+    if (!chart || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var els = wrap.querySelectorAll('[data-level]');
+    var n = wrap.querySelectorAll('.levels__item').length;
+    var steps = [], timer = null, i;
+    for (i = 0; i < n; i++) steps.push([i, i, 70]);
+    for (i = 0; i < n; i++) steps.push([0, i, 60]);
+    [[1, 0, 90], [0, n - 1, 70], [1, 0, 70], [0, n - 1, 400]].forEach(function (s) { steps.push(s); });
+    var light = function (from, to) {
+      els.forEach(function (el) { var l = Number(el.getAttribute('data-level')); el.classList.toggle('is-lit', l >= from && l <= to); });
+    };
+    var stop = function () {
+      clearTimeout(timer);
+      wrap.classList.remove('is-playing');
+      els.forEach(function (el) { el.classList.remove('is-lit'); });
+      wrap.removeEventListener('pointermove', stop);
+    };
+    var run = function (k) {
+      if (k === steps.length) { stop(); return; }
+      light(steps[k][0], steps[k][1]);
+      timer = setTimeout(function () { run(k + 1); }, steps[k][2]);
+    };
+    var io = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      io.disconnect();
+      wrap.addEventListener('pointermove', stop);
+      timer = setTimeout(function () { wrap.classList.add('is-playing'); run(0); }, 150);
+    }, { threshold: 0.6 });
+    io.observe(chart);
+  });
+  // About, "What is next": the blocks snap on one after another when the section is 70% up the screen
+  // (class is-built, timing in CSS). Scrolling back below resets them. No animation with reduced motion.
+  (function () {
+    var rooms = [].slice.call(document.querySelectorAll('[data-grow]'));
+    if (!rooms.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var queued = false;
+    rooms.forEach(function (el) { el.setAttribute('data-building', ''); });
+    var update = function () {
+      queued = false;
+      var vh = window.innerHeight;
+      rooms.forEach(function (el) {
+        var top = el.getBoundingClientRect().top;
+        if (top <= vh * 0.7) el.classList.add('is-built');
+        else if (top >= vh) el.classList.remove('is-built');
+      });
+    };
+    window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  })();
+  // About, documents: the sheets drop onto the "table" one by one the first time they come into view.
+  document.querySelectorAll('.sheets').forEach(function (list) {
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (list.getBoundingClientRect().top < window.innerHeight * 0.85) return; // already on screen: no animation
+    list.setAttribute('data-reveal', '');
+    var io = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      io.disconnect();
+      list.classList.add('is-in');
+    }, { threshold: 0.3 });
+    io.observe(list);
   });
   // Copy buttons.
   document.querySelectorAll('[data-copy]').forEach(function (btn) {
