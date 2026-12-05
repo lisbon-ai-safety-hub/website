@@ -103,6 +103,9 @@ ul, ol { margin: 0; }
 .index { font-weight: 800; color: var(--accent-text); }
 
 .section-title { display: flex; flex-direction: column; gap: var(--space-4); max-width: 780px; }
+.section-title__note { margin-top: -6px; font-size: 13px; color: var(--muted); }
+.section-title__note a { color: var(--muted); }
+.section-title__note a:hover { color: var(--accent-text); }
 .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--space-5); }
 .link-arrow { font-weight: 700; text-decoration: none; }
 .link-arrow::after { content: " →"; }
@@ -256,6 +259,32 @@ a.card:hover { border-color: var(--line-strong); }
 .month { padding-top: var(--space-3); color: var(--muted); }
 .empty { padding: 24px; border: 1px dashed var(--line-strong); border-radius: var(--radius-card); color: var(--muted); }
 
+/* Events hero: carousel of all events. Scroll or swipe sideways; the arrows move one event. */
+.ev-carousel { position: relative; background: var(--ink); color: var(--on-ink); border-radius: var(--radius-card); overflow: hidden; }
+.ev-carousel__track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; border-radius: inherit; }
+.ev-carousel__track::-webkit-scrollbar { display: none; }
+.ev-carousel__track:focus-visible { outline: 3px solid var(--sage); outline-offset: -3px; }
+.ev-slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; display: flex; flex-direction: column; gap: 18px; padding: 32px; min-height: 100%; }
+.ev-slide .label { color: var(--sage); }
+.ev-slide [data-when] { display: none; }
+.ev-slide[data-state="next"] [data-when="next"], .ev-slide[data-state="later"] [data-when="later"], .ev-slide[data-state="past"] [data-when="past"] { display: inline; }
+.ev-slide[data-state="past"] .ev-slide__cta { display: none; }
+.ev-slide[data-state="past"] .next-card__day, .ev-slide[data-state="past"] .next-card__when { color: var(--on-ink-muted); }
+.ev-slide__cta { align-self: flex-start; margin-top: auto; }
+.ev-slide[data-state="past"] .next-card__text { margin-bottom: 44px; }
+.ev-slide .next-card__title { margin: 0; }
+.ev-slide .next-card__text { margin: 0; }
+.ev-carousel__nav { position: absolute; right: 32px; bottom: 32px; display: flex; align-items: center; justify-content: flex-end; gap: 10px; pointer-events: none; }
+.ev-carousel__nav > * { pointer-events: auto; }
+.ev-carousel__nav[hidden] { display: none; }
+.ev-carousel__count { margin-right: 6px; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; color: var(--on-ink-muted); font-variant-numeric: tabular-nums; }
+.ev-carousel__btn { width: var(--touch-min); height: var(--touch-min); border-radius: 50%; border: 1px solid var(--ink-line); background: transparent; color: var(--sage); font-size: 20px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: background-color 0.15s, color 0.15s, border-color 0.15s; }
+.ev-carousel__btn:hover:not(:disabled) { background: var(--sage); border-color: var(--sage); color: var(--ink); }
+.ev-carousel__btn:disabled { opacity: 0.3; cursor: default; }
+.ev-carousel__btn:focus-visible { outline: 3px solid var(--sage); outline-offset: 2px; }
+.past-list { display: flex; flex-direction: column; gap: 12px; padding-top: 20px; }
+.event--past { opacity: 0.7; }
+
 .next-card { display: flex; flex-direction: column; gap: 18px; padding: 32px; background: var(--ink); color: var(--on-ink); border-radius: var(--radius-card); text-decoration: none; }
 .next-card:hover { color: var(--on-ink); }
 .next-card .label { color: var(--sage); }
@@ -284,20 +313,207 @@ a.card:hover { border-color: var(--line-strong); }
 .week .index { font-size: 32px; line-height: 1; }
 
 /* ---------- Pipeline ---------- */
-.pipeline { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: flex-end; }
-.level { flex: 1 1 160px; display: flex; flex-direction: column; gap: 8px; padding: 22px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); }
-.level .index { font-size: 36px; line-height: 1; }
-.level--focus { background: var(--ink); color: var(--on-ink); border-color: transparent; }
-.level--focus .index { color: var(--sage); }
-.level--focus .muted { color: var(--on-ink-muted); }
+/* What we do: line icons in the style of the crow, on a dark tile like the crow tile on Home */
+.do-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 32px; }
+.do-item { display: flex; align-items: flex-start; gap: 18px; }
+.do-item__icon { flex: none; width: 60px; height: 60px; border-radius: var(--radius-tile); background: var(--ink); color: var(--sage); display: flex; align-items: center; justify-content: center; }
+.do-item__icon .icon { width: 40px; height: 40px; }
+.do-item__text { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding-top: 4px; }
+
+/* Network: a logo wall. Logos are drawn in the site colour with a CSS mask; hairlines between cells. */
+.logo-wall { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius-card); overflow: hidden; }
+.logo-wall > li { background: var(--page); }
+.logo-cell { position: relative; display: flex; align-items: center; justify-content: center; height: 100%; min-height: 160px; padding: 40px 32px; color: var(--ink); text-decoration: none; transition: background-color 0.15s; }
+.logo-cell:hover, .logo-cell:focus-visible { background: var(--card); }
+.logo-cell__mark { display: block; width: var(--w, 160px); max-width: 100%; height: var(--h, 48px); background-color: var(--ink); -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat; transition: background-color 0.15s; }
+.logo-cell:hover .logo-cell__mark, .logo-cell:focus-visible .logo-cell__mark { background-color: var(--accent-text); }
+.logo-cell__name { font-weight: 700; text-align: center; }
+.logo-cell__tag { position: absolute; top: 16px; left: 18px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-text); }
+.logo-cell__arrow { position: absolute; top: 12px; right: 16px; font-weight: 700; color: var(--accent-text); opacity: 0; transition: opacity 0.15s, transform 0.15s; }
+.logo-cell:hover .logo-cell__arrow, .logo-cell:focus-visible .logo-cell__arrow { opacity: 1; transform: translate(2px, -2px); }
+/* Sponsor: dark tile like the crow tile on Home, logo in sage, a green triangle in the corner like the team photos */
+.logo-cell--featured { background: var(--ink); overflow: hidden; }
+.logo-cell--featured .logo-cell__mark { background-color: var(--sage); }
+.logo-cell--featured .logo-cell__tag, .logo-cell--featured .logo-cell__arrow { color: var(--sage); }
+.logo-cell--featured::after { content: ""; position: absolute; right: 0; bottom: 0; width: 44px; height: 44px; background: var(--accent); clip-path: polygon(100% 0, 100% 100%, 0 100%); transition: width 0.2s, height 0.2s; }
+.logo-cell--featured:hover, .logo-cell--featured:focus-visible { background: var(--ink-field); }
+.logo-cell--featured:hover .logo-cell__mark, .logo-cell--featured:focus-visible .logo-cell__mark { background-color: var(--on-ink); }
+.logo-cell--featured:hover::after, .logo-cell--featured:focus-visible::after { width: 56px; height: 56px; }
+
+/* What is next: the building grows block by block, like the home mosaic. "LAISH today" is the first block;
+   each plan snaps on next to the last one, in order, from the side it attaches to. The script marks the list
+   data-building, then is-built when it scrolls into view. The dashed empty plots are the room still to grow. */
+.plan { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(210px, auto));
+  grid-template-areas: "seed a a lot1" "lot2 b c c" "lot3 b d d"; }
+.plan__seed, .plan__room { border-radius: 14px; color: var(--on-ink); background-color: var(--ink);
+  background-image: linear-gradient(rgba(152, 199, 155, 0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(152, 199, 155, 0.07) 1px, transparent 1px);
+  background-size: 32px 32px; background-position: -1px -1px; }
+.plan__seed { grid-area: seed; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; padding: 0 0 22px; overflow: hidden; }
+.plan__crow { display: flex; align-items: center; justify-content: center; width: 104px; height: 104px; border-radius: 14px 10px 10px 10px; background: var(--ink-field); color: var(--sage); }
+.plan__crow svg { width: 70%; height: 70%; }
+.plan__today { padding: 0 22px; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sage); }
+.plan__room { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 12px; padding: 28px 26px 30px; box-shadow: inset 0 0 0 1.5px rgba(152, 199, 155, 0.18);
+  transition: opacity 0.45s ease-out, transform 0.55s cubic-bezier(0.2, 0.9, 0.25, 1.15), background-color 0.2s, box-shadow 0.2s;
+  transition-delay: calc(var(--i, 0) * 240ms), calc(var(--i, 0) * 240ms), 0s, 0s; }
+.plan__room > :not(.plan__icon) { position: relative; }
+.plan__room--a { grid-area: a; } .plan__room--b { grid-area: b; } .plan__room--c { grid-area: c; } .plan__room--d { grid-area: d; }
+.plan__room::after { content: ""; position: absolute; z-index: 1; right: 0; bottom: 0; width: 0; height: 0; background: var(--accent); clip-path: polygon(100% 0, 100% 100%, 0 100%); transition: width 0.25s, height 0.25s; }
+.plan__room:hover { box-shadow: inset 0 0 0 1.5px var(--sage); background-color: var(--ink-field); }
+.plan__room:hover::after { width: 40px; height: 40px; }
+/* A big, faint icon for each plan, in the background; it fades in on hover */
+.plan__icon { position: absolute; right: -48px; bottom: -58px; width: 230px; height: 230px; color: var(--sage); opacity: 0; transform: translate(14px, 14px) scale(0.9); transition: opacity 0.35s, transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); pointer-events: none; }
+.plan__icon .icon { width: 100%; height: 100%; }
+.plan__room:hover .plan__icon { opacity: 0.09; transform: none; }
+@media (hover: none) { .plan__icon { opacity: 0.05; transform: none; } }
+/* Title and number on one line, aligned on the title's first line */
+.plan__head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.plan__n { flex: none; font-stretch: 125%; font-size: 30px; font-weight: 800; line-height: 1; letter-spacing: 0.02em; color: var(--sage); font-variant-numeric: tabular-nums; }
+.plan__title { margin: 0; font-stretch: 125%; font-size: 17px; font-weight: 800; line-height: 1.3; letter-spacing: 0.08em; text-transform: uppercase; color: var(--on-ink); }
+.plan__text { margin: 0; color: var(--on-ink-muted); max-width: 36ch; }
+/* Empty plots */
+.plan__lot { border: 1.5px dashed rgba(14, 21, 18, 0.18); border-radius: 14px; transition: opacity 0.6s ease-out 1.1s; }
+.plan__lot--1 { grid-area: lot1; } .plan__lot--2 { grid-area: lot2; } .plan__lot--3 { grid-area: lot3; }
+/* Snap-on reveal: 01 and 03 come from the left, 02 and 04 from above */
+.room[data-building]:not(.is-built) .plan__room { opacity: 0; transform: translateX(-40px) scale(0.96); }
+.room[data-building]:not(.is-built) .plan__room--b, .room[data-building]:not(.is-built) .plan__room--d { transform: translateY(-40px) scale(0.96); }
+.room[data-building]:not(.is-built) .plan__lot { opacity: 0; transition-delay: 0s; }
+@media (max-width: 960px) {
+  .plan { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: minmax(200px, auto); grid-template-areas: "seed a" "b c" "d d"; }
+  .plan__lot { display: none; }
+}
+@media (max-width: 600px) {
+  .plan { grid-template-columns: 1fr; grid-template-areas: "seed" "a" "b" "c" "d"; grid-auto-rows: auto; }
+  .plan__seed { min-height: 160px; }
+  .plan__room { min-height: 170px; }
+}
+
+/* Documents (About): paper sheets with a folded corner, the site's triangle. They lift and the fold grows on hover. */
+@property --fold { syntax: '<length>'; inherits: true; initial-value: 40px; }
+.sheets { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.sheets > li { filter: drop-shadow(0 0 0.5px rgba(14, 21, 18, 0.35)) drop-shadow(0 14px 22px rgba(14, 21, 18, 0.07)); }
+.sheets[data-reveal] > li { transition: opacity 0.5s ease-out, transform 0.7s cubic-bezier(0.2, 0.9, 0.25, 1.15); transition-delay: calc(var(--i, 0) * 140ms); }
+.sheets[data-reveal]:not(.is-in) > li { opacity: 0; transform: translateY(-40px) rotate(-4deg); }
+.sheet { --fold: 40px; position: relative; display: flex; flex-direction: column; gap: 14px; height: 100%; min-height: 360px; padding: 30px 30px 28px; background: var(--card); color: var(--ink); text-decoration: none;
+  clip-path: polygon(0 0, calc(100% - var(--fold)) 0, 100% var(--fold), 100% 100%, 0 100%); transition: --fold 0.3s, transform 0.3s; }
+.sheets > li:nth-child(1) .sheet { transform: rotate(-0.8deg); }
+.sheets > li:nth-child(2) .sheet { transform: rotate(0.6deg) translateY(8px); }
+.sheets > li:nth-child(3) .sheet { transform: rotate(-0.3deg); }
+.sheet::after { content: ""; position: absolute; top: 0; right: 0; width: var(--fold); height: var(--fold); background: var(--sage); clip-path: polygon(0 0, 100% 100%, 0 100%); }
+.sheets > li:nth-child(3n + 2) .sheet::after { background: var(--accent); }
+.sheets > li:nth-child(3n) .sheet::after { background: var(--ink); }
+.sheets > li .sheet:hover, .sheets > li .sheet:focus-visible { --fold: 64px; transform: translateY(-8px) rotate(0deg); color: var(--ink); }
+.sheet__n { font-size: 14px; font-weight: 800; letter-spacing: 0.08em; color: var(--accent-text); }
+.sheet .icon { width: 48px; height: 48px; color: var(--ink); margin: 6px 0 8px; }
+.sheet__title { font-size: 24px; }
+.sheet__text { color: var(--muted); }
+.sheet__read { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); font-weight: 700; color: var(--accent-text); }
+.sheet:hover .sheet__read span { display: inline-block; transform: translateX(4px); transition: transform 0.2s; }
+@media (max-width: 760px) {
+  .sheets { grid-template-columns: 1fr; gap: 20px; }
+  .sheets > li .sheet { transform: none; min-height: 0; }
+}
+
+/* Theory of change: icons made of mosaic tiles */
+.change-card__top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+.change-card__top .index { font-size: 15px; letter-spacing: 0.08em; }
+.glyph { display: grid; grid-template-columns: repeat(var(--cols, 3), 20px); grid-auto-rows: 20px; gap: 3px; }
+.glyph .tile { border-radius: 4px; }
+
+/* Talent pipeline: a staircase of mosaic tiles. Height = level. The green triangles are the ramps LAISH builds from one level to the next. */
+.climb-wrap { --t: 64px; display: flex; align-items: flex-start; gap: 40px 64px; }
+.climb { flex: none; width: calc(6 * var(--t) + 40px); display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.climb .tile { aspect-ratio: 1; }
+.climb__n { text-align: center; font-size: 15px; font-weight: 800; color: var(--accent-text); padding-top: 6px; }
+.climb__focus { margin-top: 4px; padding-top: 10px; border-top: 2px solid var(--accent); text-align: center; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-text); }
+.levels { flex: 1 1 auto; min-width: 0; list-style: none; margin: 0; padding: 0; display: grid; grid-template-rows: repeat(6, minmax(calc(var(--t) + 8px), auto)); }
+/* Each row is one tile plus one gap high, so the pointer never falls between two rows. */
+.levels__item { grid-row: var(--row); padding-bottom: 8px; }
+.levels__row { display: flex; align-items: center; gap: 16px; min-height: var(--t); height: 100%; border-bottom: 1px solid var(--line); }
+.levels__num { flex: none; width: 36px; height: 36px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; background: var(--mist); color: var(--accent-text); }
+.levels__item--focus .levels__num { background: var(--ink); color: var(--sage); }
+.levels__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.levels__name { font-weight: 700; }
+/* Point at a column or a row: that level stays strong, the others fade. CSS only. */
+.climb__hit { position: relative; z-index: 1; margin: 0 -4px; }
+.climb-wrap [data-level] { transition: opacity 0.15s; }
+.levels__num { transition: background-color 0.15s, color 0.15s; }
+@media (any-hover: hover) {
+  .climb-wrap:has([data-level]:hover) [data-level] { opacity: 0.3; }
+  .climb-wrap:has([data-level="0"]:hover) [data-level="0"],
+  .climb-wrap:has([data-level="1"]:hover) [data-level="1"],
+  .climb-wrap:has([data-level="2"]:hover) [data-level="2"],
+  .climb-wrap:has([data-level="3"]:hover) [data-level="3"],
+  .climb-wrap:has([data-level="4"]:hover) [data-level="4"],
+  .climb-wrap:has([data-level="5"]:hover) [data-level="5"] { opacity: 1; }
+  .climb-wrap:has([data-level="0"]:hover) .levels__item[data-level="0"] .levels__num,
+  .climb-wrap:has([data-level="1"]:hover) .levels__item[data-level="1"] .levels__num,
+  .climb-wrap:has([data-level="2"]:hover) .levels__item[data-level="2"] .levels__num,
+  .climb-wrap:has([data-level="3"]:hover) .levels__item[data-level="3"] .levels__num,
+  .climb-wrap:has([data-level="4"]:hover) .levels__item[data-level="4"] .levels__num,
+  .climb-wrap:has([data-level="5"]:hover) .levels__item[data-level="5"] .levels__num { background: var(--accent); color: var(--ink); }
+}
+/* On first view, a script plays the levels one by one, then adds them up. Pointing at the chart stops it. */
+.climb-wrap.is-playing [data-level], .climb-wrap.is-playing .levels__num { transition: none; }
+.climb-wrap.is-playing:not(:hover) [data-level] { opacity: 0.3; }
+.climb-wrap.is-playing:not(:hover) [data-level].is-lit { opacity: 1; }
+.climb-wrap.is-playing:not(:hover) .levels__item.is-lit .levels__num { background: var(--accent); color: var(--ink); }
+@media (max-width: 1100px) {
+  .climb-wrap { flex-direction: column; }
+  .climb { width: min(100%, 424px); }
+  .levels { width: 100%; grid-template-rows: none; row-gap: 0; }
+  .levels__item { grid-row: auto; padding: 0; }
+  .levels__row { padding: 14px 0; }
+}
 
 /* ---------- People ---------- */
-.person { display: flex; flex-direction: column; gap: 10px; }
-.avatar { width: 96px; height: 96px; border-radius: 50%; background: var(--mist); display: flex; align-items: center; justify-content: center; font-stretch: 125%; font-weight: 800; font-size: 28px; color: var(--accent-text); object-fit: cover; }
-.person__role { font-size: 15px; font-weight: 600; color: var(--accent-text); }
-.list-line.person-line { flex-direction: row; align-items: center; gap: 14px; }
-.person-line__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.avatar--sm { width: 56px; height: 56px; font-size: 18px; flex: none; }
+/* People: square photos with a mosaic triangle in one corner, like the home tiles */
+.portrait { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 1; border-radius: var(--radius-tile); overflow: hidden; background: var(--mist); color: var(--accent-text); font-stretch: 125%; font-weight: 800; font-size: 32px; }
+.portrait img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.portrait::after { content: ""; position: absolute; right: 0; bottom: 0; width: 28%; height: 28%; background: var(--sage); clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+.portrait--tl::after { left: 0; top: 0; right: auto; bottom: auto; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.portrait--tr::after { top: 0; bottom: auto; clip-path: polygon(0 0, 100% 0, 100% 100%); }
+.portrait--bl::after { left: 0; right: auto; clip-path: polygon(0 0, 100% 100%, 0 100%); }
+.portrait--accent::after { background: var(--accent); }
+.portrait--ink::after { background: var(--ink); }
+.portrait--sm { width: 72px; flex: none; font-size: 20px; }
+.portrait--sm::after { width: 36%; height: 36%; }
+
+.team-grid, .people-grid { list-style: none; margin: 0; padding: 0; display: grid; }
+.team-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 40px 24px; }
+.member { display: flex; flex-direction: column; gap: 16px; }
+.member__text { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.member__role { font-size: 15px; font-weight: 600; color: var(--accent-text); }
+.member__link { align-self: flex-start; margin-top: 2px; font-size: 15px; font-weight: 600; text-decoration: none; }
+.member__link:hover { text-decoration: underline; }
+/* Wide screens: name, role, text and link line up across all five members, even when a role wraps */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 961px) {
+    .team-grid { row-gap: 6px; }
+    .member { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 6px; }
+    .member .portrait { margin-bottom: 10px; }
+    .member__text { display: contents; }
+  }
+}
+
+.people-group { display: flex; flex-direction: column; gap: 24px; padding-top: 20px; border-top: 1px solid var(--line); }
+.people-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 32px; }
+.person-line { display: flex; align-items: flex-start; gap: 16px; }
+.person-line__text { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding-top: 4px; }
+.person-line__name { font-weight: 700; }
+
+@media (max-width: 960px) {
+  .do-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .logo-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .logo-cell { min-height: 120px; padding: 32px 20px; }
+  .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+  .member { flex-direction: row; align-items: flex-start; }
+  .member .portrait { width: 112px; flex: none; }
+  .people-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .team-grid, .people-grid, .do-grid { grid-template-columns: 1fr; }
+  .member .portrait { width: 96px; }
+}
 .list-line { display: flex; flex-direction: column; gap: 2px; padding: 16px 0; border-top: 1px solid var(--line); }
 
 /* ---------- FAQ ---------- */

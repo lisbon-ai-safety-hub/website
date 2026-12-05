@@ -9,7 +9,7 @@
       "lede": "AI safety is a sociotechnical problem, so we support both governance and technical work. Pick the step that fits you today. Most people take several over a term or two."
     },
     "items": [
-      { "id": "fellowship", "feature": true, "status": "Next round: Q1 2027", "title": "Foundations of AI Safety Fellowship", "text": "8 weeks, in person in Lisbon. For students and professionals. No technical background needed.", "href": "fellowship", "cta": "About the fellowship" },
+      { "id": "fellowship", "feature": true, "status": "Next cohort: Q1 2027", "title": "Foundations of AI Safety Fellowship", "text": "8 weeks, in person in Lisbon. For students and professionals. No technical background needed.", "href": "fellowship", "cta": "About the fellowship" },
       { "id": "events", "status": "Open to all", "title": "Events and lectures", "text": "Film screenings, discussion groups and guest lectures from people who work in AI safety.", "href": "events", "cta": "See what is on" },
       { "id": "discussion", "status": "Monthly", "title": "Discussion groups", "text": "Roundtables on new research papers and books on frontier AI.", "href": "events", "cta": "See dates" },
       { "id": "careers", "status": "Apply any time", "title": "Career guidance", "text": "Tailored advice on courses, fellowships and roles in AI safety. In person or online.", "href": "careerForm", "cta": "Ask for guidance" },

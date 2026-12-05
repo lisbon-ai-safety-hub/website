@@ -59,6 +59,10 @@
     "events": {
       "attend": "Attend",
       "nextUp": "Next up",
+      "later": "Coming up",
+      "pastEvent": "Past event",
+      "prevEvent": "Previous event",
+      "nextEvent": "Next event",
       "free": "Free",
       "allEvents": "All events",
       "noUpcoming": "No events are scheduled yet. Subscribe to the calendar to hear first.",
@@ -234,6 +238,10 @@
     "events": {
       "attend": "Inscrever",
       "nextUp": "Próximo evento",
+      "later": "Mais à frente",
+      "pastEvent": "Já aconteceu",
+      "prevEvent": "Evento anterior",
+      "nextEvent": "Evento seguinte",
       "free": "Gratuito",
       "allEvents": "Todos os eventos",
       "noUpcoming": "Ainda não há eventos marcados. Subscreve o calendário para saberes primeiro.",
