@@ -24,7 +24,7 @@ All text is in `src/`. You do not need to change code to change text.
 | Audience paths (Home "Find your path" and the Get involved page) | `src/content/pages/paths.json` |
 | Text on each page (EN and PT side by side) | `src/content/pages/*.json` |
 | Vision, Code of conduct, Privacy (Markdown) | `src/content/docs/*.en.md` and `*.pt.md` |
-| Events | Add them on Luma. They show on the site by themselves. `src/data/events.json` only changes how an event looks (Portuguese title, summary, category) or adds events that are not on Luma. |
+| Events | Add them on Luma. They show on the site by themselves, with a short summary from the Luma description. `src/data/events.json` is only for Portuguese text, a different summary or category, or events that are not on Luma. |
 | Team, advisors, volunteers, partners, numbers, photos | `src/data/people.json` |
 | Substack posts on the Writing page | `src/data/posts.json` |
 | Resources library | `src/data/resources.json` |

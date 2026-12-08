@@ -1,8 +1,9 @@
 // Luma calendar feed → site events.
 // The build reads the public iCal feed of the LAISH Luma calendar (free, no API key) and turns each
 // Luma event into the same shape as an entry in src/data/events.json, so it is shown in the site's own design.
-// An entry in events.json with the same Luma link adds to or replaces the text from Luma
-// (category, venue, Portuguese title, summaries). Date and time always come from Luma.
+// The summary is the start of the event description on Luma (from the event page).
+// An entry in events.json with the same Luma link can replace any of this (category, venue, Portuguese text).
+// Date and time always come from Luma.
 
 const LISBON = new Intl.DateTimeFormat('en-GB', {
   timeZone: 'Europe/Lisbon', hourCycle: 'h23',
@@ -120,7 +121,7 @@ export function mergeEvents(manual, fromLuma) {
     used.add(m);
     const lang = (k) => ({
       title: m[k]?.title || l[k].title,
-      summary: m[k]?.summary ?? l[k].summary,
+      summary: m[k]?.summary || l[k].summary,
     });
     return {
       ...l,
@@ -129,10 +130,53 @@ export function mergeEvents(manual, fromLuma) {
       venue: m.venue ?? l.venue,
       free: m.free ?? l.free,
       en: lang('en'),
-      pt: { title: m.pt?.title || m.en?.title || l.pt.title, summary: m.pt?.summary ?? m.en?.summary ?? '' },
+      pt: { title: m.pt?.title || m.en?.title || l.pt.title, summary: m.pt?.summary || m.en?.summary || l.pt.summary },
     };
   });
   return [...merged, ...manual.filter((e) => !used.has(e))];
+}
+
+const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', '#39': "'" };
+const decode = (s) => s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+|#39);/gi, (m, e) => {
+  if (e[0] === '#') return String.fromCodePoint(e[1].toLowerCase() === 'x' ? parseInt(e.slice(2), 16) : +e.slice(1));
+  return ENTITIES[e.toLowerCase()] ?? m;
+});
+
+/**
+ * A short summary from a Luma event page: its og:description (the start of the description on Luma),
+ * cut after the last full sentence so it never ends in the middle of a word.
+ */
+export function summaryFromPage(html) {
+  const tag = html.match(/<meta[^>]+(?:property|name)=["']og:description["'][^>]*>/i)
+    || html.match(/<meta[^>]+name=["']description["'][^>]*>/i);
+  if (!tag) return '';
+  const content = tag[0].match(/content=["']([^"']*)["']/i) || tag[0].match(/content="([^"]*)"/i);
+  if (!content) return '';
+  let text = decode(content[1]).replace(/\s+/g, ' ').trim();
+  if (!text) return '';
+  const cut = /(…|\.\.\.)$/.test(text);
+  text = text.replace(/(…|\.\.\.)$/, '').trim();
+  if (cut) {
+    const ends = [...text.matchAll(/[.!?](?=\s|$)/g)];
+    if (ends.length) text = text.slice(0, ends[ends.length - 1].index + 1);
+    else text = text.replace(/\s+\S*$/, '') + '…';
+  }
+  return text;
+}
+
+/** Fill in summaries from the Luma event pages (a few at a time). A page that cannot be read leaves the summary empty. */
+async function addSummaries(list) {
+  const todo = list.filter((e) => e.url && !e.en.summary);
+  for (let i = 0; i < todo.length; i += 4) {
+    await Promise.all(todo.slice(i, i + 4).map(async (ev) => {
+      try {
+        const res = await fetch(ev.url, { signal: AbortSignal.timeout(10000), headers: { 'User-Agent': 'LAISH website build' } });
+        if (!res.ok) return;
+        const summary = summaryFromPage(await res.text());
+        if (summary) { ev.en.summary = summary; ev.pt.summary = summary; }
+      } catch { /* keep going without a summary */ }
+    }));
+  }
 }
 
 /** Download the feed. Returns [] (and the build goes on with the hand-written list) if Luma cannot be reached. */
@@ -144,7 +188,8 @@ export async function fetchLuma(url) {
     const text = await res.text();
     if (!text.includes('BEGIN:VCALENDAR')) throw new Error('not an iCal feed');
     const list = lumaEvents(text);
-    console.log(`Luma: ${list.length} events from the calendar feed`);
+    await addSummaries(list);
+    console.log(`Luma: ${list.length} events from the calendar feed, ${list.filter((e) => e.en.summary).length} with a summary`);
     return list;
   } catch (err) {
     console.warn(`Luma: could not read the calendar feed (${err.message}). Using src/data/events.json only.`);
