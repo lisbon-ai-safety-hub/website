@@ -167,6 +167,7 @@ const csp = [
   "font-src 'self'",
   "connect-src 'self' https://cloudflareinsights.com",
   `form-action ${new URL(site.links.substackSubscribe).origin}`,
+  "frame-src https://luma.com",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "object-src 'none'",
