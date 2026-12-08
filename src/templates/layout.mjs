@@ -91,7 +91,6 @@ function footer(ctx) {
     <div class="site-footer__about">
       <span class="brand__name" style="font-size: 20px">L<span class="ai">AI</span>SH</span>
       <p class="muted">${esc(t.tagline)}</p>
-      <p class="muted small">${esc(t.volunteer)}</p>
       <a href="mailto:${esc(ctx.site.email)}">${esc(ctx.site.email)}</a>
     </div>
     <div class="footer-cols">
