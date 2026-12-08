@@ -1,0 +1,18 @@
+# Rebuilds the live site once a day, so new events on Luma show up even when nobody changes the code.
+# Needs a Cloudflare Pages deploy hook saved as the repository secret CLOUDFLARE_DEPLOY_HOOK
+# (Cloudflare: Workers & Pages > website > Settings > Builds > Deploy hooks > Add, branch "main").
+name: Daily rebuild (Luma events)
+on:
+  schedule:
+    - cron: '17 5 * * *' # every day, 05:17 UTC
+  workflow_dispatch: {}   # "Run workflow" button in the Actions tab
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ask Cloudflare Pages to build main again
+        env:
+          HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "Secret CLOUDFLARE_DEPLOY_HOOK is not set yet."; exit 1; fi
+          curl -fsS -X POST "$HOOK" > /dev/null && echo "Rebuild started."

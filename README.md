@@ -24,7 +24,7 @@ All text is in `src/`. You do not need to change code to change text.
 | Audience paths (Home "Find your path" and the Get involved page) | `src/content/pages/paths.json` |
 | Text on each page (EN and PT side by side) | `src/content/pages/*.json` |
 | Vision, Code of conduct, Privacy (Markdown) | `src/content/docs/*.en.md` and `*.pt.md` |
-| Events | `src/data/events.json` |
+| Events | Add them on Luma. They show on the site by themselves, with a short summary from the Luma description. `src/data/events.json` is only for Portuguese text, a different summary or category, or events that are not on Luma. |
 | Team, advisors, volunteers, partners, numbers, photos | `src/data/people.json` |
 | Substack posts on the Writing page | `src/data/posts.json` |
 | Resources library | `src/data/resources.json` |
@@ -34,7 +34,7 @@ Rules:
 
 - Each text has an `en` and a `pt` version. Change both.
 - Text in `[square brackets]` is a placeholder. `npm run check` lists all of them.
-- Events: past events move to "Past events" when the site builds. Each new commit builds the site again.
+- Events: the site reads the LAISH Luma calendar each time it builds, and once a day (`.github/workflows/daily-rebuild.yml`). Past events move to "Past events" by themselves.
 - Partners show only when `"confirmed": true`. The numbers on the home page show only when all four have a value.
 - Photos: put the file in `src/static/photos/` and add it to `photos.items` in `people.json`.
 
