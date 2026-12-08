@@ -1,7 +1,7 @@
 // Luma calendar feed → site events.
 // The build reads the public iCal feed of the LAISH Luma calendar (free, no API key) and turns each
 // Luma event into the same shape as an entry in src/data/events.json, so it is shown in the site's own design.
-// The summary is the start of the event description on Luma (from the event page).
+// The summary is the start of the event description on Luma (from Luma's event data, else the event page).
 // An entry in events.json with the same Luma link can replace any of this (category, venue, Portuguese text).
 // Date and time always come from Luma.
 
@@ -84,6 +84,7 @@ export function lumaEvents(icsText) {
       venue: loc && !/^https?:/.test(loc) ? loc.split(',')[0].trim() : { en: 'Sign up for the location', pt: 'Inscreve-te para saberes o local' },
       url: lumaLink(ev),
       source: 'luma',
+      lumaId: ((ev.UID?.value || '') + ' ' + (ev.LOCATION?.value || '') + ' ' + (ev.DESCRIPTION?.value || '')).match(/evt-[A-Za-z0-9]+/)?.[0] || '',
       en: { title, summary: '' },
       pt: { title, summary: '' },
     };
@@ -164,11 +165,49 @@ export function summaryFromPage(html) {
   return text;
 }
 
+/** Plain paragraphs from a Luma description (a ProseMirror document). */
+export function mirrorParagraphs(doc) {
+  const text = (n) => (n.type === 'text' ? n.text || '' : n.type === 'hard_break' ? ' ' : (n.content || []).map(text).join(''));
+  const out = [];
+  const walk = (n) => {
+    if (!n) return;
+    if (n.type === 'paragraph') { const t = text(n).replace(/\s+/g, ' ').trim(); if (t) out.push(t); return; }
+    (n.content || []).forEach(walk);
+  };
+  walk(doc);
+  return out;
+}
+
+/** A short summary (about two sentences, at most ~280 characters) from a Luma description. */
+export function summaryFromMirror(doc, max = 280) {
+  const paras = mirrorParagraphs(doc);
+  let text = '';
+  for (const p of paras) {
+    const next = text ? text + ' ' + p : p;
+    if (text && next.length > max) break;
+    text = next;
+    if (text.length >= 120) break;
+  }
+  if (text.length <= max) return text;
+  const head = text.slice(0, max);
+  const ends = [...head.matchAll(/[.!?](?=\s|$)/g)];
+  return ends.length ? head.slice(0, ends[ends.length - 1].index + 1) : head.replace(/\s+\S*$/, '') + '…';
+}
+
 /** Fill in summaries from the Luma event pages (a few at a time). A page that cannot be read leaves the summary empty. */
 async function addSummaries(list) {
   const todo = list.filter((e) => e.url && !e.en.summary);
   for (let i = 0; i < todo.length; i += 4) {
     await Promise.all(todo.slice(i, i + 4).map(async (ev) => {
+      if (ev.lumaId) {
+        try {
+          const res = await fetch(`https://api.lu.ma/event/get?event_api_id=${ev.lumaId}`, { signal: AbortSignal.timeout(10000), headers: { 'User-Agent': 'LAISH website build' } });
+          if (res.ok) {
+            const summary = summaryFromMirror((await res.json()).description_mirror);
+            if (summary) { ev.en.summary = summary; ev.pt.summary = summary; return; }
+          }
+        } catch { /* try the event page below */ }
+      }
       try {
         const res = await fetch(ev.url, { signal: AbortSignal.timeout(10000), headers: { 'User-Agent': 'LAISH website build' } });
         if (!res.ok) return;
