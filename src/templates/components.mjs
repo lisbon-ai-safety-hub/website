@@ -132,10 +132,17 @@ export function dateParts(lang, iso) {
   };
 }
 
+// "Until 31 Jan" for events over several days.
+export function untilText(ctx, ev) {
+  if (!ev.endDate || ev.endDate === ev.date) return '';
+  const p = dateParts(ctx.lang, ev.endDate);
+  return `${ctx.lang === 'pt' ? 'Até' : 'Until'} ${p.day} ${p.month}`;
+}
+
 export function eventRow(ctx, ev, hidden = false, past = false) {
   const p = dateParts(ctx.lang, ev.date);
   const c = ev[ctx.lang];
-  const meta = [ev.time, venueOf(ctx, ev), ev.free ? ctx.t.events.free : ''].filter(Boolean).join(' · ');
+  const meta = [untilText(ctx, ev), ev.time, venueOf(ctx, ev), ev.free ? ctx.t.events.free : ''].filter(Boolean).join(' · ');
   const href = resolveHref(ctx, ev.url);
   return `<article class="event${past ? ' event--past' : ''}" data-category="${esc(ev.category)}" data-date="${esc(ev.date)}" data-end="${eventEnd(ev)}"${hidden ? ' hidden' : ''}>
     <div class="event__date"><span class="event__day">${p.day}</span><span class="event__when">${esc(p.month)} · ${esc(p.weekday)}</span></div>
@@ -218,9 +225,11 @@ export function lisbonTime(date, h, m) {
 /**
  * When an event ends (UTC ms). After this moment it is no longer "upcoming" or "next", and it shows under "Past events".
  * time "18:00-20:00": ends at 20:00. time "20:00": ends 2 hours after the start. No time: ends at 23:59.
+ * endDate "YYYY-MM-DD" (events over several days): ends at 23:59 that day.
  */
 export function eventEnd(ev) {
   const t = String(ev.time || '').match(/^(\d{1,2}):(\d{2})(?:\s*-\s*(\d{1,2}):(\d{2}))?$/);
+  if (ev.endDate) return lisbonTime(ev.endDate, t && t[3] ? +t[3] : 23, t && t[3] ? +t[4] : 59); // runs over several days
   if (!t) return lisbonTime(ev.date, 23, 59);
   const start = lisbonTime(ev.date, +t[1], +t[2]);
   if (!t[3]) return start + 2 * 3600 * 1000;

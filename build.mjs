@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { layout, SCRIPT } from './src/templates/layout.mjs';
 import { setCrowPath, setOrigin } from './src/templates/components.mjs';
 import * as P from './src/templates/pages.mjs';
+import { fetchLuma, mergeEvents } from './src/lib/luma.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const SRC = join(ROOT, 'src');
@@ -29,6 +30,8 @@ const data = {
   posts: readJSON('data/posts.json'),
   resources: readJSON('data/resources.json'),
 };
+// Events: the Luma calendar feed plus the hand-written list (see src/lib/luma.mjs).
+data.events.events = mergeEvents(data.events.events, await fetchLuma(data.events.lumaFeed));
 const pageFiles = ['home', 'programmes', 'fellowship', 'events', 'about', 'whitepaper', 'paths'];
 const pages = Object.fromEntries(pageFiles.map((n) => [n, readJSON(`content/pages/${n}.json`)]));
 Object.assign(pages, readJSON('content/pages/other.json'));

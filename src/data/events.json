@@ -1,5 +1,7 @@
 {
   "_note": "Add each event here. Upcoming and past are sorted by date automatically. category: screening | discussion | lecture | social. Put the registration link (Luma or Meetup) in url. venue is a name (same in both languages) or { \"en\": ..., \"pt\": ... }. Times are Lisbon time. Write \"18:00-20:00\" to give the end time. An event moves to \"Past events\" when it ends; with only a start time (\"20:00\") it ends 2 hours later.",
+  "_luma": "Events on the LAISH Luma calendar show on the site by themselves (the site reads lumaFeed each time it builds, and once a day). You only need an entry here to change how a Luma event looks: give it the same Luma link in url and set what you want (category, venue, free, Portuguese title, summaries). Date and time always come from Luma. Events that are not on Luma (for example an online lecture) go here in full.",
+  "lumaFeed": "https://api.lu.ma/ics/get?entity=calendar&id=cal-1sToq04GlFnjcr4",
   "events": [
     {
       "id": "2026-11-24-transitioning-into-ai-safety",
@@ -40,7 +42,10 @@
       "date": "2026-12-14",
       "time": "19:00-20:30",
       "category": "discussion",
-      "venue": { "en": "Sign up for more details", "pt": "Inscreve-te para mais detalhes" },
+      "venue": {
+        "en": "Sign up for more details",
+        "pt": "Inscreve-te para mais detalhes"
+      },
       "url": "https://luma.com/zs1vaqfq",
       "free": true,
       "en": {

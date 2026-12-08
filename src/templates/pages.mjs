@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { esc, inline, markdown } from '../lib/html.mjs';
 import {
   button, tag, sectionTitle, mosaic, panel, newsletterPanel, subscribeForm, mailto,
-  eventRow, nextBar, programmeCards, initials, resolveHref, linkAttrs, dateParts, go, eventEnd, orgLink, venueOf, icon, crow,
+  eventRow, nextBar, programmeCards, initials, resolveHref, linkAttrs, dateParts, go, eventEnd, untilText, orgLink, venueOf, icon, crow,
 } from './components.mjs';
 
 const pad = (n) => String(n).padStart(2, '0');
@@ -298,7 +298,7 @@ export function events(ctx) {
     const state = eventEnd(ev) <= ctx.now ? 'past' : i === nextIndex ? 'next' : 'later';
     return `<div class="ev-slide" data-slide data-state="${state}" data-end="${eventEnd(ev)}" role="group" aria-roledescription="slide">
       <span class="label"><span data-when="next">${esc(t.nextUp)}</span><span data-when="later">${esc(t.later)}</span><span data-when="past">${esc(t.pastEvent)}</span></span>
-      <span style="display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap"><span class="next-card__day">${p.day}</span><span class="next-card__when">${esc(p.month)} · ${esc(p.weekday)} ${esc(ev.time || '')}</span></span>
+      <span style="display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap"><span class="next-card__day">${p.day}</span><span class="next-card__when">${esc(p.month)} · ${esc(p.weekday)} ${esc(ev.time || untilText(ctx, ev))}</span></span>
       <h2 class="next-card__title">${esc(ev[ctx.lang].title)}</h2>
       <p class="next-card__text">${esc(ev[ctx.lang].summary)} ${esc(venueOf(ctx, ev))}</p>
       <a class="btn btn--on-ink ev-slide__cta" href="${esc(h)}"${linkAttrs(h)}>${esc(t.attend)} →<span class="visually-hidden">: ${esc(ev[ctx.lang].title)}</span></a>
