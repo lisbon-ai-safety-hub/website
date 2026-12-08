@@ -6,7 +6,7 @@
       "tag": "Foundations of AI Safety Fellowship",
       "title": "A grounding in AI safety, in eight weeks.",
       "lede": "A free, in-person fellowship in Lisbon for students and working professionals. Learn the risks of advanced AI and the practical ways you can help. No technical background needed.",
-      "status": "Applications closed · Next round: Q1 2027",
+      "status": "Applications closed · Next cohort: Q1 2027",
       "primary": "Tell me when applications open",
       "secondary": "Read the fellows' reflections"
     },
@@ -19,7 +19,7 @@
         ["Workload", "About 2 hours of reading a week, plus the session"],
         ["Cost", "Free"],
         ["Certificate", "From Lens Academy, when you attend 6 of 8 sessions"],
-        ["Next round", "Q1 2027. Dates to be announced."]
+        ["Next cohort", "Q1 2027. Dates to be announced."]
       ]
     },
     "weeks": {
@@ -100,8 +100,8 @@
       ]
     },
     "cta": {
-      "label": "Next round",
-      "title": "Find out when the next round opens.",
+      "label": "Next cohort",
+      "title": "Find out when the next cohort opens.",
       "text": "Subscribe to the newsletter. We announce every new round there first.",
       "button": "Notify me"
     }

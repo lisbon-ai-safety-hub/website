@@ -10,6 +10,26 @@ export function crow(className = '', label = '') {
   return `<svg class="${className}" viewBox="0 0 652 586" ${a11y}><g transform="translate(0,586) scale(0.1,-0.1)" fill="currentColor"><path d="${CROW_PATH}"/></g></svg>`;
 }
 
+/** Line icons in the style of the crow: one even line, straight segments, lines stop short of each other. 48 x 48. */
+const ICONS = {
+  hackathon: 'M9 10H39V30H9Z M4 36H44 M19 16L15 20L19 24 M29 16L33 20L29 24',
+  politics: 'M6 16L24 6L42 16Z M11 21V35 M19 21V35 M29 21V35 M37 21V35 M6 40H42',
+  home: 'M8 22L24 8L40 22 M12 22V40H36V22 M21 40V30H27V40',
+  vision: 'M4 24L16 13H32L44 24L32 35H16Z M24 18L30 24L24 30L18 24Z',
+  paper: 'M11 5H29L37 13V43H11Z M29 5V13H37 M17 22H31 M17 29H31 M17 36H25',
+  conduct: 'M24 5L40 11V25L24 43L8 25V11Z M16 24L22 30L32 18',
+  events: 'M7 9H29V25H17L11 31V25H7Z M33 17H41V33H37V39L31 33H21V29',
+  courses: 'M4 18L24 10L44 18L24 26Z M12 24.5V32L24 37L36 32V24.5 M44 18V29',
+  advising: 'M24 6V42 M17 42H31 M24 11H37L42 16L37 21H24 M24 25H11L6 30L11 35H24',
+  international: 'M11 8L15 12L11 16L7 12ZM37 5L41 9L37 13L33 9ZM40 31L44 35L40 39L36 35ZM13 33L17 37L13 41L9 37ZM18.5 11.1L29.5 9.9M37.9 16.5L39.1 27.5M32.5 35.6L20.5 36.4M12.4 29.5L11.6 19.5M16.9 16.7L34.1 30.3',
+  outreach: 'M7 19H14L33 9V39L14 29H7Z M39 17L43 14 M39 24H44 M39 31L43 34',
+  pipeline: 'M6 42H15V33H24V24H33V15H42 M9 27L25 11 M16 11H25V20',
+};
+export function icon(name) {
+  if (!ICONS[name]) return '';
+  return `<svg class="icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="${ICONS[name]}"/></svg>`;
+}
+
 /** Resolve a link target: a page id, a key in site.links, or a full URL. */
 export function resolveHref(ctx, target) {
   if (!target) return '#';
@@ -39,11 +59,12 @@ export function tag(text, { dot = false, status = false } = {}) {
   return `<span class="tag${status ? ' tag--status' : ''}">${dot ? '<span class="tag__dot" aria-hidden="true"></span>' : ''}${inline(text)}</span>`;
 }
 
-export function sectionTitle({ label, title, intro, id, level = 2 }) {
+export function sectionTitle({ label, title, intro, note, id, level = 2 }) {
   return `<div class="section-title">
     ${label ? `<p class="label">${esc(label)}</p>` : ''}
     <h${level} class="display-l"${id ? ` id="${esc(id)}"` : ''}>${inline(title)}</h${level}>
     ${intro ? `<p class="lede">${inline(intro)}</p>` : ''}
+    ${note ? `<p class="section-title__note">${inline(note)}</p>` : ''}
   </div>`;
 }
 
@@ -111,15 +132,15 @@ export function dateParts(lang, iso) {
   };
 }
 
-export function eventRow(ctx, ev, hidden = false) {
+export function eventRow(ctx, ev, hidden = false, past = false) {
   const p = dateParts(ctx.lang, ev.date);
   const c = ev[ctx.lang];
   const meta = [ev.time, venueOf(ctx, ev), ev.free ? ctx.t.events.free : ''].filter(Boolean).join(' · ');
   const href = resolveHref(ctx, ev.url);
-  return `<article class="event" data-category="${esc(ev.category)}" data-date="${esc(ev.date)}" data-end="${eventEnd(ev)}"${hidden ? ' hidden' : ''}>
+  return `<article class="event${past ? ' event--past' : ''}" data-category="${esc(ev.category)}" data-date="${esc(ev.date)}" data-end="${eventEnd(ev)}"${hidden ? ' hidden' : ''}>
     <div class="event__date"><span class="event__day">${p.day}</span><span class="event__when">${esc(p.month)} · ${esc(p.weekday)}</span></div>
     <div class="event__body"><h3 class="event__title">${esc(c.title)}</h3><p class="event__meta">${esc(meta)}</p>${c.summary ? `<p class="event__summary">${esc(c.summary)}</p>` : ''}</div>
-    <a class="btn btn--outline" href="${esc(href)}"${linkAttrs(href)}>${esc(ctx.t.events.attend)}<span class="visually-hidden">: ${esc(c.title)}</span></a>
+    ${past ? '' : `<a class="btn btn--outline" href="${esc(href)}"${linkAttrs(href)}>${esc(ctx.t.events.attend)}<span class="visually-hidden">: ${esc(c.title)}</span></a>`}
   </article>`;
 }
 

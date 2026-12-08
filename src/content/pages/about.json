@@ -37,7 +37,8 @@
     "pipeline": {
       "label": "The talent pipeline",
       "title": "We focus on the first three steps.",
-      "intro": "Everyone sits somewhere on this pipeline. LAISH helps people at levels 0 to 2 move to the next level. For example, the fellowship takes people from level 2 to level 3. Adapted from Safe AI Netherlands (SAIN).",
+      "intro": "Everyone sits somewhere on this pipeline. LAISH helps people at levels 0 to 2 move to the next level. For example, the fellowship takes people from level 2 to level 3.",
+      "source": "Adapted from [Safe AI Netherlands (SAIN)](https://safeainetherlands.org/).",
       "focus": "Our focus",
       "levels": [
         ["No engagement", "Has not met AI safety yet"],
@@ -52,12 +53,12 @@
       "label": "What we do",
       "title": "Six ways we move people forward.",
       "items": [
-        { "title": "Community events", "text": "Dialogue on AI safety for people living in Portugal." },
-        { "title": "Courses", "text": "Structured courses on the fundamentals of AI safety." },
-        { "title": "Career advising", "text": "One-to-one guidance for moving into AI safety roles." },
-        { "title": "International connections", "text": "Links with AI safety communities across Europe." },
-        { "title": "Outreach", "text": "Talks at universities and external events." },
-        { "title": "Talent pipeline", "text": "Moving people from first contact to real contribution." }
+        { "title": "Community events", "icon": "events", "text": "Dialogue on AI safety for people living in Portugal." },
+        { "title": "Courses", "icon": "courses", "text": "Structured courses on the fundamentals of AI safety." },
+        { "title": "Career advising", "icon": "advising", "text": "One-to-one guidance for moving into AI safety roles." },
+        { "title": "International connections", "icon": "international", "text": "Links with AI safety communities across Europe." },
+        { "title": "Outreach", "icon": "outreach", "text": "Talks at universities and external events." },
+        { "title": "Talent pipeline", "icon": "pipeline", "text": "Moving people from first contact to real contribution." }
       ]
     },
     "team": { "label": "Team", "title": "The people building LAISH.", "advisors": "Advisors", "volunteers": "Volunteers" },
@@ -71,6 +72,7 @@
     },
     "next": {
       "label": "What is next",
+      "today": "LAISH today",
       "title": "LAISH is young, with a lot of room to grow.",
       "items": [
         { "title": "Bigger courses", "text": "More places, an extended fellowship and a one-week intensive course." },
@@ -81,6 +83,7 @@
     },
     "docs": {
       "label": "Documents",
+      "read": "Read",
       "title": "Read the details.",
       "items": [
         { "title": "Vision", "text": "Our principles, mission, role, actions and talent pipeline.", "href": "vision" },
@@ -128,7 +131,8 @@
     "pipeline": {
       "label": "O percurso de talento",
       "title": "Concentramo-nos nos três primeiros passos.",
-      "intro": "Todas as pessoas estão em algum ponto deste percurso. A LAISH ajuda quem está nos níveis 0 a 2 a avançar para o nível seguinte. Por exemplo, o fellowship leva as pessoas do nível 2 ao nível 3. Adaptado da Safe AI Netherlands (SAIN).",
+      "intro": "Todas as pessoas estão em algum ponto deste percurso. A LAISH ajuda quem está nos níveis 0 a 2 a avançar para o nível seguinte. Por exemplo, o fellowship leva as pessoas do nível 2 ao nível 3.",
+      "source": "Adaptado da [Safe AI Netherlands (SAIN)](https://safeainetherlands.org/).",
       "focus": "O nosso foco",
       "levels": [
         ["Sem contacto", "Ainda não conhece a segurança da IA"],
@@ -143,12 +147,12 @@
       "label": "O que fazemos",
       "title": "Seis formas de ajudar as pessoas a avançar.",
       "items": [
-        { "title": "Eventos comunitários", "text": "Diálogo sobre segurança da IA para quem vive em Portugal." },
-        { "title": "Cursos", "text": "Cursos estruturados sobre os fundamentos da segurança da IA." },
-        { "title": "Orientação de carreira", "text": "Acompanhamento individual para a transição para funções em segurança da IA." },
-        { "title": "Ligações internacionais", "text": "Ligações com comunidades de segurança da IA em toda a Europa." },
-        { "title": "Divulgação", "text": "Palestras em universidades e eventos externos." },
-        { "title": "Percurso de talento", "text": "Levar as pessoas do primeiro contacto a uma contribuição real." }
+        { "title": "Eventos comunitários", "icon": "events", "text": "Diálogo sobre segurança da IA para quem vive em Portugal." },
+        { "title": "Cursos", "icon": "courses", "text": "Cursos estruturados sobre os fundamentos da segurança da IA." },
+        { "title": "Orientação de carreira", "icon": "advising", "text": "Acompanhamento individual para a transição para funções em segurança da IA." },
+        { "title": "Ligações internacionais", "icon": "international", "text": "Ligações com comunidades de segurança da IA em toda a Europa." },
+        { "title": "Divulgação", "icon": "outreach", "text": "Palestras em universidades e eventos externos." },
+        { "title": "Percurso de talento", "icon": "pipeline", "text": "Levar as pessoas do primeiro contacto a uma contribuição real." }
       ]
     },
     "team": { "label": "Equipa", "title": "As pessoas que constroem a LAISH.", "advisors": "Conselheiros", "volunteers": "Voluntários" },
@@ -162,6 +166,7 @@
     },
     "next": {
       "label": "O que vem a seguir",
+      "today": "A LAISH hoje",
       "title": "A LAISH é jovem e tem muito espaço para crescer.",
       "items": [
         { "title": "Mais cursos", "text": "Mais vagas, um fellowship alargado e um curso intensivo de uma semana." },
@@ -172,6 +177,7 @@
     },
     "docs": {
       "label": "Documentos",
+      "read": "Ler",
       "title": "Lê os detalhes.",
       "items": [
         { "title": "Visão", "text": "Os nossos princípios, missão, papel, ações e percurso de talento.", "href": "vision" },

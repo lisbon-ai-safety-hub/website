@@ -9,7 +9,7 @@
       "primary": "Subscribe to the calendar",
       "secondary": "Join the Discord"
     },
-    "upcoming": { "label": "Upcoming", "title": "What is on.", "filter": "Filter events" },
+    "upcoming": { "label": "Calendar", "title": "What is on.", "filter": "Filter events" },
     "formats": { "label": "Regular formats", "title": "Something every month.", "intro": "No background needed. Come to one, or come to all of them." },
     "past": { "label": "Past events", "title": "What we have done so far.", "attended": "attended" },
     "suggest": {
@@ -28,7 +28,7 @@
       "primary": "Subscrever o calendário",
       "secondary": "Entra no Discord"
     },
-    "upcoming": { "label": "Próximos eventos", "title": "O que aí vem.", "filter": "Filtrar eventos" },
+    "upcoming": { "label": "Agenda", "title": "O que aí vem.", "filter": "Filtrar eventos" },
     "formats": { "label": "Formatos regulares", "title": "Há sempre algo todos os meses.", "intro": "Não precisas de experiência. Vem a um, ou vem a todos." },
     "past": { "label": "Eventos anteriores", "title": "O que já fizemos.", "attended": "participantes" },
     "suggest": {
