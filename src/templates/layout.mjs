@@ -279,8 +279,25 @@ export const SCRIPT = `
       });
     });
   });
-  // FAQ: one answer open at a time, opening and closing smoothly.
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Fellow quotes: arrows and dots move the row one card at a time; dots follow swipes.
+  document.querySelectorAll('[data-quotes]').forEach(function (box) {
+    var track = box.querySelector('.quotes__track');
+    var dots = Array.prototype.slice.call(box.querySelectorAll('.quotes__dot'));
+    var count = dots.length;
+    var current = function () { return Math.round(track.scrollLeft / track.clientWidth); };
+    var go = function (i) { i = (i + count) % count; track.scrollTo({ left: i * track.clientWidth, behavior: calm ? 'auto' : 'smooth' }); };
+    var mark = function () { var c = current(); dots.forEach(function (d, i) { if (i === c) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); }); };
+    box.querySelector('[data-quotes-prev]').addEventListener('click', function () { go(current() - 1); });
+    box.querySelector('[data-quotes-next]').addEventListener('click', function () { go(current() + 1); });
+    dots.forEach(function (d, i) { d.addEventListener('click', function (e) { e.preventDefault(); go(i); }); });
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(current() + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(current() - 1); }
+    });
+    var t; track.addEventListener('scroll', function () { clearTimeout(t); t = setTimeout(mark, 60); }, { passive: true });
+  });
+  // FAQ: one answer open at a time, opening and closing smoothly.
   document.querySelectorAll('.faq').forEach(function (faq) {
     var items = Array.prototype.slice.call(faq.querySelectorAll('details'));
     var isOpen = function (d) { return d.open && !d._closing; };

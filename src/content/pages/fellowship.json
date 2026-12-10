@@ -92,8 +92,14 @@
       "label": "From the 2026 fellows",
       "title": "Read what the last cohort wrote.",
       "series": "LAISH Fellowship Reflections",
-      "quote": "The fellowship has given me a solid foundation and greater clarity around AI safety. It's also given me hope to see a community in action, working to change things, and a real impulse to do something about it myself.",
-      "quoteBy": "Francisca Bos, entrepreneur, autumn 2026 fellow",
+      "quotes": [
+        { "text": "The fellowship has given me a solid foundation and greater clarity around AI safety. It's also given me hope to see a community in action, working to change things, and a real impulse to do something about it myself.", "by": "Francisca Bos, entrepreneur, autumn 2026 fellow", "photo": "/people/francisca-bos.jpg", "name": "Francisca Bos" },
+        { "text": "The course gave me more clarity and structured my thinking, but also gave me an opportunity to practise communication and crystallise vague ideas. You cannot make any meaningful change individually, and being part of the group gave me a lot of hope.", "by": "Natasha Kazachenko, AI engineering manager, autumn 2026 fellow", "name": "Natasha Kazachenko" },
+        { "text": "It pushed the fellows to be creative in the discussions and committed to the readings, while the team also built a great social environment. It was definitely a place to be active rather than just passively watching the debates.", "by": "Thiago Renei, MA student at ISCTE, autumn 2026 fellow", "name": "Thiago Renei" }
+      ],
+      "prev": "Previous quote",
+      "next": "Next quote",
+      "quoteLabel": "Quote",
       "posts": [
         "https://lisbonaisafetyhub.substack.com/p/laish-fellowship-reflections",
         "https://lisbonaisafetyhub.substack.com/p/laish-fellowship-reflections-699",
@@ -214,8 +220,14 @@
       "label": "Dos fellows de 2026",
       "title": "Lê o que a última edição escreveu.",
       "series": "LAISH Fellowship Reflections",
-      "quote": "The fellowship has given me a solid foundation and greater clarity around AI safety. It's also given me hope to see a community in action, working to change things, and a real impulse to do something about it myself.",
-      "quoteBy": "Francisca Bos, empreendedora, fellow do outono de 2026",
+      "quotes": [
+        { "text": "The fellowship has given me a solid foundation and greater clarity around AI safety. It's also given me hope to see a community in action, working to change things, and a real impulse to do something about it myself.", "by": "Francisca Bos, empreendedora, fellow do outono de 2026", "photo": "/people/francisca-bos.jpg", "name": "Francisca Bos" },
+        { "text": "The course gave me more clarity and structured my thinking, but also gave me an opportunity to practise communication and crystallise vague ideas. You cannot make any meaningful change individually, and being part of the group gave me a lot of hope.", "by": "Natasha Kazachenko, gestora de engenharia de IA, fellow do outono de 2026", "name": "Natasha Kazachenko" },
+        { "text": "It pushed the fellows to be creative in the discussions and committed to the readings, while the team also built a great social environment. It was definitely a place to be active rather than just passively watching the debates.", "by": "Thiago Renei, mestrando no ISCTE, fellow do outono de 2026", "name": "Thiago Renei" }
+      ],
+      "prev": "Citação anterior",
+      "next": "Citação seguinte",
+      "quoteLabel": "Citação",
       "posts": [
         "https://lisbonaisafetyhub.substack.com/p/laish-fellowship-reflections",
         "https://lisbonaisafetyhub.substack.com/p/laish-fellowship-reflections-699",
