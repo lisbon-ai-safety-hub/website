@@ -224,7 +224,10 @@ ${hero(ctx, { tagText: c.hero.tag, title: c.hero.title, lede: c.hero.lede })}
 // ------------------------------------------------------------------ Fellowship
 export function fellowship(ctx) {
   const c = ctx.page('fellowship');
-  const posts = ctx.data.posts.posts.filter((p) => p.kind === 'reflection').slice().reverse();
+  const byUrl = new Map(ctx.data.posts.posts.map((p) => [p.url, p]));
+  // Posts shown under the reflections: the list in fellowship.json, or else every fellowship reflection, oldest first.
+  const posts = c.reflections.posts ? c.reflections.posts.map((u) => byUrl.get(u)).filter(Boolean) : ctx.data.posts.posts.filter((p) => p.kind === 'reflection').slice().reverse();
+  const kinds = ctx.page('writing').kinds;
   const facts = `<div class="facts"><p class="label" style="padding-bottom: 14px; color: var(--sage)">${esc(c.facts.label)}</p><dl>${c.facts.items.map(([k, v]) => `<div class="facts__row"><dt>${esc(k)}</dt><dd>${inline(v)}</dd></div>`).join('')}</dl></div>`;
   const body = `
 ${hero(ctx, {
@@ -249,10 +252,10 @@ ${c.tracks ? `<section id="tracks" aria-labelledby="tracks-title">
   </div>
 </section>
 
-<section class="wrap section--tight-bottom stack" aria-labelledby="audiences" style="gap: 28px">
+<section class="wrap section section--tight-bottom stack" aria-labelledby="audiences" style="gap: 28px">
   ${sectionTitle({ label: c.audiences.label, title: c.audiences.title, id: 'audiences' })}
   <div class="row row--wide">${c.audiences.items.map((it) => `<div class="card card--mist" style="padding: 32px"><h3 class="title">${esc(it.title)}</h3><p class="card__text">${esc(it.text)}</p></div>`).join('')}</div>
-  <p class="muted small">${esc(c.audiences.outreach)}</p>
+  ${c.audiences.outreach ? `<p class="muted small">${esc(c.audiences.outreach)}</p>` : ''}
 </section>
 <section class="wrap section--tight-bottom" aria-label="${esc(c.who.label)}">
   <div class="row row--wide">
@@ -271,7 +274,7 @@ ${c.tracks ? `<section id="tracks" aria-labelledby="tracks-title">
 <section id="reflections" class="band-mist" aria-labelledby="fellows">
   <div class="wrap section stack">
     ${sectionTitle({ label: c.reflections.label, title: c.reflections.title, id: 'fellows' })}
-    <div class="row">${posts.map((p) => `<a class="card" href="${esc(p.url)}" rel="noopener"><span class="small muted">${esc(c.reflections.series)} · ${esc(dateParts(ctx.lang, p.date).full)}</span><span class="title">${esc(p.title)}</span>${byline(ctx, p) ? `<span class="small muted">${esc(byline(ctx, p))}</span>` : ''}<span class="card__cta">${esc(ctx.t.onSubstack)} →</span></a>`).join('')}</div>
+    <div class="row">${posts.map((p) => `<a class="card" href="${esc(p.url)}" rel="noopener"><span class="small muted">${esc(p.kind === 'reflection' ? c.reflections.series : kinds[p.kind] || '')} · ${esc(dateParts(ctx.lang, p.date).full)}</span><span class="title">${esc(p.title)}</span>${byline(ctx, p) ? `<span class="small muted">${esc(byline(ctx, p))}</span>` : ''}<span class="card__cta">${esc(ctx.t.onSubstack)} →</span></a>`).join('')}</div>
     <figure class="card" style="margin: 0; padding: 36px">
       <blockquote class="title" style="margin: 0; font-size: 26px">"${inline(c.reflections.quote)}"</blockquote>
       <figcaption class="muted">${inline(c.reflections.quoteBy)}</figcaption>

@@ -18,7 +18,7 @@
         ["Duration", "6 weeks"],
         ["Format", "In person, once a week: a 1-hour lecture, then 1 hour of project co-working"],
         ["Starts", "Early February 2027, on Tuesdays and Wednesdays. [Confirm dates and which day each track meets.]"],
-        ["Where", "Lisbon. [Confirm venue.]"],
+        ["Where", "Lisbon (in person)"],
         ["Prerequisite", "BlueDot's intro AI safety course, or equivalent experience"],
         ["You leave with", "A finished project that you present on the final day"],
         ["Cost", "Free"]
@@ -27,7 +27,7 @@
     "tracks": {
       "label": "Choose your track",
       "title": "Two tracks. One application each.",
-      "intro": "Both tracks are advanced: there is no intro track this round. Apply to the one that fits the project you want to work on.",
+      "intro": "Apply for the track best suited to your skills and background.",
       "note": "Not sure which track fits? [Write to us](/contact) before you apply.",
       "items": [
         {
@@ -65,8 +65,7 @@
       "items": [
         { "title": "For students", "text": "Leave with a real piece of AI safety work: a starting point for your thesis, a research application or your next fellowship." },
         { "title": "For professionals", "text": "Apply the skills you already have to an AI safety problem, and build a portfolio piece for a move into the field." }
-      ],
-      "outreach": "We reach out to students at ISCTE, Nova SBE and Técnico. Everyone is welcome, from any university or none."
+      ]
     },
     "who": {
       "label": "Who it is for",
@@ -76,7 +75,7 @@
     "know": {
       "label": "Good to know",
       "title": "Free, in person, in English.",
-      "items": ["There is no remote option.", "We cannot cover travel or accommodation.", "Sessions are in English. [Confirm.]", "Answers on the application must be your own thoughts, not written with AI."]
+      "items": ["There is no remote option.", "We cannot cover travel or accommodation.", "Sessions are in English.", "Answers on the application must be your own thoughts, not written with AI."]
     },
     "after": {
       "label": "After the fellowship",
@@ -93,8 +92,13 @@
       "label": "From the 2026 fellows",
       "title": "Read what the last cohort wrote.",
       "series": "LAISH Fellowship Reflections",
-      "quote": "[Quote from a 2026 fellow, with consent.]",
-      "quoteBy": "[Name], [study or job]"
+      "quote": "The fellowship has given me a solid foundation and greater clarity around AI safety. It's also given me hope to see a community in action, working to change things, and a real impulse to do something about it myself.",
+      "quoteBy": "Francisca Bos, entrepreneur, autumn 2026 fellow",
+      "posts": [
+        "https://lisbonaisafetyhub.substack.com/p/laish-fellowship-reflections",
+        "https://lisbonaisafetyhub.substack.com/p/laish-fellowship-reflections-699",
+        "https://lisbonaisafetyhub.substack.com/p/ai-safety-what-does-sex-have-to-do"
+      ]
     },
     "faq": {
       "label": "Frequently asked",
@@ -136,7 +140,7 @@
         ["Duração", "6 semanas"],
         ["Formato", "Presencial, uma vez por semana: 1 hora de palestra e 1 hora de trabalho conjunto no projeto"],
         ["Início", "Começo de fevereiro de 2027, às terças e quartas. [Confirmar datas e o dia de cada vertente.]"],
-        ["Local", "Lisboa. [Confirmar local.]"],
+        ["Local", "Lisboa (presencial)"],
         ["Pré-requisito", "O curso introdutório de segurança da IA da BlueDot, ou experiência equivalente"],
         ["No fim, tens", "Um projeto concluído, que apresentas no último dia"],
         ["Custo", "Gratuito"]
@@ -145,7 +149,7 @@
     "tracks": {
       "label": "Escolhe a tua vertente",
       "title": "Duas vertentes. Uma candidatura para cada.",
-      "intro": "As duas vertentes são avançadas: nesta edição não há vertente introdutória. Candidata-te à que melhor se adequa ao projeto que queres fazer.",
+      "intro": "Candidata-te à vertente mais adequada às tuas competências e ao teu percurso.",
       "note": "Não sabes que vertente escolher? [Escreve-nos](/pt/contact) antes de te candidatares.",
       "items": [
         {
@@ -183,8 +187,7 @@
       "items": [
         { "title": "Para estudantes", "text": "Sai com um trabalho real em segurança da IA: um ponto de partida para a tua tese, uma candidatura de investigação ou o teu próximo fellowship." },
         { "title": "Para profissionais", "text": "Aplica as competências que já tens a um problema de segurança da IA e cria um trabalho de portefólio para mudares para esta área." }
-      ],
-      "outreach": "Divulgamos o fellowship junto de estudantes do ISCTE, da Nova SBE e do Técnico. Todas as pessoas são bem-vindas, de qualquer universidade ou de nenhuma."
+      ]
     },
     "who": {
       "label": "Para quem é",
@@ -194,7 +197,7 @@
     "know": {
       "label": "Bom saber",
       "title": "Gratuito, presencial, em inglês.",
-      "items": ["Não há opção remota.", "Não conseguimos cobrir despesas de viagem ou alojamento.", "As sessões são em inglês. [Confirmar.]", "As respostas na candidatura têm de ser as tuas próprias ideias, sem recurso a IA."]
+      "items": ["Não há opção remota.", "Não conseguimos cobrir despesas de viagem ou alojamento.", "As sessões são em inglês.", "As respostas na candidatura têm de ser as tuas próprias ideias, sem recurso a IA."]
     },
     "after": {
       "label": "Depois do fellowship",
@@ -211,8 +214,13 @@
       "label": "Dos fellows de 2026",
       "title": "Lê o que a última edição escreveu.",
       "series": "LAISH Fellowship Reflections",
-      "quote": "[Citação de um fellow de 2026, com consentimento.]",
-      "quoteBy": "[Nome], [estudos ou profissão]"
+      "quote": "The fellowship has given me a solid foundation and greater clarity around AI safety. It's also given me hope to see a community in action, working to change things, and a real impulse to do something about it myself.",
+      "quoteBy": "Francisca Bos, empreendedora, fellow do outono de 2026",
+      "posts": [
+        "https://lisbonaisafetyhub.substack.com/p/laish-fellowship-reflections",
+        "https://lisbonaisafetyhub.substack.com/p/laish-fellowship-reflections-699",
+        "https://lisbonaisafetyhub.substack.com/p/ai-safety-what-does-sex-have-to-do"
+      ]
     },
     "faq": {
       "label": "Perguntas frequentes",
