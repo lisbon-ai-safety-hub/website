@@ -54,7 +54,7 @@ The build also writes `_headers` (security headers), `_redirects` (old Lovable r
 ## Before launch
 
 - [ ] Run `sh scripts/get-fonts.sh` on a computer with internet access, then commit `src/static/fonts/`. Until then, the site uses a system font.
-- [ ] Add the Conthrax wordmark as outlined SVG paths in `src/static/laish-wordmark.svg`. The header uses it when the file is there. Do not use the Conthrax font file on the web: its licence does not allow it.
+- [x] Add the Conthrax wordmark as outlined SVG paths in `src/static/laish-wordmark.svg`. The header uses it when the file is there. Do not use the Conthrax font file on the web: its licence does not allow it.
 - [ ] Fill in all placeholders (see `CONTENT-TODO.md` and `npm run check`).
 - [ ] A native speaker reads all Portuguese text.
 - [ ] Set `"draft": false` in `src/content/site.json`. This removes the yellow bar.
