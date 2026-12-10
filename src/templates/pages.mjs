@@ -136,7 +136,7 @@ export function home(ctx) {
   const body = `
 ${hero(ctx, {
   tagText: c.hero.tag, title: c.hero.title, lede: c.hero.lede,
-  actions: `<div class="btn-row">${button(ctx, { label: c.hero.primary, href: ctx.href('fellowship') + '#notify', size: 'lg' })}${button(ctx, { label: c.hero.secondary, href: 'discord', variant: 'secondary', size: 'lg' })}</div>`,
+  actions: `<div class="btn-row">${button(ctx, { label: c.hero.primary, href: ctx.href('fellowship') + (c.hero.primaryAnchor || '#notify'), size: 'lg' })}${button(ctx, { label: c.hero.secondary, href: 'discord', variant: 'secondary', size: 'lg' })}</div>`,
   aside: mosaic(),
 })}
 ${next ? `<section class="wrap section--tight-bottom" aria-label="${esc(ctx.t.events.nextUp)}" data-next data-next-empty="hide">${upcoming(ctx).slice(0, 3).map((ev, i) => nextBar(ctx, ev, i > 0)).join('')}</section>` : ''}
@@ -229,22 +229,23 @@ export function fellowship(ctx) {
   const body = `
 ${hero(ctx, {
   top: true, tagText: c.hero.tag, title: c.hero.title, lede: c.hero.lede,
-  actions: `${tag(c.hero.status, { status: true })}<div class="btn-row">${button(ctx, { label: c.hero.primary, href: '#notify', size: 'lg' })}${button(ctx, { label: c.hero.secondary, href: '#reflections', variant: 'secondary', size: 'lg' })}</div>`,
+  actions: `${tag(c.hero.status, { status: true })}<div class="btn-row">${button(ctx, { label: c.hero.primary, href: c.hero.primaryHref || '#notify', size: 'lg' })}${button(ctx, { label: c.hero.secondary, href: '#reflections', variant: 'secondary', size: 'lg' })}</div>`,
   aside: facts,
 })}
+
+${c.tracks ? `<section id="tracks" aria-labelledby="tracks-title">
+  <div class="wrap section stack">
+    ${sectionTitle({ label: c.tracks.label, title: c.tracks.title, intro: c.tracks.intro, id: 'tracks-title' })}
+    <div class="row row--wide">${c.tracks.items.map((it) => `<div class="card card--mist" style="padding: 32px; gap: 16px"><h3 class="title">${esc(it.title)}</h3><p class="card__text">${esc(it.text)}</p><ul class="stack small" style="gap: 8px">${(it.points || []).map((x) => `<li>${inline(x)}</li>`).join('')}</ul><div class="btn-row">${button(ctx, { label: it.cta, href: it.href })}</div></div>`).join('')}</div>
+    ${c.tracks.note ? `<p class="small muted">${inline(c.tracks.note)}</p>` : ''}
+  </div>
+</section>` : ''}
 
 <section class="band-mist" aria-labelledby="explore">
   <div class="wrap section stack">
     ${sectionTitle({ label: c.weeks.label, title: c.weeks.title, intro: c.weeks.intro, id: 'explore' })}
     <ol class="row" style="list-style: none; padding: 0; gap: 16px">${c.weeks.items.map((w, i) => `<li class="week${w.guest ? ' week--guest' : ''}"><span class="index">${pad(i + 1)}</span><h3 class="title">${esc(w.title)}</h3><p class="card__text">${esc(w.text)}</p>${w.guest ? `<span class="tag tag--status tag--small">${esc(c.weeks.guest)}</span>` : ''}</li>`).join('')}</ol>
     <p class="small muted">${inline(c.weeks.note)}</p>
-  </div>
-</section>
-
-<section aria-labelledby="how">
-  <div class="wrap section stack">
-    ${sectionTitle({ label: c.how.label, title: c.how.title, intro: c.how.intro, id: 'how' })}
-    <div class="row">${c.how.items.map((it, i) => `<div class="card"><span class="index small">${pad(i + 1)}</span><h3 class="title">${esc(it.title)}</h3><p class="card__text">${esc(it.text)}</p></div>`).join('')}</div>
   </div>
 </section>
 
