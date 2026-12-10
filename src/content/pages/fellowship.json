@@ -1,7 +1,7 @@
 {
   "en": {
     "title": "AI Safety Fellowship, Winter 2027 · LAISH",
-    "description": "A free, in-person, project-based AI safety fellowship in Lisbon. Two tracks, technical and governance. About 6 weeks from early February 2027.",
+    "description": "A free, in-person, project-based AI safety fellowship in Lisbon. Two tracks, technical and governance. 6 weeks from early February 2027.",
     "hero": {
       "tag": "AI Safety Fellowship · Winter 2027",
       "title": "Go beyond the basics. Build your own AI safety project.",
@@ -15,7 +15,7 @@
       "label": "At a glance",
       "items": [
         ["Tracks", "Technical or governance"],
-        ["Duration", "About 6 weeks"],
+        ["Duration", "6 weeks"],
         ["Format", "In person, once a week: a 1-hour lecture, then 1 hour of project co-working"],
         ["Starts", "Early February 2027, on Tuesdays and Wednesdays. [Confirm dates and which day each track meets.]"],
         ["Where", "Lisbon. [Confirm venue.]"],
@@ -49,7 +49,7 @@
     "weeks": {
       "label": "How it works",
       "title": "Learn each week. Build all the way through.",
-      "intro": "The fellowship runs for about 6 weeks. Your project starts in the first week and grows every week after it.",
+      "intro": "The fellowship runs for 6 weeks. Your project starts in the first week and grows every week after it.",
       "guest": "Guest lecture",
       "note": "Exact dates and lecture topics will be announced before the start.",
       "items": [
@@ -105,7 +105,7 @@
         ["Which track should I choose?", "The technical track is for people who can code and want to do technical research. The governance track is for people interested in policy, law and how AI is governed. Apply to one track only. If you are not sure, write to us."],
         ["Do I need a technical background?", "For the technical track, yes: you should be comfortable writing code. For the governance track, no."],
         ["What does a week look like?", "One in-person session a week: a 1-hour lecture, then 1 hour of co-working on your project. Expect some work on your project between sessions."],
-        ["What counts as a project?", "Anything you can finish in about 6 weeks and present: a research write-up, a LessWrong post, a policy brief, a Substack essay or similar. You pick and scope it in the first week."],
+        ["What counts as a project?", "Anything you can finish in 6 weeks and present: a research write-up, a LessWrong post, a policy brief, a Substack essay or similar. You pick and scope it in the first week."],
         ["Can I participate remotely?", "No. All participants attend in person in Lisbon."],
         ["Does LAISH offer financial support?", "Not at this time. We cannot cover accommodation, travel or other costs."]
       ]
@@ -119,7 +119,7 @@
   },
   "pt": {
     "title": "Fellowship em Segurança da IA, inverno de 2027 · LAISH",
-    "description": "Um fellowship gratuito, presencial e baseado em projetos, em Lisboa. Duas vertentes, técnica e de governação. Cerca de 6 semanas a partir do início de fevereiro de 2027.",
+    "description": "Um fellowship gratuito, presencial e baseado em projetos, em Lisboa. Duas vertentes, técnica e de governação. 6 semanas a partir do início de fevereiro de 2027.",
     "hero": {
       "tag": "Fellowship em Segurança da IA · Inverno de 2027",
       "title": "Vai além do básico. Constrói o teu próprio projeto em segurança da IA.",
@@ -133,7 +133,7 @@
       "label": "Em resumo",
       "items": [
         ["Vertentes", "Técnica ou governação"],
-        ["Duração", "Cerca de 6 semanas"],
+        ["Duração", "6 semanas"],
         ["Formato", "Presencial, uma vez por semana: 1 hora de palestra e 1 hora de trabalho conjunto no projeto"],
         ["Início", "Começo de fevereiro de 2027, às terças e quartas. [Confirmar datas e o dia de cada vertente.]"],
         ["Local", "Lisboa. [Confirmar local.]"],
@@ -167,7 +167,7 @@
     "weeks": {
       "label": "Como funciona",
       "title": "Aprende todas as semanas. Constrói do início ao fim.",
-      "intro": "O fellowship dura cerca de 6 semanas. O teu projeto começa na primeira semana e cresce em cada semana seguinte.",
+      "intro": "O fellowship dura 6 semanas. O teu projeto começa na primeira semana e cresce em cada semana seguinte.",
       "guest": "Palestra convidada",
       "note": "As datas exatas e os temas das palestras serão anunciados antes do início.",
       "items": [
@@ -223,7 +223,7 @@
         ["Que vertente devo escolher?", "A vertente técnica é para quem sabe programar e quer fazer investigação técnica. A vertente de governação é para quem se interessa por políticas públicas, direito e pela forma como a IA é governada. Candidata-te a uma só vertente. Se tiveres dúvidas, escreve-nos."],
         ["Preciso de conhecimentos técnicos?", "Para a vertente técnica, sim: deves estar à vontade a escrever código. Para a vertente de governação, não."],
         ["Como é uma semana?", "Uma sessão presencial por semana: 1 hora de palestra e depois 1 hora de trabalho conjunto no teu projeto. Conta com algum trabalho no projeto entre sessões."],
-        ["O que conta como projeto?", "Qualquer coisa que consigas terminar em cerca de 6 semanas e apresentar: um texto de investigação, um post no LessWrong, um policy brief, um ensaio no Substack ou algo semelhante. Escolhes e defines o projeto na primeira semana."],
+        ["O que conta como projeto?", "Qualquer coisa que consigas terminar em 6 semanas e apresentar: um texto de investigação, um post no LessWrong, um policy brief, um ensaio no Substack ou algo semelhante. Escolhes e defines o projeto na primeira semana."],
         ["Posso participar à distância?", "Não. Todas as pessoas participam presencialmente em Lisboa."],
         ["A LAISH dá apoio financeiro?", "De momento, não. Não conseguimos cobrir alojamento, viagens ou outras despesas."]
       ]
