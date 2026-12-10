@@ -7,7 +7,7 @@ const NAV = ['programmes', 'events', 'resources', 'writing', 'about'];
 function brand(ctx) {
   const t = ctx.t;
   const word = ctx.hasWordmark
-    ? `<img class="brand__wordmark" src="/laish-wordmark.svg" alt="${esc(t.orgName)}" width="150" height="30">`
+    ? `<img class="brand__wordmark" src="/laish-wordmark.svg" alt="${esc(t.orgName)}" width="112" height="30">`
     : `<span class="brand__words"><span class="brand__name">L<span class="ai">AI</span>SH</span><span class="brand__sub">${esc(t.orgName)}</span></span>`;
   return `<a class="brand" href="${ctx.href('home')}" aria-label="${esc(t.siteShort)}, ${esc(t.orgName)}">${crow('brand__mark')}${word}</a>`;
 }

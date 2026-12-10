@@ -633,6 +633,7 @@ tr:last-child td { border-bottom: 0; }
   .section { padding-top: 64px; padding-bottom: 64px; }
   .hero { gap: 40px; padding-top: 40px; padding-bottom: 48px; }
   .brand__sub { display: none; }
+  .brand__wordmark { height: 22px; }
   .site-header__inner { flex-wrap: nowrap; }
   .mosaic { max-width: 260px; margin-left: 0; }
   .card, .feature { padding: 24px; }
@@ -653,3 +654,8 @@ tr:last-child td { border-bottom: 0; }
 .partner-grid__item:hover .org-logo__mark, .partner-grid__item:focus-visible .org-logo__mark { background-color: var(--accent-text); }
 .partner-grid__name { font-weight: 700; color: var(--ink); text-decoration: none; text-align: center; }
 @media (max-width: 720px) { .partner-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; } }
+
+/* Very narrow phones: the crow alone, so the header does not overlap */
+@media (max-width: 389px) {
+  .brand__wordmark { display: none; }
+}
