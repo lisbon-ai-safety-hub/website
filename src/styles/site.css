@@ -206,6 +206,7 @@ a.card:hover { border-color: var(--line-strong); }
 .card__text { color: var(--muted); font-size: 16px; line-height: 1.5; }
 .card__cta { margin-top: auto; padding-top: var(--space-2); font-weight: 700; color: var(--accent-text); }
 .card--ink .card__cta { color: var(--sage); }
+a.card--ink:hover, a.card--ink:focus-visible { color: var(--on-ink); background: var(--ink-field); border-color: transparent; }
 .card__top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-3); }
 
 .feature { min-height: 300px; justify-content: space-between; padding: 36px; }
