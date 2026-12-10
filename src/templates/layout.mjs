@@ -279,6 +279,34 @@ export const SCRIPT = `
       });
     });
   });
+  // FAQ: one answer open at a time, opening and closing smoothly.
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.faq').forEach(function (faq) {
+    var items = Array.prototype.slice.call(faq.querySelectorAll('details'));
+    var isOpen = function (d) { return d.open && !d._closing; };
+    var slide = function (d, open) {
+      if (calm || !d.animate) { d.open = open; return; }
+      var summary = d.querySelector('summary');
+      var start = d.offsetHeight;
+      if (d._anim) d._anim.cancel();
+      d._closing = !open;
+      if (open) d.open = true;
+      var end = open ? d.scrollHeight + (d.offsetHeight - d.clientHeight) : summary.offsetHeight + (d.offsetHeight - d.clientHeight);
+      d.style.overflow = 'hidden';
+      var a = d.animate({ height: [start + 'px', end + 'px'] }, { duration: 280, easing: 'cubic-bezier(0.2, 0, 0, 1)' });
+      d._anim = a;
+      a.onfinish = function () { d._anim = null; d._closing = false; d.style.overflow = ''; if (!open) d.open = false; };
+      a.oncancel = function () { d._anim = null; d.style.overflow = ''; };
+    };
+    items.forEach(function (d) {
+      d.querySelector('summary').addEventListener('click', function (e) {
+        e.preventDefault();
+        var open = !isOpen(d);
+        if (open) items.forEach(function (o) { if (o !== d && isOpen(o)) slide(o, false); });
+        slide(d, open);
+      });
+    });
+  });
 })();
 `;
 
