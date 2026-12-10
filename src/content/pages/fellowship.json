@@ -1,88 +1,97 @@
 {
   "en": {
-    "title": "Foundations of AI Safety Fellowship · LAISH",
-    "description": "A free, in-person, 8-week fellowship in Lisbon on the risks of advanced AI and how to help. No technical background needed.",
+    "title": "AI Safety Fellowship, Winter 2027 · LAISH",
+    "description": "A free, in-person, project-based AI safety fellowship in Lisbon. Two tracks, technical and governance. About 6 weeks from early February 2027.",
     "hero": {
-      "tag": "Foundations of AI Safety Fellowship",
-      "title": "A grounding in AI safety, in eight weeks.",
-      "lede": "A free, in-person fellowship in Lisbon for students and working professionals. Learn the risks of advanced AI and the practical ways you can help. No technical background needed.",
-      "status": "Applications closed · Next cohort: Q1 2027",
-      "primary": "Tell me when applications open",
+      "tag": "AI Safety Fellowship · Winter 2027",
+      "title": "Go beyond the basics. Build your own AI safety project.",
+      "lede": "A free, in-person fellowship in Lisbon for people who already know the foundations of AI safety. Choose the technical or the governance track. Each week has a lecture and project co-working, and you present your own project on the final day.",
+      "status": "Applications open · Starts early February 2027",
+      "primary": "Apply now",
+      "primaryHref": "#tracks",
       "secondary": "Read the fellows' reflections"
     },
     "facts": {
       "label": "At a glance",
       "items": [
-        ["Duration", "8 weeks"],
-        ["Format", "In person, one 2-hour evening session a week"],
-        ["Where", "Lisbon, about 10 minutes' walk from Entrecampos station and ISCTE"],
-        ["Workload", "About 2 hours of reading a week, plus the session"],
-        ["Cost", "Free"],
-        ["Certificate", "From Lens Academy, when you attend 6 of 8 sessions"],
-        ["Next cohort", "Q1 2027. Dates to be announced."]
+        ["Tracks", "Technical or governance"],
+        ["Duration", "About 6 weeks"],
+        ["Format", "In person, once a week: a 1-hour lecture, then 1 hour of project co-working"],
+        ["Starts", "Early February 2027, on Tuesdays and Wednesdays. [Confirm dates and which day each track meets.]"],
+        ["Where", "Lisbon. [Confirm venue.]"],
+        ["Prerequisite", "BlueDot's intro AI safety course, or equivalent experience"],
+        ["You leave with", "A finished project that you present on the final day"],
+        ["Cost", "Free"]
+      ]
+    },
+    "tracks": {
+      "label": "Choose your track",
+      "title": "Two tracks. One application each.",
+      "intro": "Both tracks are advanced: there is no intro track this round. Apply to the one that fits the project you want to work on.",
+      "note": "Not sure which track fits? [Write to us](/contact) before you apply.",
+      "items": [
+        {
+          "title": "Technical track",
+          "text": "For people who can code and want to work on technical AI safety research.",
+          "points": ["Topics such as interpretability, evaluations, scalable oversight and robustness.", "Your project could be a small research result, a replication or a LessWrong post."],
+          "cta": "Apply: technical track",
+          "href": "fellowshipTechnical"
+        },
+        {
+          "title": "Governance track",
+          "text": "For people from policy, law, international relations and related fields who want to work on how AI is governed.",
+          "points": ["Topics such as the EU AI Act, compute governance, international coordination and Portugal's role.", "Your project could be a policy brief, a research write-up or a Substack essay."],
+          "cta": "Apply: governance track",
+          "href": "fellowshipGovernance"
+        }
       ]
     },
     "weeks": {
-      "label": "What you will explore",
-      "title": "Eight weeks, from capabilities to your next step.",
-      "intro": "Six discussion weeks and two guest lectures from people who already work in AI safety. Then an optional co-working and career day.",
+      "label": "How it works",
+      "title": "Learn each week. Build all the way through.",
+      "intro": "The fellowship runs for about 6 weeks. Your project starts in the first week and grows every week after it.",
       "guest": "Guest lecture",
-      "note": "Week plan from the autumn 2026 cohort.",
+      "note": "Exact dates and lecture topics will be announced before the start.",
       "items": [
-        { "title": "Capabilities", "text": "How AI systems are built, measured and forecast." },
-        { "title": "Risks", "text": "Misuse, misalignment and systemic risks, and the first strategies against them." },
-        { "title": "Strategies and governance", "text": "Defence in depth, compute governance and international coordination." },
-        { "title": "Evaluations", "text": "Benchmarks, dangerous-capability tests and a deployment-board simulation." },
-        { "title": "Europe", "text": "The EU AI Act, verification and the role of middle powers.", "guest": true },
-        { "title": "Specification gaming", "text": "How systems pursue the wrong goal, and goal misgeneralisation." },
-        { "title": "Safety cases", "text": "Red-team a lab's safety plan, then choose your first step." },
-        { "title": "Careers", "text": "Roles in AI safety and how to make the move.", "guest": true }
-      ]
-    },
-    "how": {
-      "label": "How a session works",
-      "title": "Less lecture, more argument.",
-      "intro": "Come with the reading done, ready to discuss and debate. Bring a laptop or tablet. An accountability buddy keeps you on track between sessions.",
-      "items": [
-        { "title": "Small tables", "text": "You work in tables of 3 or 4 and change tables every round, so you meet everyone in the cohort." },
-        { "title": "Simulations and debates", "text": "Negotiate an international AI agreement. Sit on a lab's deployment board. Argue both sides of a question." },
-        { "title": "Readings with a tutor", "text": "The readings run on Lens Academy, based on the AI Safety Atlas, with an AI tutor for any term you get stuck on." }
+        { "title": "Choose your question", "text": "In week one, pick a question in your track and scope a project you can finish in 6 weeks." },
+        { "title": "Lecture, then build", "text": "Each week: a 1-hour lecture on a core topic in your track, then 1 hour working on your project alongside your cohort." },
+        { "title": "Feedback as you go", "text": "Share progress every week and get feedback from your track coordinator and mentors who work in AI safety." },
+        { "title": "Present your work", "text": "On the final day, present your project to the cohort and guests." }
       ]
     },
     "audiences": {
       "label": "Why join",
-      "title": "Two ways to make a difference.",
+      "title": "Turn what you know into work you can show.",
       "items": [
-        { "title": "For students", "text": "Choose your direction early. Learn where AI safety needs people, and point your degree, thesis or research at the problems that matter most." },
-        { "title": "For professionals", "text": "Use the skills you already have. Change how your organisation builds or uses AI, or move into an AI safety role." }
+        { "title": "For students", "text": "Leave with a real piece of AI safety work: a starting point for your thesis, a research application or your next fellowship." },
+        { "title": "For professionals", "text": "Apply the skills you already have to an AI safety problem, and build a portfolio piece for a move into the field." }
       ],
       "outreach": "We reach out to students at ISCTE, Nova SBE and Técnico. Everyone is welcome, from any university or none."
     },
     "who": {
       "label": "Who it is for",
-      "title": "Students and professionals in Lisbon.",
-      "items": ["You live in Lisbon, or you move here before the start.", "You study or work in any field. Curiosity is enough.", "You can come in person every week."]
+      "title": "People ready to go deeper.",
+      "items": ["You have done BlueDot's intro AI safety course, or have equivalent experience.", "You live in Lisbon, or you move here before the start.", "You can come in person every week.", "You want to make something, not only read about it."]
     },
     "know": {
       "label": "Good to know",
       "title": "Free, in person, in English.",
-      "items": ["There is no remote option.", "We cannot cover travel or accommodation.", "Sessions are in English. [Confirm.]"]
+      "items": ["There is no remote option.", "We cannot cover travel or accommodation.", "Sessions are in English. [Confirm.]", "Answers on the application must be your own thoughts, not written with AI."]
     },
     "after": {
       "label": "After the fellowship",
       "title": "The end of the course is the start.",
       "items": [
-        { "title": "Certificate", "text": "A certificate of completion from Lens Academy." },
+        { "title": "A finished project", "text": "A piece of work with your name on it that you can show to programmes and employers." },
+        { "title": "Write with us", "text": "Publish your project or reflections on the LAISH Substack." },
         { "title": "A place in the community", "text": "Stay part of LAISH: the Discord, our events and the people from your cohort." },
         { "title": "Career guidance, for life", "text": "One-to-one advice on courses, fellowships and roles in AI safety." },
-        { "title": "Free events, for life", "text": "Free entry to all LAISH events and lectures." },
-        { "title": "Mentored projects", "text": "Projects in AI safety with a mentor, for selected graduates. In development." },
-        { "title": "Write with us", "text": "Publish your essays and reflections on the LAISH Substack." }
+        { "title": "Free events, for life", "text": "Free entry to all LAISH events and lectures." }
       ]
     },
     "reflections": {
       "label": "From the 2026 fellows",
-      "title": "Read what the cohort wrote.",
+      "title": "Read what the last cohort wrote.",
       "series": "LAISH Fellowship Reflections",
       "quote": "[Quote from a 2026 fellow, with consent.]",
       "quoteBy": "[Name], [study or job]"
@@ -91,105 +100,116 @@
       "label": "Frequently asked",
       "title": "Questions about the fellowship.",
       "items": [
-        ["Who is this fellowship for?", "Students and working professionals who live in Lisbon and want to learn about AI safety and how to contribute. If you are not based in Lisbon, or not moving here before the start, this course is not right for you. We are happy to recommend other options."],
-        ["Where is the fellowship based?", "All sessions are in person in Lisbon, about a 10-minute walk from Entrecampos station and ISCTE."],
-        ["Can I participate remotely?", "No. All participants attend in person."],
-        ["Does LAISH offer financial support?", "Not at this time. We cannot cover accommodation, travel or other costs. Participants already live in Lisbon and cover their own travel."],
-        ["What does the coursework look like?", "The material is based on the AI Safety Atlas, on a platform made by Lens Academy. Expect about 2 hours of work a week plus a 2-hour session with guided discussions and activities. Six weeks follow this format; two weeks are guest lectures from AI safety experts."],
-        ["What happens after I complete the course?", "You receive a certificate from Lens Academy and stay part of the LAISH community, with career guidance for life and free entry to our events. We are building mentored projects for selected graduates. The end of the fellowship is the start of our work together."]
+        ["Who is this fellowship for?", "People in Lisbon who already know the basics of AI safety and want to work on a project of their own. If you are new to the field, start with [BlueDot's free intro courses](https://bluedot.org) and our events. We run fellowships twice a year."],
+        ["Do I need to have done an intro course?", "Yes, BlueDot's intro AI safety course or equivalent experience, such as another AI safety course or fellowship, or relevant research or work. Tell us about it in your application."],
+        ["Which track should I choose?", "The technical track is for people who can code and want to do technical research. The governance track is for people interested in policy, law and how AI is governed. Apply to one track only. If you are not sure, write to us."],
+        ["Do I need a technical background?", "For the technical track, yes: you should be comfortable writing code. For the governance track, no."],
+        ["What does a week look like?", "One in-person session a week: a 1-hour lecture, then 1 hour of co-working on your project. Expect some work on your project between sessions."],
+        ["What counts as a project?", "Anything you can finish in about 6 weeks and present: a research write-up, a LessWrong post, a policy brief, a Substack essay or similar. You pick and scope it in the first week."],
+        ["Can I participate remotely?", "No. All participants attend in person in Lisbon."],
+        ["Does LAISH offer financial support?", "Not at this time. We cannot cover accommodation, travel or other costs."]
       ]
     },
     "cta": {
-      "label": "Next cohort",
-      "title": "Find out when the next cohort opens.",
+      "label": "Not ready to apply?",
+      "title": "Hear about future cohorts first.",
       "text": "Subscribe to the newsletter. We announce every new round there first.",
       "button": "Notify me"
     }
   },
   "pt": {
-    "title": "Fellowship em Fundamentos da Segurança da IA · LAISH",
-    "description": "Um fellowship gratuito e presencial de 8 semanas em Lisboa sobre os riscos da IA avançada e como ajudar. Não precisas de conhecimentos técnicos.",
+    "title": "Fellowship em Segurança da IA, inverno de 2027 · LAISH",
+    "description": "Um fellowship gratuito, presencial e baseado em projetos, em Lisboa. Duas vertentes, técnica e de governação. Cerca de 6 semanas a partir do início de fevereiro de 2027.",
     "hero": {
-      "tag": "Fellowship em Fundamentos da Segurança da IA",
-      "title": "Uma base em segurança da IA, em oito semanas.",
-      "lede": "Um fellowship gratuito e presencial em Lisboa para estudantes e profissionais. Conhece os riscos da IA avançada e as formas práticas de ajudar. Não precisas de conhecimentos técnicos.",
-      "status": "Candidaturas encerradas · Próxima edição: 1.º trimestre de 2027",
-      "primary": "Avisa-me quando abrirem as candidaturas",
+      "tag": "Fellowship em Segurança da IA · Inverno de 2027",
+      "title": "Vai além do básico. Constrói o teu próprio projeto em segurança da IA.",
+      "lede": "Um fellowship gratuito e presencial em Lisboa para quem já conhece os fundamentos da segurança da IA. Escolhe a vertente técnica ou a de governação. Todas as semanas há uma palestra e trabalho conjunto no projeto, e no último dia apresentas o teu próprio projeto.",
+      "status": "Candidaturas abertas · Início no começo de fevereiro de 2027",
+      "primary": "Candidata-te",
+      "primaryHref": "#tracks",
       "secondary": "Lê as reflexões dos fellows"
     },
     "facts": {
       "label": "Em resumo",
       "items": [
-        ["Duração", "8 semanas"],
-        ["Formato", "Presencial, uma sessão de 2 horas ao fim do dia, por semana"],
-        ["Local", "Lisboa, a cerca de 10 minutos a pé da estação de Entrecampos e do ISCTE"],
-        ["Carga de trabalho", "Cerca de 2 horas de leitura por semana, mais a sessão"],
-        ["Custo", "Gratuito"],
-        ["Certificado", "Da Lens Academy, se participares em 6 das 8 sessões"],
-        ["Próxima edição", "1.º trimestre de 2027. Datas a anunciar."]
+        ["Vertentes", "Técnica ou governação"],
+        ["Duração", "Cerca de 6 semanas"],
+        ["Formato", "Presencial, uma vez por semana: 1 hora de palestra e 1 hora de trabalho conjunto no projeto"],
+        ["Início", "Começo de fevereiro de 2027, às terças e quartas. [Confirmar datas e o dia de cada vertente.]"],
+        ["Local", "Lisboa. [Confirmar local.]"],
+        ["Pré-requisito", "O curso introdutório de segurança da IA da BlueDot, ou experiência equivalente"],
+        ["No fim, tens", "Um projeto concluído, que apresentas no último dia"],
+        ["Custo", "Gratuito"]
+      ]
+    },
+    "tracks": {
+      "label": "Escolhe a tua vertente",
+      "title": "Duas vertentes. Uma candidatura para cada.",
+      "intro": "As duas vertentes são avançadas: nesta edição não há vertente introdutória. Candidata-te à que melhor se adequa ao projeto que queres fazer.",
+      "note": "Não sabes que vertente escolher? [Escreve-nos](/pt/contact) antes de te candidatares.",
+      "items": [
+        {
+          "title": "Vertente técnica",
+          "text": "Para quem sabe programar e quer trabalhar em investigação técnica em segurança da IA.",
+          "points": ["Temas como interpretabilidade, avaliações, supervisão escalável e robustez.", "O teu projeto pode ser um pequeno resultado de investigação, uma replicação ou um post no LessWrong."],
+          "cta": "Candidatura: vertente técnica",
+          "href": "fellowshipTechnical"
+        },
+        {
+          "title": "Vertente de governação",
+          "text": "Para quem vem das políticas públicas, do direito, das relações internacionais ou de áreas próximas e quer trabalhar na forma como a IA é governada.",
+          "points": ["Temas como o Regulamento Europeu da IA, a governação da computação, a coordenação internacional e o papel de Portugal.", "O teu projeto pode ser um policy brief, um texto de investigação ou um ensaio no Substack."],
+          "cta": "Candidatura: vertente de governação",
+          "href": "fellowshipGovernance"
+        }
       ]
     },
     "weeks": {
-      "label": "O que vais explorar",
-      "title": "Oito semanas, das capacidades ao teu próximo passo.",
-      "intro": "Seis semanas de discussão e duas palestras de pessoas que já trabalham em segurança da IA. No fim, um dia opcional de trabalho conjunto e orientação de carreira.",
+      "label": "Como funciona",
+      "title": "Aprende todas as semanas. Constrói do início ao fim.",
+      "intro": "O fellowship dura cerca de 6 semanas. O teu projeto começa na primeira semana e cresce em cada semana seguinte.",
       "guest": "Palestra convidada",
-      "note": "Plano semanal da edição do outono de 2026.",
+      "note": "As datas exatas e os temas das palestras serão anunciados antes do início.",
       "items": [
-        { "title": "Capacidades", "text": "Como os sistemas de IA são construídos, medidos e previstos." },
-        { "title": "Riscos", "text": "Uso indevido, desalinhamento e riscos sistémicos, e as primeiras estratégias para os enfrentar." },
-        { "title": "Estratégias e governação", "text": "Defesa em profundidade, governação da computação e coordenação internacional." },
-        { "title": "Avaliações", "text": "Benchmarks, testes de capacidades perigosas e uma simulação de um conselho de lançamento." },
-        { "title": "Europa", "text": "O Regulamento Europeu da IA, a verificação e o papel das potências médias.", "guest": true },
-        { "title": "Specification gaming", "text": "Como os sistemas perseguem o objetivo errado, e a generalização errada de objetivos." },
-        { "title": "Safety cases", "text": "Testa a fundo o plano de segurança de um laboratório e escolhe o teu primeiro passo." },
-        { "title": "Carreiras", "text": "Funções em segurança da IA e como fazer a transição.", "guest": true }
-      ]
-    },
-    "how": {
-      "label": "Como funciona uma sessão",
-      "title": "Menos aula, mais debate.",
-      "intro": "Vem com a leitura feita, pronto para discutir e debater. Traz um portátil ou tablet. Um colega de acompanhamento ajuda-te a manter o ritmo entre sessões.",
-      "items": [
-        { "title": "Mesas pequenas", "text": "Trabalhas em mesas de 3 ou 4 pessoas e mudas de mesa a cada ronda, para conheceres todo o grupo." },
-        { "title": "Simulações e debates", "text": "Negoceia um acordo internacional sobre IA. Senta-te no conselho de lançamento de um laboratório. Defende os dois lados de uma questão." },
-        { "title": "Leituras com tutor", "text": "As leituras estão na Lens Academy, com base no AI Safety Atlas, e um tutor de IA ajuda-te com qualquer termo difícil." }
+        { "title": "Escolhe a tua pergunta", "text": "Na primeira semana, escolhe uma pergunta na tua vertente e define um projeto que consigas terminar em 6 semanas." },
+        { "title": "Palestra, depois projeto", "text": "Todas as semanas: 1 hora de palestra sobre um tema central da tua vertente e depois 1 hora a trabalhar no teu projeto ao lado do teu grupo." },
+        { "title": "Feedback ao longo do caminho", "text": "Partilha o teu progresso todas as semanas e recebe feedback do coordenador da vertente e de mentores que trabalham em segurança da IA." },
+        { "title": "Apresenta o teu trabalho", "text": "No último dia, apresenta o teu projeto ao grupo e aos convidados." }
       ]
     },
     "audiences": {
       "label": "Porquê participar",
-      "title": "Duas formas de fazer a diferença.",
+      "title": "Transforma o que sabes em trabalho que podes mostrar.",
       "items": [
-        { "title": "Para estudantes", "text": "Escolhe o teu rumo cedo. Descobre onde a segurança da IA precisa de pessoas e orienta o teu curso, a tua tese ou a tua investigação para os problemas que mais importam." },
-        { "title": "Para profissionais", "text": "Usa as competências que já tens. Muda a forma como a tua organização desenvolve ou usa IA, ou passa para uma função em segurança da IA." }
+        { "title": "Para estudantes", "text": "Sai com um trabalho real em segurança da IA: um ponto de partida para a tua tese, uma candidatura de investigação ou o teu próximo fellowship." },
+        { "title": "Para profissionais", "text": "Aplica as competências que já tens a um problema de segurança da IA e cria um trabalho de portefólio para mudares para esta área." }
       ],
       "outreach": "Divulgamos o fellowship junto de estudantes do ISCTE, da Nova SBE e do Técnico. Todas as pessoas são bem-vindas, de qualquer universidade ou de nenhuma."
     },
     "who": {
       "label": "Para quem é",
-      "title": "Estudantes e profissionais em Lisboa.",
-      "items": ["Vives em Lisboa, ou mudas-te para cá antes do início.", "Estudas ou trabalhas em qualquer área. Basta curiosidade.", "Podes vir presencialmente todas as semanas."]
+      "title": "Para quem está pronto para ir mais fundo.",
+      "items": ["Fizeste o curso introdutório de segurança da IA da BlueDot, ou tens experiência equivalente.", "Vives em Lisboa, ou mudas-te para cá antes do início.", "Podes vir presencialmente todas as semanas.", "Queres criar algo, e não só ler sobre o tema."]
     },
     "know": {
       "label": "Bom saber",
       "title": "Gratuito, presencial, em inglês.",
-      "items": ["Não há opção remota.", "Não conseguimos cobrir despesas de viagem ou alojamento.", "As sessões são em inglês. [Confirmar.]"]
+      "items": ["Não há opção remota.", "Não conseguimos cobrir despesas de viagem ou alojamento.", "As sessões são em inglês. [Confirmar.]", "As respostas na candidatura têm de ser as tuas próprias ideias, sem recurso a IA."]
     },
     "after": {
       "label": "Depois do fellowship",
       "title": "O fim do curso é o começo.",
       "items": [
-        { "title": "Certificado", "text": "Um certificado de conclusão da Lens Academy." },
+        { "title": "Um projeto concluído", "text": "Um trabalho com o teu nome que podes mostrar a programas e empregadores." },
+        { "title": "Escreve connosco", "text": "Publica o teu projeto ou as tuas reflexões no Substack da LAISH." },
         { "title": "Um lugar na comunidade", "text": "Continuas a fazer parte da LAISH: o Discord, os nossos eventos e as pessoas da tua edição." },
         { "title": "Orientação de carreira, para sempre", "text": "Aconselhamento individual sobre cursos, fellowships e funções em segurança da IA." },
-        { "title": "Eventos gratuitos, para sempre", "text": "Entrada gratuita em todos os eventos e palestras da LAISH." },
-        { "title": "Projetos com mentoria", "text": "Projetos em segurança da IA com um mentor, para diplomados selecionados. Em desenvolvimento." },
-        { "title": "Escreve connosco", "text": "Publica os teus ensaios e reflexões no Substack da LAISH." }
+        { "title": "Eventos gratuitos, para sempre", "text": "Entrada gratuita em todos os eventos e palestras da LAISH." }
       ]
     },
     "reflections": {
       "label": "Dos fellows de 2026",
-      "title": "Lê o que o grupo escreveu.",
+      "title": "Lê o que a última edição escreveu.",
       "series": "LAISH Fellowship Reflections",
       "quote": "[Citação de um fellow de 2026, com consentimento.]",
       "quoteBy": "[Nome], [estudos ou profissão]"
@@ -198,17 +218,19 @@
       "label": "Perguntas frequentes",
       "title": "Dúvidas sobre o fellowship.",
       "items": [
-        ["Para quem é este fellowship?", "Para estudantes e profissionais que vivem em Lisboa e querem aprender sobre segurança da IA e sobre como contribuir. Se não vives em Lisboa, nem te vais mudar antes do início, este curso não é para ti. Teremos todo o gosto em recomendar outras opções."],
-        ["Onde decorre o fellowship?", "Todas as sessões são presenciais em Lisboa, a cerca de 10 minutos a pé da estação de Entrecampos e do ISCTE."],
-        ["Posso participar à distância?", "Não. Todas as pessoas participam presencialmente."],
-        ["A LAISH dá apoio financeiro?", "De momento, não. Não conseguimos cobrir alojamento, viagens ou outras despesas. Quem participa já vive em Lisboa e paga as suas deslocações."],
-        ["Como é o trabalho do curso?", "Os materiais baseiam-se no AI Safety Atlas, numa plataforma da Lens Academy. Conta com cerca de 2 horas de trabalho por semana e uma sessão de 2 horas com discussões e atividades guiadas. Seis semanas seguem este formato; duas são palestras de especialistas em segurança da IA."],
-        ["O que acontece depois de concluir o curso?", "Recebes um certificado da Lens Academy e continuas a fazer parte da comunidade LAISH, com orientação de carreira para sempre e entrada gratuita nos nossos eventos. Estamos a preparar projetos com mentoria para diplomados selecionados. O fim do fellowship é o início do nosso trabalho em conjunto."]
+        ["Para quem é este fellowship?", "Para quem vive em Lisboa, já conhece o básico da segurança da IA e quer trabalhar num projeto seu. Se és novo na área, começa pelos [cursos introdutórios gratuitos da BlueDot](https://bluedot.org) e pelos nossos eventos. Fazemos fellowships duas vezes por ano."],
+        ["Preciso de ter feito um curso introdutório?", "Sim, o curso introdutório de segurança da IA da BlueDot ou experiência equivalente, como outro curso ou fellowship em segurança da IA, ou investigação ou trabalho relevante. Fala-nos disso na tua candidatura."],
+        ["Que vertente devo escolher?", "A vertente técnica é para quem sabe programar e quer fazer investigação técnica. A vertente de governação é para quem se interessa por políticas públicas, direito e pela forma como a IA é governada. Candidata-te a uma só vertente. Se tiveres dúvidas, escreve-nos."],
+        ["Preciso de conhecimentos técnicos?", "Para a vertente técnica, sim: deves estar à vontade a escrever código. Para a vertente de governação, não."],
+        ["Como é uma semana?", "Uma sessão presencial por semana: 1 hora de palestra e depois 1 hora de trabalho conjunto no teu projeto. Conta com algum trabalho no projeto entre sessões."],
+        ["O que conta como projeto?", "Qualquer coisa que consigas terminar em cerca de 6 semanas e apresentar: um texto de investigação, um post no LessWrong, um policy brief, um ensaio no Substack ou algo semelhante. Escolhes e defines o projeto na primeira semana."],
+        ["Posso participar à distância?", "Não. Todas as pessoas participam presencialmente em Lisboa."],
+        ["A LAISH dá apoio financeiro?", "De momento, não. Não conseguimos cobrir alojamento, viagens ou outras despesas."]
       ]
     },
     "cta": {
-      "label": "Próxima edição",
-      "title": "Sabe quando abre a próxima edição.",
+      "label": "Ainda não estás pronto?",
+      "title": "Sabe das próximas edições em primeiro lugar.",
       "text": "Subscreve a newsletter. Anunciamos lá cada nova edição em primeiro lugar.",
       "button": "Avisa-me"
     }

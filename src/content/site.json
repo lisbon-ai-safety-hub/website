@@ -12,6 +12,8 @@
     "careerForm": "https://airtable.com/appgHI3XHb2uFp5Li/pagNrrOMzUm6R8Qf3/form",
     "calendar": "[Luma calendar link]",
     "fellowshipNotify": "https://lisbonaisafetyhub.substack.com/subscribe",
+    "fellowshipTechnical": "https://airtable.com/appeIvxVdD1B4y8hU/pagmRNaDUfSPknZRb/form",
+    "fellowshipGovernance": "https://airtable.com/appeIvxVdD1B4y8hU/pagoPX1bjDAgz0bWk/form",
     "whitePaper": "https://docs.google.com/document/d/1t27Gq56E-4fQsDUuOl76H4VB27YSqO4aHDgm8qmM-NY/edit?usp=sharing",
     "lensCourse": "https://lensacademy.org/courses/lisbon-fellowship/module/ai-safety-atlas-capabilities#introduction"
   },
@@ -88,7 +90,7 @@
         },
         {
           "label": "Fellowship",
-          "text": "8 weeks on the foundations of AI safety.",
+          "text": "Winter 2027: technical and governance tracks. Applications open.",
           "href": "fellowship"
         },
         {
@@ -267,7 +269,7 @@
         },
         {
           "label": "Fellowship",
-          "text": "8 semanas sobre os fundamentos da segurança da IA.",
+          "text": "Inverno de 2027: vertentes técnica e de governação. Candidaturas abertas.",
           "href": "fellowship"
         },
         {

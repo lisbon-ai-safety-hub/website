@@ -6,7 +6,8 @@
       "tag": "Portugal's first community for AI safety",
       "title": "The most important work of our time is keeping AI safe.",
       "lede": "We give Portugal a voice in the development of advanced AI. Learn the field, meet the people, and find your way to contribute.",
-      "primary": "Get notified: next fellowship",
+      "primary": "Apply: winter 2027 fellowship",
+      "primaryAnchor": "#tracks",
       "secondary": "Join the Discord"
     },
     "why": {
@@ -44,7 +45,8 @@
       "tag": "A primeira comunidade de segurança da IA em Portugal",
       "title": "O trabalho mais importante do nosso tempo é garantir uma IA segura.",
       "lede": "Damos a Portugal uma voz no desenvolvimento da IA avançada. Aprende sobre a área, conhece as pessoas e descobre como podes contribuir.",
-      "primary": "Avisa-me: próximo fellowship",
+      "primary": "Candidata-te: fellowship de inverno 2027",
+      "primaryAnchor": "#tracks",
       "secondary": "Entra no Discord"
     },
     "why": {
