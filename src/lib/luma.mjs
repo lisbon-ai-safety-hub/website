@@ -52,7 +52,7 @@ function guessCategory(title) {
   if (/film|screening|movie|documentary|cinema/.test(t)) return 'screening';
   if (/discussion|reading group|debate|circle/.test(t)) return 'discussion';
   if (/lecture|talk|workshop|panel|fireside|hackathon|course/.test(t)) return 'lecture';
-  return 'social';
+  return 'other'; // everything that fits no other category
 }
 
 /** The short Luma link (luma.com/abc123) of an event: from the description, else the location. */

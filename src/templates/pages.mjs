@@ -73,6 +73,13 @@ function logoSize(path, area = 6000, maxWidth = 210) {
   return { w: Math.round(w), h: Math.round(w / r) };
 }
 
+// Home "Working with" strip: logos in two equal rows, each logo sized to the same visual weight.
+function partnerItem(o) {
+  if (!o.logo) return `<li><a class="partner-grid__item partner-grid__name" href="${esc(o.url)}" rel="noopener">${esc(o.name)}</a></li>`;
+  const { w, h } = logoSize(o.logo, 3400, 170);
+  return `<li><a class="partner-grid__item" href="${esc(o.url)}" rel="noopener" title="${esc(o.name)}"><span class="org-logo__mark" style="--logo: url('${esc(o.logo)}'); width: ${w}px; height: ${h}px"></span><span class="visually-hidden">${esc(o.name)}</span></a></li>`;
+}
+
 // Featured (sponsors): a dark tile like the crow tile, with a green triangle in the corner.
 function logoCell(o, tag = '', featured = false) {
   const size = o.logo ? logoSize(o.logo) : null;
@@ -190,7 +197,8 @@ ${ctx.data.people.photos.items.length ? `<section class="wrap section" aria-hidd
 </section>
 
 ${partners.length ? `<section class="wrap section--tight-bottom" aria-label="${esc(c.network.label)}">
-  <div class="names"><p class="label" style="color: var(--muted)">${esc(c.network.label)}</p>${partners.map(orgLink).join('')}</div>
+  <p class="label" style="color: var(--muted)">${esc(c.network.label)}</p>
+  <ul class="partner-grid" style="--cols: ${Math.ceil(partners.length / 2)}">${partners.map(partnerItem).join('')}</ul>
 </section>` : ''}
 
 <section class="wrap section">${newsletterPanel(ctx)}</section>
@@ -326,7 +334,7 @@ ${hero(ctx, {
     <div class="section-head">
       ${sectionTitle({ label: c.upcoming.label, title: c.upcoming.title, id: 'upcoming' })}
       <div class="filters" role="group" aria-label="${esc(c.upcoming.filter)}" data-filter-for="event-list past-list" hidden>
-        ${['all', 'screening', 'discussion', 'lecture', 'social'].map((k, i) => `<button class="filter" type="button" data-filter="${k}" aria-pressed="${i === 0}">${esc(cats[k])}</button>`).join('')}
+        ${['all', 'screening', 'discussion', 'lecture', 'other'].map((k, i) => `<button class="filter" type="button" data-filter="${k}" aria-pressed="${i === 0}">${esc(cats[k])}</button>`).join('')}
       </div>
     </div>
     ${eventList(ctx, up, 'event-list')}

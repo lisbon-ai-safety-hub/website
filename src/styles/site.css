@@ -644,3 +644,12 @@ tr:last-child td { border-bottom: 0; }
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
 }
+
+/* Home "Working with" strip: two equal rows of logos (four columns on wide screens, two on phones). */
+.partner-grid { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 28px 32px; align-items: center; }
+.partner-grid li { display: flex; justify-content: center; align-items: center; min-height: 64px; }
+.partner-grid__item { display: inline-flex; align-items: center; justify-content: center; max-width: 100%; }
+.partner-grid__item .org-logo__mark { max-width: 100%; }
+.partner-grid__item:hover .org-logo__mark, .partner-grid__item:focus-visible .org-logo__mark { background-color: var(--accent-text); }
+.partner-grid__name { font-weight: 700; color: var(--ink); text-decoration: none; text-align: center; }
+@media (max-width: 720px) { .partner-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; } }

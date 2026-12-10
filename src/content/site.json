@@ -39,7 +39,6 @@
     },
     "footer": {
       "tagline": "Lisbon AI Safety Hub. The community for AI safety in Portugal.",
-      "volunteer": "Run by volunteers in Lisbon.",
       "explore": "Explore",
       "connect": "Connect",
       "legal": "Legal",
@@ -71,7 +70,7 @@
         "screening": "Screenings",
         "discussion": "Discussion groups",
         "lecture": "Lectures",
-        "social": "Socials"
+        "other": "Other"
       }
     },
     "copy": "Copy",
@@ -218,7 +217,6 @@
     },
     "footer": {
       "tagline": "Lisbon AI Safety Hub. A comunidade de segurança da IA em Portugal.",
-      "volunteer": "Gerida por voluntários em Lisboa.",
       "explore": "Explorar",
       "connect": "Contactos",
       "legal": "Legal",
@@ -250,7 +248,7 @@
         "screening": "Filmes",
         "discussion": "Grupos de discussão",
         "lecture": "Palestras",
-        "social": "Convívios"
+        "other": "Outros"
       }
     },
     "copy": "Copiar",
