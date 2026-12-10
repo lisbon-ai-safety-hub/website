@@ -33,6 +33,13 @@ function hero(ctx, { tagText, title, lede, actions = '', aside = '', top = false
 // Upcoming and past are decided at build time, then again in the browser (see SCRIPT in layout.mjs),
 // so an event moves to "Past events" when it ends, even if nobody builds the site again.
 function upcoming(ctx) { return ctx.data.events.events.filter((e) => eventEnd(e) > ctx.now).sort((a, b) => eventEnd(a) - eventEnd(b)); }
+// Community photos for one page (people.json photos.items, by their page field). Empty string when there are none.
+function photosFor(ctx, page) { return ctx.data.people.photos.items.filter((p) => p.page === page); }
+function photoRow(ctx, page, limit = 0) {
+  const items = photosFor(ctx, page).slice(0, limit || undefined);
+  if (!items.length) return '';
+  return `<section class="wrap section" aria-label="${esc(ctx.lang === 'pt' ? 'Fotografias' : 'Photos')}"><div class="row photo-row">${items.map((p) => `<figure class="photo photo--img"><img src="${esc(p.src)}" alt="${esc(p[ctx.lang] || '')}" loading="lazy"${p.position ? ` style="object-position: ${esc(p.position)}"` : ''}></figure>`).join('')}</div></section>`;
+}
 function allByDateDesc(ctx) { return [...ctx.data.events.events].sort((a, b) => eventEnd(b) - eventEnd(a)); }
 
 function eventList(ctx, events, id, limit = 0) {
@@ -180,7 +187,7 @@ ${showStats ? `<section class="wrap section section--tight-bottom" aria-label="$
   </div>
 </section>
 
-${ctx.data.people.photos.items.length ? `<section class="wrap section" aria-hidden="false"><div class="row">${ctx.data.people.photos.items.slice(0, 3).map((p) => `<figure class="photo" style="margin:0"><img src="${esc(p.src)}" alt="${esc(p[ctx.lang] || '')}" loading="lazy"></figure>`).join('')}</div></section>` : ''}
+${photoRow(ctx, 'home', 3)}
 
 <section aria-labelledby="writing-title">
   <div class="wrap section stack">
@@ -263,6 +270,8 @@ ${c.tracks ? `<section id="tracks" aria-labelledby="tracks-title">
     <div class="card card--mist" style="padding: 36px; gap: 18px"><p class="label">${esc(c.know.label)}</p><h2 class="display-m">${esc(c.know.title)}</h2><ul class="stack" style="gap: 8px">${c.know.items.map((x) => `<li>${inline(x)}</li>`).join('')}</ul></div>
   </div>
 </section>
+
+${photoRow(ctx, 'fellowship')}
 
 <section class="border-top" aria-labelledby="after">
   <div class="wrap section stack">
@@ -356,7 +365,7 @@ ${hero(ctx, {
   </div>
 </section>
 
-
+${photoRow(ctx, 'events')}
 
 <section class="wrap section">
   <div class="card" style="flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding: 36px">
@@ -483,7 +492,7 @@ export function about(ctx) {
 ${hero(ctx, {
   tagText: c.hero.tag, title: c.hero.title, lede: c.hero.lede,
   actions: `<div class="btn-row">${button(ctx, { label: c.hero.primary, href: '#team', size: 'lg' })}${button(ctx, { label: c.hero.secondary, href: 'vision', variant: 'secondary', size: 'lg' })}</div>`,
-  aside: P.photos.items[0] ? `<figure class="photo" style="margin: 0; min-height: 420px"><img src="${esc(P.photos.items[0].src)}" alt="${esc(P.photos.items[0][ctx.lang] || '')}"></figure>` : mosaic(),
+  aside: photosFor(ctx, 'about')[0] ? `<figure class="photo photo--img" style="min-height: 420px"><img src="${esc(photosFor(ctx, 'about')[0].src)}" alt="${esc(photosFor(ctx, 'about')[0][ctx.lang] || '')}"></figure>` : mosaic(),
 })}
 
 <section class="band-mist" aria-labelledby="mission">
