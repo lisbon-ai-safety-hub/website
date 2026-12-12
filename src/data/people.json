@@ -57,7 +57,29 @@
     ]
   },
   "photos": {
-    "_note": "Community photos for the home page and Events. Put files in src/static/photos/. The section is hidden while this list is empty.",
-    "items": []
+    "_note": "Community photos. Put files in src/static/photos/. page says where each one shows: home (first 3), events, fellowship or about. position (optional) moves the crop, e.g. \"center 40%\". A page's photo row is hidden when it has no photos.",
+    "items": [
+      { "src": "/photos/home-iscte-talk.jpg", "page": "home",
+        "en": "Caleb gives a LAISH talk on what AI experts say about the risks, in a university classroom",
+        "pt": "O Caleb apresenta uma palestra do LAISH sobre o que os especialistas dizem dos riscos da IA, numa sala de aula universitária" },
+      { "src": "/photos/home-movie-night.jpg", "page": "home",
+        "en": "The audience watches a documentary at a LAISH movie night",
+        "pt": "O público assiste a um documentário numa noite de cinema do LAISH" },
+      { "src": "/photos/home-park-meetup.jpg", "page": "home",
+        "en": "LAISH community members together at an evening meetup in a park",
+        "pt": "Membros da comunidade LAISH num encontro ao fim do dia num parque" },
+      { "src": "/photos/events-picnic.jpg", "page": "events", "position": "center 45%",
+        "en": "LAISH members at a picnic in a park",
+        "pt": "Membros do LAISH num piquenique num parque" },
+      { "src": "/photos/events-talk.jpg", "page": "events",
+        "en": "Caleb introduces LAISH at an event, with QR codes to join on the screen",
+        "pt": "O Caleb apresenta o LAISH num evento, com códigos QR para aderir no ecrã" },
+      { "src": "/photos/fellowship-group.jpg", "page": "fellowship",
+        "en": "A group of LAISH fellows",
+        "pt": "Um grupo de fellows do LAISH" },
+      { "src": "/photos/fellowship-coworking.jpg", "page": "fellowship",
+        "en": "Fellows work on their projects at a co-working session",
+        "pt": "Os fellows trabalham nos seus projetos numa sessão de trabalho conjunto" }
+    ]
   }
 }
