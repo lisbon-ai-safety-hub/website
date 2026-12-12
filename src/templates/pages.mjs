@@ -104,6 +104,25 @@ function cornerOf(name) {
   return CORNERS[(h >>> 16) % 4];
 }
 
+/** Fellow quotes: one card at a time, swipe or use the arrows and dots. Photo in a circle, or initials when there is no photo. */
+function quotes(r) {
+  const list = r.quotes || (r.quote ? [{ text: r.quote, by: r.quoteBy, name: r.quoteBy }] : []);
+  if (!list.length) return '';
+  const slides = list.map((q, i) => `<figure class="card quote" id="quote-${i + 1}" role="group" aria-roledescription="slide" aria-label="${i + 1} / ${list.length}">
+        ${q.photo ? `<img class="quote__photo" src="${esc(q.photo)}" alt="${esc(q.name || '')}" width="160" height="160" loading="lazy">` : `<span class="quote__photo quote__photo--initials" aria-hidden="true">${esc(initials(q.name || q.by))}</span>`}
+        <div class="quote__body"><blockquote class="title quote__text">“${inline(q.text)}”</blockquote><figcaption class="muted">${inline(q.by)}</figcaption></div>
+      </figure>`).join('');
+  if (list.length === 1) return `<div class="quotes">${slides}</div>`;
+  return `<div class="quotes" data-quotes aria-roledescription="carousel">
+      <div class="quotes__track" tabindex="0">${slides}</div>
+      <div class="quotes__nav">
+        <button type="button" class="quotes__arrow" data-quotes-prev aria-label="${esc(r.prev)}">←</button>
+        <span class="quotes__dots">${list.map((_, i) => `<a class="quotes__dot" href="#quote-${i + 1}" aria-label="${esc(r.quoteLabel)} ${i + 1}"${i === 0 ? ' aria-current="true"' : ''}></a>`).join('')}</span>
+        <button type="button" class="quotes__arrow" data-quotes-next aria-label="${esc(r.next)}">→</button>
+      </div>
+    </div>`;
+}
+
 /** Square photo with a mosaic triangle in one corner. The colour rotates: sage, green, ink.
  *  Small photos use sage and green only, because a small dark triangle disappears on dark photos. */
 const TRIANGLES = ['sage', 'accent', 'ink'];
@@ -284,10 +303,7 @@ ${photoRow(ctx, 'fellowship')}
   <div class="wrap section stack">
     ${sectionTitle({ label: c.reflections.label, title: c.reflections.title, id: 'fellows' })}
     <div class="row">${posts.map((p) => `<a class="card" href="${esc(p.url)}" rel="noopener"><span class="small muted">${esc(p.kind === 'reflection' ? c.reflections.series : kinds[p.kind] || '')} · ${esc(dateParts(ctx.lang, p.date).full)}</span><span class="title">${esc(p.title)}</span>${byline(ctx, p) ? `<span class="small muted">${esc(byline(ctx, p))}</span>` : ''}<span class="card__cta">${esc(ctx.t.onSubstack)} →</span></a>`).join('')}</div>
-    <figure class="card" style="margin: 0; padding: 36px">
-      <blockquote class="title" style="margin: 0; font-size: 26px">"${inline(c.reflections.quote)}"</blockquote>
-      <figcaption class="muted">${inline(c.reflections.quoteBy)}</figcaption>
-    </figure>
+    ${quotes(c.reflections)}
   </div>
 </section>
 
