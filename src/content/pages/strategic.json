@@ -1,0 +1,217 @@
+{
+  "_note": "The LAISH Strategic Program (research pods), from Cian Doherty's charter, Dec 2026 ('(External) LAISH Strategic Program Charter' in Google Docs). The Portuguese text is a translation (needs native review). Dates are estimates. The 'Get involved' button uses links.contributorForm in site.json.",
+  "en": {
+    "title": "Strategic Program · LAISH",
+    "description": "Small, mixed research pods doing practical AI safety work in eight-week cycles: Portuguese LLM evaluations, the AI Act in Portugal, international research and Iberian partnerships.",
+    "hero": {
+      "tag": "Strategic Program · Launching January 2027",
+      "title": "Practical AI safety work, in small teams, alongside your career.",
+      "lede": "Fellowship alumni and other LAISH members join small research pods. Each pod delivers one concrete output every eight weeks: a model evaluation, a policy brief, a research project or a new partnership.",
+      "primary": "Get involved",
+      "secondary": "See the pods"
+    },
+    "facts": {
+      "label": "At a glance",
+      "items": [
+        ["Pillars", "Portuguese AI Safety · International AI Safety"],
+        ["Pods", "4, with 3–7 members each"],
+        ["Cycles", "8 weeks, then a review week"],
+        ["Tasks", "2–8 hours, one owner and one reviewer"],
+        ["Format", "Online first, monthly in person in Lisbon"],
+        ["First cycle", "4 January 2027 (estimated)"]
+      ]
+    },
+    "why": {
+      "label": "Why",
+      "title": "More people and more places need to work on AI safety.",
+      "intro": "AI capabilities are advancing quickly. A Lisbon-based group is well placed to help in three areas.",
+      "items": [
+        { "title": "The AI Act in Portugal", "text": "Portugal is building its national framework for the EU AI Act now. Under the EU's Digital Omnibus on AI, high-risk obligations apply from 2 December 2027 for stand-alone systems and 2 August 2028 for systems built into products." },
+        { "title": "European Portuguese", "text": "Little safety testing has been published for European Portuguese. Research finds most language models drift towards Brazilian Portuguese, even when prompted in European Portuguese." },
+        { "title": "Iberian research", "text": "AI safety groups in Spain and Portugal could work together more closely, sharing results and building on each other's research." }
+      ]
+    },
+    "pods": {
+      "label": "Research pods",
+      "title": "Two pillars, four pods.",
+      "intro": "We start small on purpose: four pods, each committed to one defined output in its first cycle. New pods will be considered once these four have delivered.",
+      "problem": "The problem",
+      "mission": "Mission",
+      "output": "First-cycle output",
+      "pillars": [
+        {
+          "title": "Portuguese AI Safety",
+          "text": "Uses our location and language skills: how AI models perform in Portuguese, and how Portugal implements the EU AI Act.",
+          "pods": [
+            { "title": "Portuguese LLM Evaluations", "problem": "Most language model training and evaluation is done in English, and European Portuguese has few dedicated benchmarks.", "mission": "Evaluate how well and how safely language models perform in Portuguese, including nationally developed models such as AMALIA.", "output": "An independent evaluation of AMALIA's European Portuguese language quality and safety, shared with the AMALIA team before publication." },
+            { "title": "AI Act in Portugal", "problem": "Portugal is setting up its supervisory framework for the AI Act, coordinated by ANACOM. Decisions taken now will shape how the Act is applied.", "mission": "Provide clear, safety-focused analysis of how Portugal implements and enforces the AI Act.", "output": "A public overview of Portugal's AI Act institutions and a short brief on safety-relevant considerations." }
+          ]
+        },
+        {
+          "title": "International AI Safety",
+          "text": "Connects members to the wider field through technical research and partnerships with research groups across Spain and Portugal.",
+          "pods": [
+            { "title": "International Research", "problem": "Much AI safety research happens in a few labs and hubs, yet many open questions can be studied with open-weight models and modest computing power.", "mission": "Contribute through technical research, from replications of published results to original projects in interpretability, evaluations and robustness.", "output": "One completed research project, published with code and a written report." },
+            { "title": "Iberian Research Partnerships", "problem": "AI safety work in Europe is spread across many small groups and countries, which makes it harder to share and build on results.", "mission": "Build an active network of AI safety research groups in Spain and Portugal, alongside existing networks such as ENAIS.", "output": "A first joint session of research groups from Spain and Portugal, with agreed working links and a joint project scoped." }
+          ]
+        }
+      ]
+    },
+    "how": {
+      "label": "How we work",
+      "title": "Built for people with full-time jobs.",
+      "items": [
+        { "title": "Online first, with time in person", "text": "Pods meet online every two weeks and use a shared task board. Each pod aims to meet once a month in Lisbon for a longer session, and all pods meet for a monthly LAISH update." },
+        { "title": "Clear roles", "text": "Every member takes on tasks and reviews others' work. Each pod has a pod lead who plans the work and removes blockers. A program lead coordinates across pods." },
+        { "title": "Open by default", "text": "Plans and progress are public on GitHub, and pods publish their outputs openly wherever it is safe to do so." },
+        { "title": "Responsible research", "text": "Evaluations describe where safeguards fail but never publish working attack prompts or harmful outputs. Findings about a model go to its developers before publication." }
+      ]
+    },
+    "dates": {
+      "label": "Key dates",
+      "title": "The first three cycles.",
+      "note": "Dates are estimates.",
+      "head": ["Phase", "Dates"],
+      "rows": [
+        ["Preparation", "16 December 2026 – 3 January 2027"],
+        ["Cycle 1", "4 January – 26 February 2027"],
+        ["Cycle 2", "8 March – 30 April 2027"],
+        ["Cycle 3", "10 May – 2 July 2027"]
+      ]
+    },
+    "goals": {
+      "label": "Year-one goals",
+      "title": "We measure success by how our work is used.",
+      "intro": "A regulator drawing on a brief, a developer acting on an evaluation, a researcher building on a result, or a member moving into a full-time AI safety role. We review progress at the end of every cycle.",
+      "items": [
+        { "value": "Every pod", "title": "Delivery", "text": "delivers its planned output, every cycle from cycle 2." },
+        { "value": "10", "title": "External impact", "text": "outputs published, or formally referenced by a regulator, developer or research group." },
+        { "value": "20", "title": "Community", "text": "active contributors, each completing at least one task in a cycle." }
+      ]
+    },
+    "join": {
+      "label": "Get involved",
+      "title": "Join a pod, help the community or stay informed.",
+      "text": "Fill in the contributor form to join a research pod or help with events. Research groups, institutions and funders who want to partner with the program can write to us.",
+      "form": "Contributor form",
+      "contact": "Partner with us"
+    },
+    "sources": {
+      "label": "Sources",
+      "items": [
+        ["AMALIA technical report", "https://arxiv.org/abs/2603.26511"],
+        ["P3B3: European and Brazilian Portuguese variety bias benchmark", "https://arxiv.org/abs/2606.16753"],
+        ["CMS: AI laws and regulation in Portugal", "https://cms.law/en/int/expert-guides/ai-regulation-scanner/portugal"],
+        ["European Parliament: Digital Omnibus on AI", "https://www.europarl.europa.eu/legislative-train/package-digital-package/file-digital-omnibus-on-ai"],
+        ["Announcing the European Network for AI Safety (ENAIS)", "https://forum.effectivealtruism.org/posts/92TAmcppCL7t54Ajn/announcing-the-european-network-for-ai-safety-enais"]
+      ]
+    }
+  },
+  "pt": {
+    "title": "Programa Estratégico · LAISH",
+    "description": "Pequenas equipas de investigação mistas que fazem trabalho prático em segurança da IA em ciclos de oito semanas: avaliações de modelos em português, o AI Act em Portugal, investigação internacional e parcerias ibéricas.",
+    "hero": {
+      "tag": "Programa Estratégico · Arranque em janeiro de 2027",
+      "title": "Trabalho prático em segurança da IA, em pequenas equipas, a par da tua carreira.",
+      "lede": "Antigos participantes do fellowship e outros membros da LAISH juntam-se a pequenas equipas de investigação (pods). Cada pod entrega um resultado concreto a cada oito semanas: uma avaliação de modelos, um policy brief, um projeto de investigação ou uma nova parceria.",
+      "primary": "Participar",
+      "secondary": "Ver os pods"
+    },
+    "facts": {
+      "label": "Em resumo",
+      "items": [
+        ["Pilares", "Segurança da IA em Português · Segurança da IA Internacional"],
+        ["Pods", "4, com 3 a 7 membros cada"],
+        ["Ciclos", "8 semanas, seguidas de uma semana de revisão"],
+        ["Tarefas", "2 a 8 horas, com um responsável e um revisor"],
+        ["Formato", "Sobretudo online, com um encontro mensal em Lisboa"],
+        ["Primeiro ciclo", "4 de janeiro de 2027 (estimativa)"]
+      ]
+    },
+    "why": {
+      "label": "Porquê",
+      "title": "A segurança da IA precisa de mais pessoas e de mais lugares.",
+      "intro": "As capacidades da IA estão a avançar depressa. Um grupo sediado em Lisboa está bem posicionado para ajudar em três áreas.",
+      "items": [
+        { "title": "O AI Act em Portugal", "text": "Portugal está agora a construir o seu enquadramento nacional para o AI Act da UE. Com o Digital Omnibus sobre IA, as obrigações para sistemas de risco elevado aplicam-se a partir de 2 de dezembro de 2027 para sistemas autónomos e de 2 de agosto de 2028 para sistemas integrados em produtos." },
+        { "title": "Português europeu", "text": "Foram publicados poucos testes de segurança para o português europeu. A investigação mostra que a maioria dos modelos de linguagem tende para o português do Brasil, mesmo quando recebe instruções em português europeu." },
+        { "title": "Investigação ibérica", "text": "Os grupos de segurança da IA em Espanha e Portugal podem trabalhar mais em conjunto, partilhando resultados e partindo da investigação uns dos outros." }
+      ]
+    },
+    "pods": {
+      "label": "Pods de investigação",
+      "title": "Dois pilares, quatro pods.",
+      "intro": "Começamos pequenos de propósito: quatro pods, cada um comprometido com um resultado definido no primeiro ciclo. Novos pods serão considerados quando estes quatro tiverem entregado.",
+      "problem": "O problema",
+      "mission": "Missão",
+      "output": "Resultado do primeiro ciclo",
+      "pillars": [
+        {
+          "title": "Segurança da IA em Português",
+          "text": "Tira partido da nossa localização e das nossas competências linguísticas: como os modelos de IA funcionam em português e como Portugal aplica o AI Act.",
+          "pods": [
+            { "title": "Avaliações de LLM em Português", "problem": "A maior parte do treino e da avaliação de modelos de linguagem é feita em inglês, e o português europeu tem poucos benchmarks próprios.", "mission": "Avaliar o desempenho e a segurança dos modelos de linguagem em português, incluindo modelos desenvolvidos no país, como o AMALIA.", "output": "Uma avaliação independente da qualidade linguística e da segurança do AMALIA em português europeu, partilhada com a equipa do AMALIA antes da publicação." },
+            { "title": "O AI Act em Portugal", "problem": "Portugal está a montar o seu enquadramento de supervisão do AI Act, coordenado pela ANACOM. As decisões tomadas agora vão moldar a forma como a lei é aplicada.", "mission": "Produzir análises claras, centradas na segurança, sobre a forma como Portugal aplica e fiscaliza o AI Act.", "output": "Um panorama público das instituições do AI Act em Portugal e um breve documento sobre as questões relevantes para a segurança." }
+          ]
+        },
+        {
+          "title": "Segurança da IA Internacional",
+          "text": "Liga os membros ao campo internacional através de investigação técnica e de parcerias com grupos de investigação em Espanha e Portugal.",
+          "pods": [
+            { "title": "Investigação Internacional", "problem": "Grande parte da investigação em segurança da IA concentra-se em poucos laboratórios e hubs, mas muitas questões em aberto podem ser estudadas com modelos de pesos abertos e poder de computação modesto.", "mission": "Contribuir com investigação técnica, desde replicações de resultados publicados a projetos originais em interpretabilidade, avaliações e robustez.", "output": "Um projeto de investigação concluído, publicado com código e um relatório escrito." },
+            { "title": "Parcerias Ibéricas de Investigação", "problem": "O trabalho em segurança da IA na Europa está disperso por muitos grupos pequenos e países, o que dificulta a partilha e o aproveitamento de resultados.", "mission": "Criar uma rede ativa de grupos de investigação em segurança da IA em Espanha e Portugal, a par de redes existentes como a ENAIS.", "output": "Uma primeira sessão conjunta de grupos de investigação de Espanha e Portugal, com formas de trabalho acordadas e um projeto conjunto definido." }
+          ]
+        }
+      ]
+    },
+    "how": {
+      "label": "Como trabalhamos",
+      "title": "Pensado para quem trabalha a tempo inteiro.",
+      "items": [
+        { "title": "Sobretudo online, com tempo presencial", "text": "Os pods reúnem online de duas em duas semanas e usam um quadro de tarefas partilhado. Cada pod procura reunir-se uma vez por mês em Lisboa para uma sessão mais longa, e todos os pods se juntam numa atualização mensal da LAISH." },
+        { "title": "Papéis claros", "text": "Cada membro assume tarefas e revê o trabalho dos outros. Cada pod tem um responsável que planeia o trabalho e resolve bloqueios. Um responsável do programa coordena os pods." },
+        { "title": "Aberto por defeito", "text": "Os planos e o progresso são públicos no GitHub, e os pods publicam os seus resultados abertamente sempre que for seguro fazê-lo." },
+        { "title": "Investigação responsável", "text": "As avaliações descrevem onde as salvaguardas falham, mas nunca publicam prompts de ataque funcionais nem resultados nocivos. As conclusões sobre um modelo são partilhadas com quem o desenvolveu antes da publicação." }
+      ]
+    },
+    "dates": {
+      "label": "Datas principais",
+      "title": "Os três primeiros ciclos.",
+      "note": "As datas são estimativas.",
+      "head": ["Fase", "Datas"],
+      "rows": [
+        ["Preparação", "16 de dezembro de 2026 – 3 de janeiro de 2027"],
+        ["Ciclo 1", "4 de janeiro – 26 de fevereiro de 2027"],
+        ["Ciclo 2", "8 de março – 30 de abril de 2027"],
+        ["Ciclo 3", "10 de maio – 2 de julho de 2027"]
+      ]
+    },
+    "goals": {
+      "label": "Objetivos do primeiro ano",
+      "title": "Medimos o sucesso pela forma como o nosso trabalho é usado.",
+      "intro": "Um regulador que usa um policy brief, quem desenvolve um modelo e age com base numa avaliação, um investigador que parte de um resultado nosso, ou um membro que passa a trabalhar a tempo inteiro em segurança da IA. Revemos o progresso no fim de cada ciclo.",
+      "items": [
+        { "value": "Todos os pods", "title": "Entrega", "text": "entregam o resultado planeado, em todos os ciclos a partir do ciclo 2." },
+        { "value": "10", "title": "Impacto externo", "text": "resultados publicados ou formalmente citados por um regulador, quem desenvolve modelos ou um grupo de investigação." },
+        { "value": "20", "title": "Comunidade", "text": "contribuidores ativos, cada um a concluir pelo menos uma tarefa num ciclo." }
+      ]
+    },
+    "join": {
+      "label": "Participar",
+      "title": "Junta-te a um pod, ajuda a comunidade ou mantém-te a par.",
+      "text": "Preenche o formulário de contribuidor para entrares num pod de investigação ou ajudares com eventos. Grupos de investigação, instituições e financiadores que queiram ser parceiros do programa podem escrever-nos.",
+      "form": "Formulário de contribuidor",
+      "contact": "Ser parceiro"
+    },
+    "sources": {
+      "label": "Fontes",
+      "items": [
+        ["Relatório técnico do AMALIA", "https://arxiv.org/abs/2603.26511"],
+        ["P3B3: benchmark de enviesamento entre português europeu e do Brasil", "https://arxiv.org/abs/2606.16753"],
+        ["CMS: leis e regulação da IA em Portugal", "https://cms.law/en/int/expert-guides/ai-regulation-scanner/portugal"],
+        ["Parlamento Europeu: Digital Omnibus sobre IA", "https://www.europarl.europa.eu/legislative-train/package-digital-package/file-digital-omnibus-on-ai"],
+        ["Anúncio da European Network for AI Safety (ENAIS)", "https://forum.effectivealtruism.org/posts/92TAmcppCL7t54Ajn/announcing-the-european-network-for-ai-safety-enais"]
+      ]
+    }
+  }
+}
