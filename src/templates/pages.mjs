@@ -774,3 +774,74 @@ ${c.personas.map((p, i) => `<section class="${i % 2 ? 'band-mist' : 'band-card'}
 `;
   return { title: c.page.title, description: c.page.description, body };
 }
+
+// ------------------------------------------------------------------ Strategic Program (research pods)
+export function strategic(ctx) {
+  const c = ctx.page('strategic');
+  const facts = `<div class="facts"><p class="label" style="padding-bottom: 14px; color: var(--sage)">${esc(c.facts.label)}</p><dl>${c.facts.items.map(([k, v]) => `<div class="facts__row"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>`;
+  const form = resolveHref(ctx, 'contributorForm');
+  let n = 0;
+  const pod = (p) => `<div class="card" style="padding: 32px">
+      <span class="index small">${pad(++n)}</span>
+      <h4 class="title">${esc(p.title)}</h4>
+      <dl class="stack" style="gap: 12px; margin: 0">
+        <div><dt class="label">${esc(c.pods.problem)}</dt><dd class="card__text" style="margin: 4px 0 0">${esc(p.problem)}</dd></div>
+        <div><dt class="label">${esc(c.pods.mission)}</dt><dd class="card__text" style="margin: 4px 0 0">${esc(p.mission)}</dd></div>
+        <div><dt class="label">${esc(c.pods.output)}</dt><dd style="margin: 4px 0 0; font-weight: 600">${esc(p.output)}</dd></div>
+      </dl>
+    </div>`;
+  const body = `
+${hero(ctx, { top: true, tagText: c.hero.tag, title: c.hero.title, lede: c.hero.lede, aside: facts,
+  actions: `<div class="btn-row"><a class="btn btn--primary btn--lg" href="${esc(form)}"${linkAttrs(form)}>${esc(c.hero.primary)}</a>${button(ctx, { label: c.hero.secondary, href: '#pods', variant: 'secondary', size: 'lg' })}</div>` })}
+
+<section class="band-card" aria-labelledby="why">
+  <div class="wrap section stack" style="gap: 28px">${sectionTitle({ label: c.why.label, title: c.why.title, intro: c.why.intro, id: 'why' })}
+    <div class="row row--wide">${c.why.items.map((it) => `<div class="card card--mist" style="padding: 32px"><h3 class="title">${esc(it.title)}</h3><p class="card__text">${esc(it.text)}</p></div>`).join('')}</div>
+  </div>
+</section>
+
+<section aria-labelledby="pods">
+  <div class="wrap section stack" style="gap: 40px">${sectionTitle({ label: c.pods.label, title: c.pods.title, intro: c.pods.intro, id: 'pods' })}
+    ${c.pods.pillars.map((pl) => `<div class="stack" style="gap: 20px">
+      <div class="stack" style="gap: 8px"><h3 class="display-m">${esc(pl.title)}</h3><p class="muted" style="font-size: 18px; max-width: 760px">${esc(pl.text)}</p></div>
+      <div class="row row--wide">${pl.pods.map(pod).join('')}</div>
+    </div>`).join('')}
+  </div>
+</section>
+
+<section class="band-mist" aria-labelledby="how">
+  <div class="wrap section stack" style="gap: 28px">${sectionTitle({ label: c.how.label, title: c.how.title, id: 'how' })}
+    <div class="row row--narrow">${c.how.items.map((it) => `<div class="card" style="padding: 28px"><h3 class="title">${esc(it.title)}</h3><p class="card__text">${esc(it.text)}</p></div>`).join('')}</div>
+  </div>
+</section>
+
+<section aria-labelledby="dates">
+  <div class="wrap section stack" style="gap: 24px">${sectionTitle({ label: c.dates.label, title: c.dates.title, note: c.dates.note, id: 'dates' })}
+    <div class="table-wrap" style="max-width: 760px"><table><thead><tr>${c.dates.head.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>
+    <tbody>${c.dates.rows.map(([a, b]) => `<tr><td><strong>${esc(a)}</strong></td><td>${esc(b)}</td></tr>`).join('')}</tbody></table></div>
+  </div>
+</section>
+
+<section class="border-top" aria-labelledby="goals">
+  <div class="wrap section stack" style="gap: 28px">${sectionTitle({ label: c.goals.label, title: c.goals.title, intro: c.goals.intro, id: 'goals' })}
+    <div class="row row--narrow">${c.goals.items.map((it, i) => `<div class="card${i === 2 ? ' card--ink' : ''}"><span class="label">${esc(it.title)}</span><span class="display-m">${esc(it.value)}</span><p class="${i === 2 ? '' : 'card__text'}">${esc(it.text)}</p></div>`).join('')}</div>
+  </div>
+</section>
+
+<section class="wrap section--tight-bottom" aria-labelledby="join">
+  <div class="panel" style="align-items: center">
+    <div class="panel__text"><p class="label">${esc(c.join.label)}</p><h2 class="display-l" id="join">${esc(c.join.title)}</h2><p>${esc(c.join.text)}</p></div>
+    <div class="btn-row" style="flex: 0 1 auto">
+      <a class="btn btn--on-ink" href="${esc(form)}"${linkAttrs(form)}>${esc(c.join.form)}</a>
+      <a class="btn btn--outline" style="color: var(--on-ink); border-color: var(--on-ink)" href="${esc(mailto(ctx, 'Strategic Program partnership'))}">${esc(c.join.contact)}</a>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section" aria-labelledby="sources">
+  <h2 class="label" id="sources" style="margin-bottom: 12px">${esc(c.sources.label)}</h2>
+  <ul class="muted" style="margin: 0; padding-left: 20px; font-size: 15px">${c.sources.items.map(([t, u]) => `<li><a href="${esc(u)}"${linkAttrs(u)}>${esc(t)}</a></li>`).join('')}</ul>
+</section>
+`;
+  return { title: c.title, description: c.description, body };
+}

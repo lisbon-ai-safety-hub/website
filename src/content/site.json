@@ -15,6 +15,7 @@
     "fellowshipTechnical": "https://airtable.com/appeIvxVdD1B4y8hU/pagmRNaDUfSPknZRb/form",
     "fellowshipGovernance": "https://airtable.com/appeIvxVdD1B4y8hU/pagoPX1bjDAgz0bWk/form",
     "whitePaper": "https://docs.google.com/document/d/1t27Gq56E-4fQsDUuOl76H4VB27YSqO4aHDgm8qmM-NY/edit?usp=sharing",
+    "contributorForm": "https://docs.google.com/forms/d/1iHRNdx1X4LnMCjDJ5tz67c5CN-CoiJo2fIQilLkL4cM/viewform",
     "lensCourse": "https://lensacademy.org/courses/lisbon-fellowship/module/ai-safety-atlas-capabilities#introduction"
   },
   "en": {
@@ -91,6 +92,11 @@
           "label": "Fellowship",
           "text": "Winter 2027: technical and governance tracks. Applications open.",
           "href": "fellowship"
+        },
+        {
+          "label": "Strategic Program",
+          "text": "Research pods doing practical AI safety work. From Jan 2027.",
+          "href": "strategic"
         },
         {
           "label": "Events and lectures",
@@ -269,6 +275,11 @@
           "label": "Fellowship",
           "text": "Inverno de 2027: vertentes técnica e de governação. Candidaturas abertas.",
           "href": "fellowship"
+        },
+        {
+          "label": "Programa Estratégico",
+          "text": "Pods de investigação com trabalho prático em segurança da IA. A partir de jan. de 2027.",
+          "href": "strategic"
         },
         {
           "label": "Eventos e palestras",

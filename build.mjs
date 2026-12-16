@@ -32,7 +32,7 @@ const data = {
 };
 // Events: the Luma calendar feed plus the hand-written list (see src/lib/luma.mjs).
 data.events.events = mergeEvents(data.events.events, await fetchLuma(data.events.lumaFeed));
-const pageFiles = ['home', 'programmes', 'fellowship', 'events', 'about', 'whitepaper', 'paths'];
+const pageFiles = ['home', 'programmes', 'fellowship', 'events', 'about', 'whitepaper', 'paths', 'strategic'];
 const pages = Object.fromEntries(pageFiles.map((n) => [n, readJSON(`content/pages/${n}.json`)]));
 Object.assign(pages, readJSON('content/pages/other.json'));
 
@@ -43,6 +43,7 @@ const ROUTES = [
   { id: 'home', path: '', render: P.home },
   { id: 'programmes', path: 'programmes', section: 'programmes', render: P.programmes },
   { id: 'fellowship', path: 'fellowship', section: 'programmes', render: P.fellowship },
+  { id: 'strategic', path: 'programmes/strategic-program', section: 'programmes', render: P.strategic },
   { id: 'events', path: 'events', section: 'events', render: P.events },
   { id: 'resources', path: 'resources', section: 'resources', render: P.resources },
   { id: 'writing', path: 'writing', section: 'writing', render: P.writing },
