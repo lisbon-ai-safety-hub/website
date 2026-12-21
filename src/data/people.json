@@ -1,85 +1,270 @@
 {
   "_note": "Team, advisors, volunteers and partner organisations. photo: a path under src/static/people/ (optional; initials show without it). Affiliates, sponsors and partners show only when confirmed is true. logo (optional): a file in src/static/logos/ (SVG or transparent PNG), e.g. \"/logos/baish.svg\". Logos are shown in the site colour; without a logo the name is shown.",
   "team": [
-    { "name": "Caleb Price", "photo": "/people/caleb-price.jpg", "linkedin": "https://www.linkedin.com/in/calebeliprice/",
-      "en": { "role": "President", "text": "Leads LAISH's operations and management." },
-      "pt": { "role": "Presidente", "text": "Lidera as operações e a gestão da LAISH." } },
-    { "name": "Tânia Girão", "photo": "/people/tania-girao.jpg", "linkedin": "https://www.linkedin.com/in/taniagirao/",
-      "en": { "role": "Head of Communications", "text": "Shares programmes, events and research with the community." },
-      "pt": { "role": "Responsável pela Comunicação", "text": "Divulga programas, eventos e investigação junto da comunidade." } },
-    { "name": "João Bexiga", "photo": "/people/joao-bexiga.jpg", "linkedin": "https://www.linkedin.com/in/jbexiga/",
-      "en": { "role": "Head of Operations", "text": "Runs the systems behind programmes and events." },
-      "pt": { "role": "Responsável pelas Operações", "text": "Gere os sistemas por trás dos programas e eventos." } },
-    { "name": "Orlando Torres", "photo": "/people/orlando-torres.jpg", "linkedin": "https://www.linkedin.com/in/orlandotorres1/",
-      "en": { "role": "Chief of Staff", "text": "Drives LAISH's priorities with the leadership team." },
-      "pt": { "role": "Chefe de Gabinete", "text": "Faz avançar as prioridades da LAISH com a equipa de liderança." } },
-    { "name": "Frederico Luz", "photo": "/people/frederico-luz.jpg", "linkedin": "https://www.linkedin.com/in/fredericoluzai/",
-      "en": { "role": "Discussion Group Coordinator", "text": "Runs the paper and book discussion groups." },
-      "pt": { "role": "Coordenador dos Grupos de Discussão", "text": "Coordena os grupos de discussão de artigos e livros." } }
+    {
+      "name": "Caleb Price",
+      "photo": "/people/caleb-price.jpg",
+      "linkedin": "https://www.linkedin.com/in/calebeliprice/",
+      "en": {
+        "role": "President",
+        "text": "Leads LAISH's operations and management."
+      },
+      "pt": {
+        "role": "Presidente",
+        "text": "Lidera as operações e a gestão da LAISH."
+      }
+    },
+    {
+      "name": "Tânia Girão",
+      "photo": "/people/tania-girao.jpg",
+      "linkedin": "https://www.linkedin.com/in/taniagirao/",
+      "en": {
+        "role": "Head of Communications",
+        "text": "Shares programmes, events and research with the community."
+      },
+      "pt": {
+        "role": "Responsável pela Comunicação",
+        "text": "Divulga programas, eventos e investigação junto da comunidade."
+      }
+    },
+    {
+      "name": "João Bexiga",
+      "photo": "/people/joao-bexiga.jpg",
+      "linkedin": "https://www.linkedin.com/in/jbexiga/",
+      "en": {
+        "role": "Head of Operations",
+        "text": "Runs the systems behind programmes and events."
+      },
+      "pt": {
+        "role": "Responsável pelas Operações",
+        "text": "Gere os sistemas por trás dos programas e eventos."
+      }
+    },
+    {
+      "name": "Orlando Torres",
+      "photo": "/people/orlando-torres.jpg",
+      "linkedin": "https://www.linkedin.com/in/orlandotorres1/",
+      "en": {
+        "role": "Chief of Staff",
+        "text": "Drives LAISH's priorities with the leadership team."
+      },
+      "pt": {
+        "role": "Chefe de Gabinete",
+        "text": "Faz avançar as prioridades da LAISH com a equipa de liderança."
+      }
+    },
+    {
+      "name": "Frederico Luz",
+      "photo": "/people/frederico-luz.jpg",
+      "linkedin": "https://www.linkedin.com/in/fredericoluzai/",
+      "en": {
+        "role": "Discussion Group Coordinator",
+        "text": "Runs the paper and book discussion groups."
+      },
+      "pt": {
+        "role": "Coordenador dos Grupos de Discussão",
+        "text": "Coordena os grupos de discussão de artigos e livros."
+      }
+    }
   ],
   "advisors": [
-    { "name": "Manon Kempermann", "photo": "/people/manon-kempermann.jpg", "en": "Generator resident, Pathfinder fellow and Program Director at Safe AI Germany", "pt": "Residente do Generator, fellow do Pathfinder e Diretora de Programas na Safe AI Germany" },
-    { "name": "Tzu Kit Chan", "photo": "/people/tzu-kit-chan.jpg", "en": "Outgoing Chief of Staff at Atlas Computing, incoming Head of Operations at Robocurve", "pt": "Chief of Staff de saída na Atlas Computing e futuro Responsável de Operações na Robocurve" },
-    { "name": "Julien Sireau", "photo": "/people/julien-sireau.jpg", "en": "Operations Manager at Oxford AI Safety Initiative, Gen Stream Co-Founder and Founding President of AI Safety Cardiff University", "pt": "Gestor de Operações na Oxford AI Safety Initiative, cofundador da Gen Stream e presidente fundador da AI Safety Cardiff University" },
-    { "name": "Yaqoob Ahmad", "photo": "/people/yaqoob-ahmad.jpg", "en": "Founder and Co-Director of Gen Stream, Operations associate at Impact Ops and Field-builder and Generalist in AI safety", "pt": "Fundador e Codiretor da Gen Stream, Associado de Operações na Impact Ops, field-builder e generalista em segurança da IA" },
-    { "name": "Sam Baskeyfield", "photo": "/people/sam-baskeyfield.jpg", "en": "Operations Associate at The Future Society", "pt": "Associado de Operações na The Future Society" },
-    { "name": "Alexander Müller", "photo": "/people/alexander-muller.jpg", "en": "Director of Safe AI Netherlands (SAIN)", "pt": "Diretor da Safe AI Netherlands (SAIN)" }
+    {
+      "name": "Manon Kempermann",
+      "photo": "/people/manon-kempermann.jpg",
+      "en": "Generator resident, Pathfinder fellow and Program Director at Safe AI Germany",
+      "pt": "Residente do Generator, fellow do Pathfinder e Diretora de Programas na Safe AI Germany"
+    },
+    {
+      "name": "Tzu Kit Chan",
+      "photo": "/people/tzu-kit-chan.jpg",
+      "en": "Outgoing Chief of Staff at Atlas Computing, incoming Head of Operations at Robocurve",
+      "pt": "Chief of Staff de saída na Atlas Computing e futuro Responsável de Operações na Robocurve"
+    },
+    {
+      "name": "Julien Sireau",
+      "photo": "/people/julien-sireau.jpg",
+      "en": "Operations Manager at Oxford AI Safety Initiative, Gen Stream Co-Founder and Founding President of AI Safety Cardiff University",
+      "pt": "Gestor de Operações na Oxford AI Safety Initiative, cofundador da Gen Stream e presidente fundador da AI Safety Cardiff University"
+    },
+    {
+      "name": "Yaqoob Ahmad",
+      "photo": "/people/yaqoob-ahmad.jpg",
+      "en": "Founder and Co-Director of Gen Stream, Operations associate at Impact Ops and Field-builder and Generalist in AI safety",
+      "pt": "Fundador e Codiretor da Gen Stream, Associado de Operações na Impact Ops, field-builder e generalista em segurança da IA"
+    },
+    {
+      "name": "Sam Baskeyfield",
+      "photo": "/people/sam-baskeyfield.jpg",
+      "en": "Operations Associate at The Future Society",
+      "pt": "Associado de Operações na The Future Society"
+    },
+    {
+      "name": "Alexander Müller",
+      "photo": "/people/alexander-muller.jpg",
+      "en": "Director of Safe AI Netherlands (SAIN)",
+      "pt": "Diretor da Safe AI Netherlands (SAIN)"
+    }
   ],
   "volunteers": [
-    { "name": "Haimi Tefera", "photo": "/people/haimi-tefera.jpg", "en": "Outreach, Nova University", "pt": "Divulgação, Universidade Nova" },
-    { "name": "Alice Parrinha", "photo": "/people/alice-parrinha.jpg", "en": "Outreach, Instituto Superior Técnico", "pt": "Divulgação, Instituto Superior Técnico" }
+    {
+      "name": "Haimi Tefera",
+      "photo": "/people/haimi-tefera.jpg",
+      "en": "Outreach, Nova University",
+      "pt": "Divulgação, Universidade Nova"
+    },
+    {
+      "name": "Alice Parrinha",
+      "photo": "/people/alice-parrinha.jpg",
+      "en": "Outreach, Instituto Superior Técnico",
+      "pt": "Divulgação, Instituto Superior Técnico"
+    }
   ],
   "affiliates": [
-    { "name": "AI Safety Barcelona", "url": "https://www.aisafetybcn.org/", "logo": "/logos/ai-safety-barcelona.png", "confirmed": true },
-    { "name": "iaS, Inteligencia Artificial Segura", "url": "https://aisafety.es/en/", "logo": "/logos/ias.png", "confirmed": true },
-    { "name": "Buenos Aires AI Safety Hub (BAISH)", "url": "https://baish.com.ar/", "logo": "/logos/baish.svg", "confirmed": true },
-    { "name": "AI Safety for Italy", "url": "https://www.ais4i.it/", "logo": "/logos/ai-safety-italy.svg", "confirmed": true },
-    { "name": "Safe AI Netherlands (SAIN)", "url": "https://safeainetherlands.org/", "logo": "/logos/sain.png", "confirmed": true },
-    { "name": "Apart Research", "url": "https://apartresearch.com/", "logo": "/logos/apart-research.svg", "confirmed": true },
-    { "name": "Plures", "url": "https://plures.org/", "logo": "/logos/plures.svg", "confirmed": true }
+    {
+      "name": "AI Safety Barcelona",
+      "url": "https://www.aisafetybcn.org/",
+      "logo": "/logos/ai-safety-barcelona.png",
+      "confirmed": true
+    },
+    {
+      "name": "iaS, Inteligencia Artificial Segura",
+      "url": "https://aisafety.es/en/",
+      "logo": "/logos/ias.png",
+      "confirmed": true
+    },
+    {
+      "name": "Buenos Aires AI Safety Hub (BAISH)",
+      "url": "https://baish.com.ar/",
+      "logo": "/logos/baish.svg",
+      "confirmed": true
+    },
+    {
+      "name": "AI Safety for Italy",
+      "url": "https://www.ais4i.it/",
+      "logo": "/logos/ai-safety-italy.svg",
+      "confirmed": true
+    },
+    {
+      "name": "Safe AI Netherlands (SAIN)",
+      "url": "https://safeainetherlands.org/",
+      "logo": "/logos/sain.png",
+      "confirmed": true
+    },
+    {
+      "name": "Apart Research",
+      "url": "https://apartresearch.com/",
+      "logo": "/logos/apart-research.svg",
+      "confirmed": true
+    },
+    {
+      "name": "Plures",
+      "url": "https://plures.org/",
+      "logo": "/logos/plures.svg",
+      "confirmed": true
+    }
   ],
   "sponsors": [
-    { "name": "BlueDot Impact", "url": "https://bluedot.org/", "logo": "/logos/bluedot-impact.svg", "confirmed": true }
+    {
+      "name": "BlueDot Impact",
+      "url": "https://bluedot.org/",
+      "logo": "/logos/bluedot-impact.svg",
+      "confirmed": true
+    }
   ],
   "partners": [
-    { "name": "Lens Academy", "url": "https://lensacademy.org/", "confirmed": false },
-    { "name": "ISCTE", "url": "https://www.iscte-iul.pt/", "confirmed": false },
-    { "name": "Nova SBE", "url": "https://www.novasbe.unl.pt/", "confirmed": false },
-    { "name": "Técnico", "url": "https://tecnico.ulisboa.pt/", "confirmed": false }
+    {
+      "name": "Lens Academy",
+      "url": "https://lensacademy.org/",
+      "confirmed": false
+    },
+    {
+      "name": "ISCTE",
+      "url": "https://www.iscte-iul.pt/",
+      "confirmed": false
+    },
+    {
+      "name": "Nova SBE",
+      "url": "https://www.novasbe.unl.pt/",
+      "confirmed": false
+    },
+    {
+      "name": "Técnico",
+      "url": "https://tecnico.ulisboa.pt/",
+      "confirmed": false
+    }
   ],
   "stats": {
     "_note": "Shown on the home page only when every value is filled in.",
     "items": [
-      { "value": null, "en": "Fellows trained", "pt": "Fellows formados" },
-      { "value": null, "en": "Cohorts run", "pt": "Edições realizadas" },
-      { "value": null, "en": "Events and lectures", "pt": "Eventos e palestras" },
-      { "value": null, "en": "Community members", "pt": "Membros da comunidade" }
+      {
+        "value": null,
+        "en": "Fellows trained",
+        "pt": "Fellows formados"
+      },
+      {
+        "value": null,
+        "en": "Cohorts run",
+        "pt": "Edições realizadas"
+      },
+      {
+        "value": null,
+        "en": "Events and lectures",
+        "pt": "Eventos e palestras"
+      },
+      {
+        "value": null,
+        "en": "Community members",
+        "pt": "Membros da comunidade"
+      }
     ]
   },
   "photos": {
     "_note": "Community photos. Put files in src/static/photos/. page says where each one shows: home (first 3), events, fellowship or about. position (optional) moves the crop, e.g. \"center 40%\". A page's photo row is hidden when it has no photos.",
     "items": [
-      { "src": "/photos/home-iscte-talk.jpg", "page": "home",
-        "en": "Caleb gives a LAISH talk on what AI experts say about the risks, in a university classroom",
-        "pt": "O Caleb apresenta uma palestra do LAISH sobre o que os especialistas dizem dos riscos da IA, numa sala de aula universitária" },
-      { "src": "/photos/home-movie-night.jpg", "page": "home",
-        "en": "The audience watches a documentary at a LAISH movie night",
-        "pt": "O público assiste a um documentário numa noite de cinema do LAISH" },
-      { "src": "/photos/home-park-meetup.jpg", "page": "home",
+      {
+        "src": "/photos/home-iscte-talk-slide.jpg",
+        "page": "home",
+        "en": "Caleb introduces the Lisbon AI Safety Hub to students in a university classroom",
+        "pt": "O Caleb apresenta o Lisbon AI Safety Hub a estudantes numa sala de aula universitária"
+      },
+      {
+        "src": "/photos/home-screening-ai-doc.jpg",
+        "page": "home",
+        "en": "The audience at a LAISH screening of The AI Doc",
+        "pt": "O público numa exibição de The AI Doc organizada pelo LAISH",
+        "position": "96% 30%"
+      },
+      {
+        "src": "/photos/home-park-meetup.jpg",
+        "page": "home",
         "en": "LAISH community members together at an evening meetup in a park",
-        "pt": "Membros da comunidade LAISH num encontro ao fim do dia num parque" },
-      { "src": "/photos/events-picnic.jpg", "page": "events", "position": "center 45%",
+        "pt": "Membros da comunidade LAISH num encontro ao fim do dia num parque"
+      },
+      {
+        "src": "/photos/events-picnic.jpg",
+        "page": "events",
+        "position": "center 45%",
         "en": "LAISH members at a picnic in a park",
-        "pt": "Membros do LAISH num piquenique num parque" },
-      { "src": "/photos/events-talk.jpg", "page": "events",
+        "pt": "Membros do LAISH num piquenique num parque"
+      },
+      {
+        "src": "/photos/events-talk.jpg",
+        "page": "events",
         "en": "Caleb introduces LAISH at an event, with QR codes to join on the screen",
-        "pt": "O Caleb apresenta o LAISH num evento, com códigos QR para aderir no ecrã" },
-      { "src": "/photos/fellowship-group.jpg", "page": "fellowship",
+        "pt": "O Caleb apresenta o LAISH num evento, com códigos QR para aderir no ecrã"
+      },
+      {
+        "src": "/photos/fellowship-group.jpg",
+        "page": "fellowship",
         "en": "A group of LAISH fellows",
-        "pt": "Um grupo de fellows do LAISH" },
-      { "src": "/photos/fellowship-coworking.jpg", "page": "fellowship",
+        "pt": "Um grupo de fellows do LAISH"
+      },
+      {
+        "src": "/photos/fellowship-coworking.jpg",
+        "page": "fellowship",
         "en": "Fellows work on their projects at a co-working session",
-        "pt": "Os fellows trabalham nos seus projetos numa sessão de trabalho conjunto" }
+        "pt": "Os fellows trabalham nos seus projetos numa sessão de trabalho conjunto"
+      }
     ]
   }
 }

@@ -38,13 +38,13 @@ LAISH sees people as being somewhere on a pipeline. This is adapted largely from
 | 4 | Structured development | A full-time, paid fellowship or internship in AI safety |
 | 5 | Professional impact | Works full-time in AI safety, policy, research, industry or civil society |
 
-At LAISH we focus on people at levels 0, 1 and 2 and help them take the next step. For example, someone at level 0 moves to level 1 when they come to a meetup and read our newsletter. Someone at level 2 moves to level 3 after our Foundations of AI Safety Fellowship.
+At LAISH we focus on people at levels 0, 1 and 2 and help them take the next step. For example, someone at level 0 moves to level 1 when they come to a meetup and read our newsletter. Someone at level 2 moves to level 3 after our fellowship.
 
 # The future
 
 LAISH is still a young organisation with a lot of room to grow. Our plans:
 
-- **More courses:** more places next semester, an extended fellowship and an intensive one-week course.
+- **A new fellowship:** from February 2027, two tracks, technical and governance, where fellows learn the field and build an AI safety project of their own. It will run twice a year.
 - **International hackathons:** joint events with the AI safety communities in Barcelona and Madrid, to give people something real to work on and build collaboration across the Iberian Peninsula.
 - **Political outreach:** a campaign asking Portuguese politicians to commit to the development of safe AI.
 - **A permanent home:** a space for research collaboration and more events.

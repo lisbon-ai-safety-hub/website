@@ -5,21 +5,84 @@
     "description": "Fellowship, events, discussion groups, career guidance, newsletter and community: every LAISH programme and its status.",
     "hero": {
       "tag": "Programmes",
-      "title": "However far along you are, there is a next step.",
-      "lede": "AI safety is a sociotechnical problem, so we support both governance and technical work. Pick the step that fits you today. Most people take several over a term or two."
+      "title": [
+        "However far along you are,",
+        "there is a next step."
+      ],
+      "lede": "AI safety is a sociotechnical problem, so we support both governance and technical work. Pick the step that fits you today."
     },
     "items": [
-      { "id": "fellowship", "feature": true, "status": "Applications open · Starts Feb 2027", "title": "AI Safety Fellowship, Winter 2027", "text": "6 weeks, in person in Lisbon. Technical or governance track, with a weekly lecture and your own project. For people who know the basics of AI safety.", "href": "fellowship", "cta": "About the fellowship" },
-      { "id": "events", "status": "Open to all", "title": "Events and lectures", "text": "Film screenings, discussion groups and guest lectures from people who work in AI safety.", "href": "events", "cta": "See what is on" },
-      { "id": "discussion", "status": "Monthly", "title": "Discussion groups", "text": "Roundtables on new research papers and books on frontier AI.", "href": "events", "cta": "See dates" },
-      { "id": "careers", "status": "Apply any time", "title": "Career guidance", "text": "Tailored advice on courses, fellowships and roles in AI safety. In person or online.", "href": "careerForm", "cta": "Ask for guidance" },
-      { "id": "newsletter", "status": "Monthly, EN and PT", "title": "Newsletter", "text": "Frontier AI news, plus jobs and fellowships you can apply to.", "href": "substack", "cta": "Subscribe" },
-      { "id": "discord", "status": "Always open", "title": "Discord community", "text": "Meet members, share resources and hear about events first.", "href": "discord", "cta": "Join the Discord" }
+      {
+        "id": "fellowship",
+        "feature": true,
+        "status": "Applications open · Starts Feb 2027",
+        "title": "AI Safety Fellowship, Winter 2027",
+        "text": "6 weeks, in person in Lisbon. Technical or governance track, with a weekly lecture and your own project. For people who know the basics of AI safety.",
+        "href": "fellowship",
+        "cta": "About the fellowship"
+      },
+      {
+        "id": "events",
+        "status": "Open to all",
+        "title": "Events and lectures",
+        "text": "Film screenings, discussion groups and guest lectures from people who work in AI safety.",
+        "href": "events",
+        "cta": "See what is on"
+      },
+      {
+        "id": "discussion",
+        "status": "Monthly",
+        "title": "Discussion groups",
+        "text": "Roundtables on new research papers and books on frontier AI.",
+        "href": "discussion",
+        "cta": "See dates"
+      },
+      {
+        "id": "careers",
+        "status": "Apply any time",
+        "title": "Career guidance",
+        "text": "Tailored advice on courses, fellowships and roles in AI safety. In person or online.",
+        "href": "careerForm",
+        "cta": "Ask for guidance"
+      },
+      {
+        "id": "newsletter",
+        "status": "Monthly, EN and PT",
+        "title": "Newsletter",
+        "text": "Frontier AI news, plus jobs and fellowships you can apply to.",
+        "href": "substack",
+        "cta": "Subscribe"
+      },
+      {
+        "id": "discord",
+        "status": "Always open",
+        "title": "Discord community",
+        "text": "Meet members, share resources and hear about events first.",
+        "href": "discord",
+        "cta": "Join the Discord"
+      }
     ],
     "ladder": {
       "label": "How the steps connect",
       "title": "From first event to first role.",
-      "text": "Most people start at an event or with the newsletter, then take the fellowship. After it, career guidance helps you choose your next fellowship, project or job."
+      "steps": [
+        [
+          "Come to an event",
+          "Screenings, talks and discussion groups. Open to all."
+        ],
+        [
+          "Join the fellowship",
+          "Six weeks in Lisbon, with a project of your own."
+        ],
+        [
+          "Get career guidance",
+          "Choose your next fellowship, project or job."
+        ],
+        [
+          "Work on AI safety",
+          "In research, in policy, or in a role in the field."
+        ]
+      ]
     }
   },
   "pt": {
@@ -27,21 +90,84 @@
     "description": "Fellowship, eventos, grupos de discussão, orientação de carreira, newsletter e comunidade: todos os programas da LAISH e o seu estado.",
     "hero": {
       "tag": "Programas",
-      "title": "Seja qual for o teu ponto de partida, há um próximo passo.",
-      "lede": "A segurança da IA é um problema sociotécnico, por isso apoiamos tanto a governação como o trabalho técnico. Escolhe o passo que se adequa a ti hoje. A maioria das pessoas dá vários ao longo de um ou dois trimestres."
+      "title": [
+        "Seja qual for o teu ponto de partida,",
+        "há um próximo passo."
+      ],
+      "lede": "A segurança da IA é um problema sociotécnico, por isso apoiamos tanto a governação como o trabalho técnico. Escolhe o passo que se adequa a ti hoje."
     },
     "items": [
-      { "id": "fellowship", "feature": true, "status": "Candidaturas abertas · Início em fev. de 2027", "title": "Fellowship em Segurança da IA, inverno de 2027", "text": "6 semanas, presencial em Lisboa. Vertente técnica ou de governação, com uma palestra semanal e o teu próprio projeto. Para quem já conhece o básico da segurança da IA.", "href": "fellowship", "cta": "Sobre o fellowship" },
-      { "id": "events", "status": "Aberto a todos", "title": "Eventos e palestras", "text": "Exibições de filmes, grupos de discussão e palestras de pessoas que trabalham em segurança da IA.", "href": "events", "cta": "Ver o programa" },
-      { "id": "discussion", "status": "Mensal", "title": "Grupos de discussão", "text": "Mesas-redondas sobre artigos e livros recentes sobre IA de fronteira.", "href": "events", "cta": "Ver datas" },
-      { "id": "careers", "status": "Candidaturas sempre abertas", "title": "Orientação de carreira", "text": "Aconselhamento personalizado sobre cursos, fellowships e funções em segurança da IA. Presencial ou online.", "href": "careerForm", "cta": "Pedir orientação" },
-      { "id": "newsletter", "status": "Mensal, EN e PT", "title": "Newsletter", "text": "Notícias sobre IA de fronteira, e ainda empregos e fellowships a que te podes candidatar.", "href": "substack", "cta": "Subscrever" },
-      { "id": "discord", "status": "Sempre aberto", "title": "Comunidade no Discord", "text": "Conhece outros membros, partilha recursos e sabe dos eventos primeiro.", "href": "discord", "cta": "Entra no Discord" }
+      {
+        "id": "fellowship",
+        "feature": true,
+        "status": "Candidaturas abertas · Início em fev. de 2027",
+        "title": "Fellowship em Segurança da IA, inverno de 2027",
+        "text": "6 semanas, presencial em Lisboa. Vertente técnica ou de governação, com uma palestra semanal e o teu próprio projeto. Para quem já conhece o básico da segurança da IA.",
+        "href": "fellowship",
+        "cta": "Sobre o fellowship"
+      },
+      {
+        "id": "events",
+        "status": "Aberto a todos",
+        "title": "Eventos e palestras",
+        "text": "Exibições de filmes, grupos de discussão e palestras de pessoas que trabalham em segurança da IA.",
+        "href": "events",
+        "cta": "Ver o programa"
+      },
+      {
+        "id": "discussion",
+        "status": "Mensal",
+        "title": "Grupos de discussão",
+        "text": "Mesas-redondas sobre artigos e livros recentes sobre IA de fronteira.",
+        "href": "discussion",
+        "cta": "Ver datas"
+      },
+      {
+        "id": "careers",
+        "status": "Candidaturas sempre abertas",
+        "title": "Orientação de carreira",
+        "text": "Aconselhamento personalizado sobre cursos, fellowships e funções em segurança da IA. Presencial ou online.",
+        "href": "careerForm",
+        "cta": "Pedir orientação"
+      },
+      {
+        "id": "newsletter",
+        "status": "Mensal, EN e PT",
+        "title": "Newsletter",
+        "text": "Notícias sobre IA de fronteira, e ainda empregos e fellowships a que te podes candidatar.",
+        "href": "substack",
+        "cta": "Subscrever"
+      },
+      {
+        "id": "discord",
+        "status": "Sempre aberto",
+        "title": "Comunidade no Discord",
+        "text": "Conhece outros membros, partilha recursos e sabe dos eventos primeiro.",
+        "href": "discord",
+        "cta": "Entra no Discord"
+      }
     ],
     "ladder": {
       "label": "Como os passos se ligam",
       "title": "Do primeiro evento à primeira função.",
-      "text": "A maioria das pessoas começa num evento ou com a newsletter e depois faz o fellowship. A seguir, a orientação de carreira ajuda-te a escolher o próximo fellowship, projeto ou emprego."
+      "steps": [
+        [
+          "Vem a um evento",
+          "Exibições, palestras e grupos de discussão. Abertos a todos."
+        ],
+        [
+          "Faz o fellowship",
+          "Seis semanas em Lisboa, com um projeto teu."
+        ],
+        [
+          "Pede orientação de carreira",
+          "Escolhe o teu próximo fellowship, projeto ou emprego."
+        ],
+        [
+          "Trabalha em segurança da IA",
+          "Na investigação, nas políticas públicas ou num cargo na área."
+        ]
+      ]
     }
   }
 }

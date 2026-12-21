@@ -1,6 +1,6 @@
 {
   "_note": "Site-wide settings and interface text. Each text has an English (en) and a Portuguese (pt) version.",
-  "draft": true,
+  "draft": false,
   "siteUrl": "https://www.lisbonaisafetyhub.org",
   "email": "contact@lisbonaisafetyhub.org",
   "links": {
@@ -10,7 +10,7 @@
     "substack": "https://lisbonaisafetyhub.substack.com",
     "substackSubscribe": "https://lisbonaisafetyhub.substack.com/subscribe",
     "careerForm": "https://airtable.com/appgHI3XHb2uFp5Li/pagNrrOMzUm6R8Qf3/form",
-    "calendar": "[Luma calendar link]",
+    "calendar": "https://luma.com/user/LAISH",
     "fellowshipNotify": "https://lisbonaisafetyhub.substack.com/subscribe",
     "fellowshipTechnical": "https://airtable.com/appeIvxVdD1B4y8hU/pagmRNaDUfSPknZRb/form",
     "fellowshipGovernance": "https://airtable.com/appeIvxVdD1B4y8hU/pagoPX1bjDAgz0bWk/form",
@@ -93,41 +93,21 @@
           "href": "fellowship"
         },
         {
-          "label": "Events and lectures",
-          "text": "Screenings, talks and socials, open to all.",
-          "href": "events"
-        },
-        {
           "label": "Discussion groups",
           "text": "Read and discuss new papers together.",
-          "href": "events#formats"
+          "href": "discussion"
         },
         {
           "label": "Career guidance",
           "text": "Free one-to-one advice on your next step.",
           "href": "careerForm"
-        },
-        {
-          "label": "Find your path",
-          "text": "Which programme fits you.",
-          "href": "getinvolved"
         }
       ],
       "events": [
         {
-          "label": "Upcoming events",
-          "text": "Dates, places and how to attend.",
-          "href": "events#upcoming"
-        },
-        {
-          "label": "Event formats",
-          "text": "Screenings, discussions, lectures and socials.",
-          "href": "events#formats"
-        },
-        {
-          "label": "Suggest an event",
-          "text": "Propose a talk, a film or a topic.",
-          "href": "mail:Events"
+          "label": "All events",
+          "text": "Upcoming events in Lisbon.",
+          "href": "events"
         }
       ],
       "resources": [
@@ -172,11 +152,6 @@
           "href": "about#team"
         },
         {
-          "label": "Network",
-          "text": "Our affiliates and partners.",
-          "href": "about#network"
-        },
-        {
           "label": "Vision",
           "text": "Our plan for AI safety in Portugal.",
           "href": "vision"
@@ -190,6 +165,11 @@
           "label": "Code of conduct",
           "text": "How we treat each other.",
           "href": "conduct"
+        },
+        {
+          "label": "Contact and FAQ",
+          "text": "Write to us, and common questions.",
+          "href": "contact"
         }
       ],
       "nextEvent": "Next event"
@@ -271,41 +251,21 @@
           "href": "fellowship"
         },
         {
-          "label": "Eventos e palestras",
-          "text": "Exibições, palestras e encontros, abertos a todos.",
-          "href": "events"
-        },
-        {
           "label": "Grupos de discussão",
           "text": "Lemos e discutimos novos papers em conjunto.",
-          "href": "events#formats"
+          "href": "discussion"
         },
         {
           "label": "Orientação de carreira",
           "text": "Aconselhamento individual e gratuito sobre o teu próximo passo.",
           "href": "careerForm"
-        },
-        {
-          "label": "Encontra o teu caminho",
-          "text": "Que programa é para ti.",
-          "href": "getinvolved"
         }
       ],
       "events": [
         {
-          "label": "Próximos eventos",
-          "text": "Datas, locais e como participar.",
-          "href": "events#upcoming"
-        },
-        {
-          "label": "Formatos",
-          "text": "Exibições, discussões, palestras e encontros.",
-          "href": "events#formats"
-        },
-        {
-          "label": "Sugere um evento",
-          "text": "Propõe uma palestra, um filme ou um tema.",
-          "href": "mail:Events"
+          "label": "Todos os eventos",
+          "text": "Próximos eventos em Lisboa.",
+          "href": "events"
         }
       ],
       "resources": [
@@ -350,11 +310,6 @@
           "href": "about#team"
         },
         {
-          "label": "Rede",
-          "text": "Os nossos afiliados e parceiros.",
-          "href": "about#network"
-        },
-        {
           "label": "Visão",
           "text": "O nosso plano para a segurança da IA em Portugal.",
           "href": "vision"
@@ -368,6 +323,11 @@
           "label": "Código de conduta",
           "text": "Como nos tratamos uns aos outros.",
           "href": "conduct"
+        },
+        {
+          "label": "Contacto e perguntas frequentes",
+          "text": "Escreve-nos, e perguntas comuns.",
+          "href": "contact"
         }
       ],
       "nextEvent": "Próximo evento"

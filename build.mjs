@@ -8,7 +8,10 @@ import { fileURLToPath } from 'node:url';
 import { layout, SCRIPT } from './src/templates/layout.mjs';
 import { setCrowPath, setOrigin } from './src/templates/components.mjs';
 import * as P from './src/templates/pages.mjs';
+import * as V2 from './src/templates/home.mjs';
+import * as V2P from './src/templates/v2.mjs';
 import { fetchLuma, mergeEvents } from './src/lib/luma.mjs';
+import { fetchSubstack, mergePosts } from './src/lib/substack.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const SRC = join(ROOT, 'src');
@@ -32,7 +35,9 @@ const data = {
 };
 // Events: the Luma calendar feed plus the hand-written list (see src/lib/luma.mjs).
 data.events.events = mergeEvents(data.events.events, await fetchLuma(data.events.lumaFeed));
-const pageFiles = ['home', 'programmes', 'fellowship', 'events', 'about', 'whitepaper', 'paths'];
+// Writing: the Substack feed plus the hand-written list (see src/lib/substack.mjs).
+data.posts.posts = mergePosts(data.posts.posts, await fetchSubstack(data.posts.substackFeed, data.people.team.map((m) => m.name)));
+const pageFiles = ['home', 'programmes', 'fellowship', 'discussion', 'events', 'about', 'whitepaper', 'paths'];
 const pages = Object.fromEntries(pageFiles.map((n) => [n, readJSON(`content/pages/${n}.json`)]));
 Object.assign(pages, readJSON('content/pages/other.json'));
 
@@ -40,24 +45,28 @@ Object.assign(pages, readJSON('content/pages/other.json'));
 // id: used by templates (ctx.href(id)); path: URL without the language prefix.
 // section: which main-menu item shows as current.
 const ROUTES = [
-  { id: 'home', path: '', render: P.home },
-  { id: 'programmes', path: 'programmes', section: 'programmes', render: P.programmes },
-  { id: 'fellowship', path: 'fellowship', section: 'programmes', render: P.fellowship },
-  { id: 'events', path: 'events', section: 'events', render: P.events },
-  { id: 'resources', path: 'resources', section: 'resources', render: P.resources },
-  { id: 'writing', path: 'writing', section: 'writing', render: P.writing },
-  { id: 'about', path: 'about', section: 'about', render: P.about },
-  { id: 'vision', path: 'about/vision', section: 'about', render: P.vision },
-  { id: 'whitepaper', path: 'about/white-paper', section: 'about', render: P.whitepaper },
-  { id: 'getinvolved', path: 'get-involved', section: 'getinvolved', render: P.getInvolved },
-  { id: 'contact', path: 'contact', render: P.contact },
-  { id: 'conduct', path: 'code-of-conduct', render: P.conduct },
-  { id: 'privacy', path: 'privacy', render: P.privacy },
+  { id: 'home', path: '', render: V2.home },
+  { id: 'programmes', path: 'programmes', section: 'programmes', render: V2P.programmes },
+  { id: 'fellowship', path: 'fellowship', section: 'programmes', render: V2P.fellowship },
+  { id: 'discussion', path: 'discussion-groups', section: 'programmes', render: V2P.discussion },
+  { id: 'events', path: 'events', section: 'events', render: V2P.events },
+  { id: 'resources', path: 'resources', section: 'resources', render: V2P.resources },
+  { id: 'writing', path: 'writing', section: 'writing', render: V2P.writing },
+  { id: 'about', path: 'about', section: 'about', render: V2P.about },
+  { id: 'vision', path: 'about/vision', section: 'about', render: V2P.vision },
+  { id: 'whitepaper', path: 'about/white-paper', section: 'about', render: V2P.whitepaper },
+  // 'Get involved' now leads to the Programmes page (see ALIASES and _redirects).
+  { id: 'contact', path: 'contact', render: V2P.contact },
+  { id: 'conduct', path: 'code-of-conduct', render: V2P.conduct },
+  { id: 'privacy', path: 'privacy', render: V2P.privacy },
 ];
 const routeById = Object.fromEntries(ROUTES.map((r) => [r.id, r]));
 
+// Page ids that point at another page.
+const ALIASES = { getinvolved: 'programmes' };
+
 function urlFor(id, lang) {
-  const r = routeById[id];
+  const r = routeById[ALIASES[id] || id];
   if (!r) throw new Error(`Unknown page id "${id}"`);
   if (lang === 'en') return '/' + r.path;
   return r.path ? '/pt/' + r.path : '/pt/';
@@ -90,6 +99,10 @@ copyDir(join(SRC, 'static'), DIST);
 const css = readFileSync(join(SRC, 'styles/site.css'), 'utf8');
 write('site.css', css);
 const cssVersion = createHash('sha256').update(css).digest('hex').slice(0, 10);
+// v2 design (Home so far). The version changes when the CSS or the globe script changes.
+const cssV2 = readFileSync(join(SRC, 'styles/v2.css'), 'utf8');
+write('v2.css', cssV2);
+const cssVersionV2 = createHash('sha256').update(cssV2 + readFileSync(join(SRC, 'static/globe.js'), 'utf8')).digest('hex').slice(0, 10);
 
 const crowSvg = readFileSync(join(SRC, 'static/laish-crow.svg'), 'utf8');
 setCrowPath(crowSvg.match(/ d="([^"]+)"/)[1]);
@@ -108,6 +121,7 @@ function makeCtx(lang, route) {
     today,
     now,
     cssVersion,
+    cssVersionV2,
     t: site[lang],
     draft: site.draft === true,
     section: route?.section,
@@ -139,7 +153,7 @@ for (const lang of LANGS) {
   // 404 pages: Cloudflare Pages serves the nearest 404.html.
   const ctx = makeCtx(lang, null);
   ctx.noindex = true;
-  write(lang === 'en' ? '404.html' : 'pt/404.html', layout(ctx, P.notFound(ctx)));
+  write(lang === 'en' ? '404.html' : 'pt/404.html', layout(ctx, V2P.notFound(ctx)));
   count++;
 }
 
@@ -184,6 +198,18 @@ write('_headers', `/*
 /site.css
   Cache-Control: public, max-age=31536000, immutable
 
+/v2.css
+  Cache-Control: public, max-age=31536000, immutable
+
+/globe.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/globe-points.bin
+  Cache-Control: public, max-age=604800
+
+/img/*
+  Cache-Control: public, max-age=604800
+
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
   Access-Control-Allow-Origin: *
@@ -198,6 +224,9 @@ write('_redirects', `# Old routes from the Lovable site
 /admin-login  /  301
 /vision  /about/vision  301
 /team  /about#team  301
+# Get involved now leads to Programmes
+/get-involved  /programmes  301
+/pt/get-involved  /pt/programmes  301
 `);
 
 console.log(`Built ${count} pages in ${Date.now() - started} ms → dist/ (date used for events: ${today})`);
