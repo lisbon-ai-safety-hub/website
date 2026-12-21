@@ -34,7 +34,7 @@
       },
       {
         "id": "student",
-        "title": "I'm a student",
+        "title": "I want to contribute",
         "short": "Point your degree, thesis or first job at the problem.",
         "text": "Students at ISCTE, Nova SBE, Técnico and other universities: use your degree to work on the problem early, in your thesis, your research and your first job.",
         "actions": [
@@ -144,7 +144,7 @@
       },
       {
         "id": "student",
-        "title": "Sou estudante",
+        "title": "Quero contribuir",
         "short": "Orienta o teu curso, a tua tese ou o teu primeiro emprego para o problema.",
         "text": "Estudantes do ISCTE, da Nova SBE, do Técnico e de outras universidades: usa o teu curso para trabalhar no problema desde cedo, na tese, na investigação e no primeiro emprego.",
         "actions": [

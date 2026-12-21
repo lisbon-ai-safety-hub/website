@@ -38,13 +38,13 @@ A LAISH vê cada pessoa num ponto de um percurso. Este modelo foi adaptado, em g
 | 4 | Desenvolvimento estruturado | Fellowship ou estágio pago a tempo inteiro em segurança da IA |
 | 5 | Impacto profissional | Trabalha a tempo inteiro em segurança da IA, políticas, investigação, indústria ou sociedade civil |
 
-Na LAISH concentramo-nos nas pessoas dos níveis 0, 1 e 2 e ajudamo-las a dar o passo seguinte. Por exemplo, quem está no nível 0 passa ao nível 1 quando vem a um encontro e lê a nossa newsletter. Quem está no nível 2 passa ao nível 3 depois do nosso Fellowship em Fundamentos da Segurança da IA.
+Na LAISH concentramo-nos nas pessoas dos níveis 0, 1 e 2 e ajudamo-las a dar o passo seguinte. Por exemplo, quem está no nível 0 passa ao nível 1 quando vem a um encontro e lê a nossa newsletter. Quem está no nível 2 passa ao nível 3 depois do nosso fellowship.
 
 # O futuro
 
 A LAISH ainda é uma organização jovem, com muito espaço para crescer. Os nossos planos:
 
-- **Mais cursos:** mais vagas no próximo semestre, um fellowship alargado e um curso intensivo de uma semana.
+- **Um novo fellowship:** a partir de fevereiro de 2027, duas vertentes, técnica e de governação, em que os fellows aprendem sobre a área e constroem um projeto próprio em segurança da IA. Vai decorrer duas vezes por ano.
 - **Hackathons internacionais:** eventos conjuntos com as comunidades de segurança da IA de Barcelona e Madrid, para dar às pessoas algo concreto em que trabalhar e criar colaboração na Península Ibérica.
 - **Ação política:** uma campanha para que os políticos portugueses se comprometam com o desenvolvimento de uma IA segura.
 - **Um espaço próprio:** um espaço para colaboração em investigação e mais eventos.

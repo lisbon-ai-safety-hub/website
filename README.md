@@ -1,4 +1,20 @@
-# LAISH website
+# LAISH website (v2)
+
+This is the redesign of www.lisbonaisafetyhub.org, built one page at a time.
+It started as a copy of `lisbon-ai-safety-hub/website` (content, Luma sync, build), so every page works.
+
+| Page | Design |
+|---|---|
+| Home | **v2**: dark hero with the dot globe, flow-field bands, fewer boxes (`src/templates/home.mjs`, `src/styles/v2.css`) |
+| Programmes, Fellowship, Discussion groups, Events, Resources, Writing, About, Vision, White paper, Code of conduct, Privacy, Contact | **v2** (`src/templates/v2.mjs`) |
+| All other pages | v1 for now (`src/templates/pages.mjs`, `src/styles/site.css`) |
+
+A page uses the v2 header, footer and stylesheet when its template returns `v2: true`.
+
+The globe (`src/static/globe.js`) is plain WebGL, about 10 KB, with no library. The land dots are worked out once
+from a land map (`globe-points.bin`), so the browser does no heavy work. It stops drawing when it is off screen.
+The green wave images in `src/static/img/` are rendered once, not drawn in the browser on every visit.
+
 
 The website of the Lisbon AI Safety Hub: www.lisbonaisafetyhub.org.
 English at `/`, Portuguese at `/pt/`.

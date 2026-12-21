@@ -51,7 +51,8 @@ function guessCategory(title) {
   const t = title.toLowerCase();
   if (/film|screening|movie|documentary|cinema/.test(t)) return 'screening';
   if (/discussion|reading group|debate|circle/.test(t)) return 'discussion';
-  if (/lecture|talk|workshop|panel|fireside|hackathon|course/.test(t)) return 'lecture';
+  if (/hackathon/.test(t)) return 'other';
+  if (/lecture|talk|workshop|panel|fireside|course/.test(t)) return 'lecture';
   return 'other'; // everything that fits no other category
 }
 
@@ -222,9 +223,15 @@ async function addSummaries(list) {
 export async function fetchLuma(url) {
   if (!url) return [];
   try {
-    const res = await fetch(url, { signal: AbortSignal.timeout(15000), headers: { 'User-Agent': 'LAISH website build' } });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const text = await res.text();
+    // LUMA_ICS_FILE: build from a saved copy of the feed instead (for previews made where Luma can't be reached).
+    const file = process.env.LUMA_ICS_FILE;
+    let text;
+    if (file) text = (await import('node:fs')).readFileSync(file, 'utf8');
+    else {
+      const res = await fetch(url, { signal: AbortSignal.timeout(15000), headers: { 'User-Agent': 'LAISH website build' } });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      text = await res.text();
+    }
     if (!text.includes('BEGIN:VCALENDAR')) throw new Error('not an iCal feed');
     const list = lumaEvents(text);
     await addSummaries(list);

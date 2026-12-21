@@ -1,4 +1,4 @@
-Last updated: [date of the new website launch] (previous version: 12 November 2026)
+Last updated: 21 December 2026 (previous version: 12 November 2026)
 
 # Who we are
 
@@ -13,7 +13,7 @@ Lisbon AI Safety Hub (LAISH) is a volunteer-run initiative in Lisbon. Until LAIS
 - For fellowship applicants, your application answers
 - If you subscribe to our Substack, the information Substack shares with publishers, including your approximate country
 
-This website has no forms and sets no cookies. [Confirm: if Cloudflare Web Analytics is turned on, it counts page views without cookies and without storing your IP address.]
+This website has no forms and sets no cookies. We use Cloudflare Web Analytics to count page views and measure page speed. It uses no cookies and does not store your IP address or track you across other sites.
 
 # Why we use it, and our legal basis
 
@@ -32,7 +32,7 @@ We never sell or rent your data. We use these services to run LAISH:
 - Discord (community)
 - Notion (internal planning)
 - Granola (meeting notes)
-- Cloudflare (website hosting and email routing)
+- Cloudflare (website hosting, privacy-friendly analytics and email routing)
 
 Some of these services are based in the United States. For those transfers we rely on the EU-US Data Privacy Framework or standard contractual clauses.
 

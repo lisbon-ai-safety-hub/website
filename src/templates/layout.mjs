@@ -3,6 +3,7 @@ import { esc } from '../lib/html.mjs';
 import { crow, go, linkAttrs, dateParts, eventEnd } from './components.mjs';
 
 const NAV = ['programmes', 'events', 'resources', 'writing', 'about'];
+const NO_DROPDOWN = ['writing'];
 
 function brand(ctx) {
   const t = ctx.t;
@@ -42,7 +43,7 @@ function subItems(ctx, id) {
     const ups = ctx.data.events.events.filter((e) => eventEnd(e) > ctx.now).sort((a, b) => eventEnd(a) - eventEnd(b)).slice(0, 3);
     ups.reverse().forEach((next, k) => {
       const p = dateParts(ctx.lang, next.date);
-      items.unshift({ label: next[ctx.lang].title, text: `${S.nextEvent}: ${p.weekday} ${p.day} ${p.month}${next.time ? ', ' + next.time : ''}`, href: 'events#upcoming', featured: true, end: eventEnd(next), hidden: k < ups.length - 1 });
+      items.unshift({ label: next[ctx.lang].title, text: `${S.nextEvent}: ${p.weekday} ${p.day} ${p.month}${next.time ? ', ' + next.time : ''}`, href: next.url || 'events#upcoming', featured: true, end: eventEnd(next), hidden: k < ups.length - 1 });
     });
   }
   return items;
@@ -52,6 +53,8 @@ function subItems(ctx, id) {
 function navDesktop(ctx) {
   return NAV.map((id) => {
     const current = ctx.section === id ? ' aria-current="page"' : '';
+    // Menu items with no dropdown: a plain link.
+    if (NO_DROPDOWN.includes(id)) return `<div class="nav__item"><a class="nav__link" href="${ctx.href(id)}"${current}>${esc(ctx.t.nav[id])}</a></div>`;
     const panel = subItems(ctx, id).map((it) => {
       const h = go(ctx, it.href);
       const nextAttrs = it.end ? ` data-next-item data-end="${it.end}"${it.hidden ? ' hidden' : ''}` : '';
@@ -280,6 +283,13 @@ export const SCRIPT = `
     });
   });
   var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // v2 header: see-through over the hero, solid once the page scrolls.
+  var top = document.querySelector('.top[data-overlay]');
+  if (top) {
+    var onScroll = function () { top.classList.toggle('is-solid', window.scrollY > 24); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
   // Fellow quotes: arrows and dots move the row one card at a time; dots follow swipes.
   document.querySelectorAll('[data-quotes]').forEach(function (box) {
     var track = box.querySelector('.quotes__track');
@@ -327,7 +337,11 @@ export const SCRIPT = `
 })();
 `;
 
-export function layout(ctx, { title, description, body, ogType = 'website' }) {
+export function layout(ctx, out) {
+  return out.v2 ? layoutV2(ctx, out) : layoutV1(ctx, out);
+}
+
+function layoutV1(ctx, { title, description, body, ogType = 'website' }) {
   const t = ctx.t;
   const canonical = ctx.site.siteUrl + ctx.alternates[ctx.lang];
   const desc = description || t.defaultDescription;
@@ -367,6 +381,102 @@ ${body}
 </main>
 ${footer(ctx)}
 <script>${SCRIPT}</script>
+</body>
+</html>
+`;
+}
+
+// ------------------------------------------------------------------ v2 shell
+// Used by pages that return v2: true (so far: Home). Other pages keep the v1 shell until they are redesigned.
+
+function brandV2(ctx) {
+  const t = ctx.t;
+  return `<a class="top__brand" href="${ctx.href('home')}" aria-label="${esc(t.siteShort)}, ${esc(t.orgName)}">${crow('top__crow')}<span class="top__word" aria-hidden="true"></span></a>`;
+}
+
+function headerV2(ctx) {
+  const t = ctx.t;
+  const other = ctx.alternates;
+  const lang = ctx.lang === 'en'
+    ? `<a class="top__lang" href="${esc(other.pt)}" hreflang="pt-PT" lang="pt-PT"><span aria-hidden="true">PT</span><span class="visually-hidden">${esc(t.langSwitch.ptFull)}</span></a>`
+    : `<a class="top__lang" href="${esc(other.en)}" hreflang="en" lang="en"><span aria-hidden="true">EN</span><span class="visually-hidden">${esc(t.langSwitch.enFull)}</span></a>`;
+  return `<header class="top" data-overlay>
+  <div class="wrap top__inner">
+    ${brandV2(ctx)}
+    <nav class="nav nav--desktop top__nav" aria-label="Main">${navDesktop(ctx)}</nav>
+    <div class="top__actions">
+      ${lang}
+      <a class="b b--primary b--sm" href="${ctx.href('getinvolved')}">${esc(t.getInvolved)}</a>
+      <details class="top__menu">
+        <summary><span class="visually-hidden">${esc(t.menu)}</span><span class="burger" aria-hidden="true"></span></summary>
+        <nav class="top__panel" aria-label="Main">${navLinks(ctx)}<a href="${ctx.href('getinvolved')}">${esc(t.getInvolved)}</a></nav>
+      </details>
+    </div>
+  </div>
+</header>`;
+}
+
+function footerV2(ctx) {
+  const t = ctx.t.footer;
+  const L = ctx.site.links;
+  const col = (title, links) => `<div class="foot__col"><h2>${esc(title)}</h2><ul>${links.map(([label, href, ext]) => `<li><a href="${esc(href)}"${ext ? ' rel="noopener"' : ''}>${esc(label)}</a></li>`).join('')}</ul></div>`;
+  return `<footer class="foot">
+  <div class="wrap foot__inner">
+    <div class="foot__about">
+      ${brandV2(ctx)}
+      <p>${esc(t.tagline)}</p>
+      <a href="mailto:${esc(ctx.site.email)}">${esc(ctx.site.email)}</a>
+    </div>
+    ${col(t.explore, [[ctx.t.nav.programmes, ctx.href('programmes')], [t.fellowship, ctx.href('fellowship')], [ctx.t.nav.events, ctx.href('events')], [ctx.t.nav.resources, ctx.href('resources')], [ctx.t.nav.writing, ctx.href('writing')], [ctx.t.nav.about, ctx.href('about')]])}
+    ${col(t.connect, [[ctx.t.getInvolved, ctx.href('getinvolved')], [t.contact, ctx.href('contact')], ['Discord', L.discord, 1], ['Instagram', L.instagram, 1], ['LinkedIn', L.linkedin, 1], ['Substack', L.substack, 1]])}
+    ${col(t.legal, [[t.privacy, ctx.href('privacy')], [t.conduct, ctx.href('conduct')]])}
+  </div>
+  <div class="wrap foot__base"><span>© ${new Date(ctx.now).getUTCFullYear()} ${esc(ctx.t.orgName)}</span></div>
+</footer>`;
+}
+
+function layoutV2(ctx, { title, description, body, ogType = 'website', preload = [], scripts = [] }) {
+  const t = ctx.t;
+  const canonical = ctx.site.siteUrl + ctx.alternates[ctx.lang];
+  const desc = description || t.defaultDescription;
+  const htmlLang = ctx.lang === 'pt' ? 'pt-PT' : 'en';
+  return `<!doctype html>
+<html lang="${htmlLang}" class="v2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+${ctx.noindex || ctx.draft ? '<meta name="robots" content="noindex">' : ''}
+${ctx.noindex ? '' : `<link rel="canonical" href="${esc(canonical)}">
+<link rel="alternate" hreflang="en" href="${esc(ctx.site.siteUrl + ctx.alternates.en)}">
+<link rel="alternate" hreflang="pt-PT" href="${esc(ctx.site.siteUrl + ctx.alternates.pt)}">
+<link rel="alternate" hreflang="x-default" href="${esc(ctx.site.siteUrl + ctx.alternates.en)}">`}
+<meta property="og:type" content="${ogType}">
+<meta property="og:site_name" content="${esc(t.siteName)}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${esc(canonical)}">
+${ctx.hasShareImage ? `<meta property="og:image" content="${esc(ctx.site.siteUrl)}/laish-share.png">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">` : ''}
+<meta property="og:locale" content="${ctx.lang === 'pt' ? 'pt_PT' : 'en_GB'}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1410">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+${ctx.hasTouchIcon ? '<link rel="apple-touch-icon" href="/apple-touch-icon.png">' : ''}
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+${preload.map((p) => `<link rel="preload" href="${p}" as="fetch" crossorigin>`).join('\n')}
+<link rel="stylesheet" href="/v2.css?v=${ctx.cssVersionV2}">
+</head>
+<body>
+<a class="skip-link" href="#main">${esc(t.skip)}</a>
+${ctx.draft ? `<div class="draft">${esc(t.draftNotice)}</div>` : ''}
+${headerV2(ctx)}
+<main id="main">
+${body}
+</main>
+${footerV2(ctx)}
+<script>${SCRIPT}</script>
+${scripts.map((s) => `<script src="${s}?v=${ctx.cssVersionV2}" defer></script>`).join('\n')}
 </body>
 </html>
 `;

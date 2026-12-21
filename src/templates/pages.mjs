@@ -9,7 +9,7 @@ import {
 const pad = (n) => String(n).padStart(2, '0');
 
 /** "by Stefan Kujundzic and Bachir Remtula · Fellows, 2026 cohort" (or "LAISH team" when no names). */
-function byline(ctx, post) {
+export function byline(ctx, post) {
   const W = ctx.page('writing');
   const names = (post.authors || []).join(` ${W.and} `);
   const label = post.byline === 'fellows' ? (post.authors.length > 1 ? W.byline.fellows : W.byline.fellow)

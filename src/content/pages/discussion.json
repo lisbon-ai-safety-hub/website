@@ -1,0 +1,213 @@
+{
+  "_note": "Discussion groups page. sessions: past sessions, newest first. Add a new one at the top after each session (the page shows the three newest).",
+  "en": {
+    "title": "Discussion groups · LAISH",
+    "description": "A monthly roundtable in Lisbon on new papers and essays about frontier AI. Free, open to everyone, no expertise needed.",
+    "hero": {
+      "tag": "Programmes · Discussion groups",
+      "title": [
+        "Read the frontier.",
+        "Argue about it together."
+      ],
+      "lede": "",
+      "next": "Next session",
+      "none": "Next session coming soon",
+      "primary": "Sign up on Luma",
+      "secondary": "Past sessions"
+    },
+    "coordinator": {
+      "label": "Coordinated by"
+    },
+    "how": {
+      "label": "How it works",
+      "title": [
+        "No expertise needed."
+      ],
+      "steps": [
+        [
+          "Read it if you can",
+          "We share the reading a few weeks before. Reading it first helps, but you do not have to."
+        ],
+        [
+          "A short recap",
+          "We open with a summary of the argument, so everyone starts in the same place."
+        ],
+        [
+          "Open discussion",
+          "Then we open the floor, with a few questions to start. Sceptical views are welcome."
+        ]
+      ]
+    },
+    "past": {
+      "label": "Past sessions",
+      "title": [
+        "What we have discussed."
+      ],
+      "read": "Read it",
+      "luma": "Event on Luma",
+      "asked": "We asked",
+      "attended": "attended",
+      "by": "by"
+    },
+    "upcoming": {
+      "label": "Coming up",
+      "title": [
+        "Next sessions."
+      ],
+      "tba": "Reading to be announced",
+      "all": "All events"
+    },
+    "sessions": [
+      {
+        "date": "2026-12-14",
+        "title": "Europe 2031",
+        "authors": "Daan Juijn and co-authors",
+        "read": "https://europe2031.ai/",
+        "luma": "https://luma.com/zs1vaqfq",
+        "summary": "A scenario of the next five years if Europe stays on its current path on AI. With about 5% of the world's compute, it ends up dependent on the US and without leverage. An epilogue argues it was avoidable: Europe could have built its own compute and led a coalition of middle powers.",
+        "questions": [
+          "How plausible is the scenario, and which parts feel overstated?",
+          "Could Europe build compute at that scale, and would it be sovereignty if US hyperscalers built it?",
+          "What would a coalition of middle powers around chokepoints like ASML need to work?"
+        ]
+      },
+      {
+        "date": "2026-11-16",
+        "title": "The Intelligence Curse",
+        "authors": "Luke Drago and Rudolf Laine",
+        "read": "https://intelligence-curse.ai/",
+        "luma": "https://luma.com/dov5yama",
+        "summary": "If AI automates most work, states and companies lose their reason to invest in ordinary people, as in the resource curse. The authors propose ways out: harden the world against AI catastrophes, spread AI tools to people, and keep institutions tied to human needs.",
+        "questions": [
+          "Is the resource-curse analogy convincing?",
+          "Are we already seeing it in entry-level hiring?",
+          "What would a good social contract look like if human labour matters less?"
+        ]
+      },
+      {
+        "date": "2026-10-12",
+        "title": "The Race Worth Winning: Middle Powers in the Age of Machine Intelligence",
+        "authors": "Anton Leicht and Dean Ball",
+        "read": "https://www.thefai.org/posts/the-race-worth-winning-middle-powers-in-the-age-of-machine-intelligence",
+        "luma": "https://luma.com/mxwyikx4",
+        "summary": "Most countries were never in the race to build frontier AI. The race still open is adoption: who best brings AI into their government and economy. Middle powers, with strong institutions but no frontier labs, have the most to win or lose.",
+        "questions": [
+          "To compete or to be left behind: where does Europe stand?"
+        ]
+      }
+    ],
+    "cta": {
+      "title": [
+        "Bring a question.",
+        "Bring a friend."
+      ],
+      "text": "Sessions are free, with light refreshments. Sign up on Luma to get the reading and the location.",
+      "primary": "See the next session"
+    }
+  },
+  "pt": {
+    "title": "Grupos de discussão · LAISH",
+    "description": "Uma mesa-redonda mensal em Lisboa sobre novos artigos e ensaios sobre IA de fronteira. Gratuita, aberta a todos, sem necessidade de conhecimentos prévios.",
+    "hero": {
+      "tag": "Programas · Grupos de discussão",
+      "title": [
+        "Lê a fronteira.",
+        "Discute-a connosco."
+      ],
+      "lede": "",
+      "next": "Próxima sessão",
+      "none": "Próxima sessão em breve",
+      "primary": "Inscreve-te no Luma",
+      "secondary": "Sessões anteriores"
+    },
+    "coordinator": {
+      "label": "Coordenado por"
+    },
+    "how": {
+      "label": "Como funciona",
+      "title": [
+        "Não precisas de ser especialista."
+      ],
+      "steps": [
+        [
+          "Lê, se puderes",
+          "Partilhamos a leitura algumas semanas antes. Ajuda lê-la, mas não é obrigatório."
+        ],
+        [
+          "Um resumo curto",
+          "Começamos com um resumo do argumento, para que todos partam do mesmo ponto."
+        ],
+        [
+          "Discussão aberta",
+          "Depois abrimos a conversa, com algumas perguntas para começar. Opiniões céticas são bem-vindas."
+        ]
+      ]
+    },
+    "past": {
+      "label": "Sessões anteriores",
+      "title": [
+        "O que já discutimos."
+      ],
+      "read": "Ler",
+      "luma": "Evento no Luma",
+      "asked": "Perguntámos",
+      "attended": "participantes",
+      "by": "de"
+    },
+    "upcoming": {
+      "label": "Próximas sessões",
+      "title": [
+        "As próximas sessões."
+      ],
+      "tba": "Leitura a anunciar",
+      "all": "Todos os eventos"
+    },
+    "sessions": [
+      {
+        "date": "2026-12-14",
+        "title": "Europe 2031",
+        "authors": "Daan Juijn e coautores",
+        "read": "https://europe2031.ai/",
+        "luma": "https://luma.com/zs1vaqfq",
+        "summary": "Um cenário dos próximos cinco anos se a Europa mantiver o rumo atual na IA. Com cerca de 5% da capacidade de computação mundial, acaba dependente dos EUA e sem margem de manobra. Um epílogo defende que era evitável: a Europa podia ter construído a sua própria computação e liderado uma coligação de potências médias.",
+        "questions": [
+          "Quão plausível é o cenário, e que partes parecem exageradas?",
+          "Conseguiria a Europa construir computação a essa escala, e seria soberania se fossem hyperscalers americanos a construí-la?",
+          "Do que precisaria uma coligação de potências médias em torno de pontos de estrangulamento como a ASML?"
+        ]
+      },
+      {
+        "date": "2026-11-16",
+        "title": "The Intelligence Curse",
+        "authors": "Luke Drago e Rudolf Laine",
+        "read": "https://intelligence-curse.ai/",
+        "luma": "https://luma.com/dov5yama",
+        "summary": "Se a IA automatizar a maior parte do trabalho, Estados e empresas perdem a razão para investir nas pessoas comuns, como na maldição dos recursos. Os autores propõem saídas: proteger o mundo contra catástrofes de IA, pôr ferramentas de IA nas mãos das pessoas e manter as instituições ligadas às necessidades humanas.",
+        "questions": [
+          "A analogia com a maldição dos recursos convence?",
+          "Já o vemos nas contratações para cargos de entrada?",
+          "Como seria um bom contrato social se o trabalho humano contar menos?"
+        ]
+      },
+      {
+        "date": "2026-10-12",
+        "title": "The Race Worth Winning: Middle Powers in the Age of Machine Intelligence",
+        "authors": "Anton Leicht e Dean Ball",
+        "read": "https://www.thefai.org/posts/the-race-worth-winning-middle-powers-in-the-age-of-machine-intelligence",
+        "luma": "https://luma.com/mxwyikx4",
+        "summary": "A maioria dos países nunca esteve na corrida para construir IA de fronteira. A corrida que continua em aberto é a da adoção: quem melhor integra a IA no Estado e na economia. As potências médias, com instituições fortes mas sem laboratórios de fronteira, são as que mais têm a ganhar ou a perder.",
+        "questions": [
+          "Competir ou ficar para trás: onde está a Europa?"
+        ]
+      }
+    ],
+    "cta": {
+      "title": [
+        "Traz uma pergunta.",
+        "Traz um amigo."
+      ],
+      "text": "As sessões são gratuitas, com um pequeno lanche. Inscreve-te no Luma para receberes a leitura e o local.",
+      "primary": "Ver a próxima sessão"
+    }
+  }
+}

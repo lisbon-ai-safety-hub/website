@@ -1,4 +1,4 @@
-Última atualização: [data de lançamento do novo site] (versão anterior: 12 de novembro de 2026)
+Última atualização: 21 de dezembro de 2026 (versão anterior: 12 de novembro de 2026)
 
 # Quem somos
 
@@ -13,7 +13,7 @@ O Lisbon AI Safety Hub (LAISH) é uma iniciativa gerida por voluntários em Lisb
 - No caso de candidaturas ao fellowship, as tuas respostas à candidatura
 - Se subscreveres o nosso Substack, a informação que o Substack partilha com quem publica, incluindo o teu país aproximado
 
-Este site não tem formulários nem usa cookies. [Confirmar: se o Cloudflare Web Analytics estiver ativo, conta visualizações de páginas sem cookies e sem guardar o teu endereço IP.]
+Este site não tem formulários nem usa cookies. Usamos o Cloudflare Web Analytics para contar visualizações de páginas e medir a velocidade do site. Não usa cookies, não guarda o teu endereço IP e não te segue noutros sites.
 
 # Para que os usamos, e com que base legal
 
@@ -32,7 +32,7 @@ Nunca vendemos nem alugamos os teus dados. Usamos estes serviços para gerir a L
 - Discord (comunidade)
 - Notion (planeamento interno)
 - Granola (notas de reuniões)
-- Cloudflare (alojamento do site e encaminhamento de email)
+- Cloudflare (alojamento do site, estatísticas respeitadoras da privacidade e encaminhamento de email)
 
 Alguns destes serviços estão sediados nos Estados Unidos. Para essas transferências, recorremos ao Quadro de Privacidade de Dados UE-EUA ou a cláusulas contratuais-tipo.
 

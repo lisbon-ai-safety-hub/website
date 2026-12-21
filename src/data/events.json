@@ -4,6 +4,125 @@
   "lumaFeed": "https://api.lu.ma/ics/get?entity=calendar&id=cal-1sToq04GlFnjcr4",
   "events": [
     {
+      "id": "2026-09-09-efalzros",
+      "date": "2026-09-09",
+      "time": "20:00",
+      "category": "other",
+      "venue": "Fonte-escultura Infância",
+      "url": "https://luma.com/efalzros",
+      "free": true,
+      "en": {
+        "title": "LAISH Wine & Cheese Night",
+        "summary": ""
+      },
+      "pt": {
+        "title": "Noite de vinho e queijo LAISH",
+        "summary": ""
+      }
+    },
+    {
+      "id": "2026-09-26-w6vuvj1s",
+      "date": "2026-09-26",
+      "time": "15:00",
+      "category": "discussion",
+      "venue": "Jardim Amália Rodrigues",
+      "url": "https://luma.com/w6vuvj1s",
+      "free": true,
+      "en": {
+        "title": "Meet-up and discussion: Are AI agent swarms coming for us?",
+        "summary": ""
+      },
+      "pt": {
+        "title": "Encontro e debate: vêm aí os enxames de agentes de IA?",
+        "summary": ""
+      }
+    },
+    {
+      "id": "2026-10-12-mxwyikx4",
+      "date": "2026-10-12",
+      "time": "19:00-20:30",
+      "category": "discussion",
+      "venue": "Rua Julieta Ferrão 10",
+      "url": "https://luma.com/mxwyikx4",
+      "free": true,
+      "en": {
+        "title": "Discussion group: The Race Worth Winning",
+        "summary": ""
+      },
+      "pt": {
+        "title": "Grupo de discussão: The Race Worth Winning",
+        "summary": ""
+      }
+    },
+    {
+      "id": "2026-10-21-kx2zhtgo",
+      "date": "2026-10-21",
+      "time": "18:00",
+      "category": "lecture",
+      "venue": "Impact Hub Lisbon, Penha de França",
+      "url": "https://luma.com/kx2zhtgo",
+      "free": true,
+      "en": {
+        "title": "AI & Safety: a workshop and fireside conversation",
+        "summary": ""
+      },
+      "pt": {
+        "title": "IA e segurança: um workshop e uma conversa informal",
+        "summary": ""
+      }
+    },
+    {
+      "id": "2026-10-23-xvf603kz",
+      "date": "2026-10-23",
+      "time": "19:00",
+      "category": "screening",
+      "venue": "Good Company Books",
+      "url": "https://luma.com/xvf603kz",
+      "free": true,
+      "en": {
+        "title": "Film screening: The Thinking Game",
+        "summary": ""
+      },
+      "pt": {
+        "title": "Exibição de filme: The Thinking Game",
+        "summary": ""
+      }
+    },
+    {
+      "id": "2026-11-12-lru1uhyd",
+      "date": "2026-11-12",
+      "time": "18:00",
+      "category": "lecture",
+      "venue": "Absent Lisbon",
+      "url": "https://luma.com/lru1uhyd",
+      "free": true,
+      "en": {
+        "title": "Finding the Frontier: How to Work on What's Next",
+        "summary": ""
+      },
+      "pt": {
+        "title": "Finding the Frontier: como trabalhar no que vem a seguir",
+        "summary": ""
+      }
+    },
+    {
+      "id": "2026-11-16-dov5yama",
+      "date": "2026-11-16",
+      "time": "18:00-19:30",
+      "category": "discussion",
+      "venue": "Rua Julieta Ferrão 10",
+      "url": "https://luma.com/dov5yama",
+      "free": true,
+      "en": {
+        "title": "Discussion group: The Intelligence Curse",
+        "summary": ""
+      },
+      "pt": {
+        "title": "Grupo de discussão: The Intelligence Curse",
+        "summary": ""
+      }
+    },
+    {
       "id": "2026-11-24-transitioning-into-ai-safety",
       "date": "2026-11-24",
       "time": "18:00-20:00",
@@ -18,6 +137,23 @@
       "pt": {
         "title": "Palestra convidada: a transição para a segurança da IA",
         "summary": "Alexander Müller (Safe AI Netherlands) e Weronika Zurek (BlueDot) falam sobre como fazer a transição para a segurança da IA e como aproveitar as competências que já tens. Faz parte do fellowship, aberta a todos. Traz as tuas perguntas."
+      }
+    },
+    {
+      "id": "2026-12-03-33ret7by",
+      "date": "2026-12-03",
+      "time": "18:00",
+      "category": "other",
+      "venue": "The Nest by NEAR",
+      "url": "https://luma.com/33ret7by",
+      "free": true,
+      "en": {
+        "title": "AI Future: Battle (with The Nest Lisbon)",
+        "summary": ""
+      },
+      "pt": {
+        "title": "AI Future: Battle (com The Nest Lisbon)",
+        "summary": ""
       }
     },
     {
@@ -55,6 +191,67 @@
       "pt": {
         "title": "Grupo de discussão: Europe 2031",
         "summary": "Uma discussão aberta sobre Europe 2031, de Daan Juijn e coautores: um cenário a cinco anos sobre o que acontece se a Europa mantiver o rumo atual na IA."
+      }
+    },
+    {
+      "id": "2027-01-11-discussion-group",
+      "date": "2027-01-11",
+      "time": "18:00-19:00",
+      "category": "discussion",
+      "venue": {
+        "en": "Location to be announced",
+        "pt": "Local a anunciar"
+      },
+      "url": "https://luma.com/wdro169j",
+      "free": true,
+      "en": {
+        "title": "Discussion group",
+        "summary": "Our monthly discussion group. The reading will be announced on Luma."
+      },
+      "pt": {
+        "title": "Grupo de discussão",
+        "summary": "O nosso grupo de discussão mensal. A leitura será anunciada no Luma."
+      }
+    },
+    {
+      "id": "2027-02-15-discussion-group",
+      "date": "2027-02-15",
+      "time": "18:00-19:00",
+      "category": "discussion",
+      "venue": {
+        "en": "Location to be announced",
+        "pt": "Local a anunciar"
+      },
+      "url": "https://luma.com/9f3rzrhi",
+      "free": true,
+      "en": {
+        "title": "Discussion group",
+        "summary": "Our monthly discussion group. The reading will be announced on Luma."
+      },
+      "pt": {
+        "title": "Grupo de discussão",
+        "summary": "O nosso grupo de discussão mensal. A leitura será anunciada no Luma."
+      }
+    },
+    {
+      "id": "2027-01-29-9tperzmd",
+      "date": "2027-01-29",
+      "endDate": "2027-01-31",
+      "time": "",
+      "category": "other",
+      "venue": {
+        "en": "Applications close 27 January",
+        "pt": "Candidaturas até 27 de janeiro"
+      },
+      "url": "https://luma.com/9tperzmd",
+      "free": true,
+      "en": {
+        "title": "AI Safety Iberia Hackathon",
+        "summary": ""
+      },
+      "pt": {
+        "title": "AI Safety Iberia Hackathon",
+        "summary": ""
       }
     }
   ],

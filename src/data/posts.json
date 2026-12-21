@@ -1,5 +1,6 @@
 {
-  "_note": "Posts from the LAISH Substack, newest first. kind: essay | reflection | newsletter. authors: names as in the Substack byline (empty if none). byline: fellows (written by fellowship participants), team (LAISH team), or unknown. Titles stay in the language they were published in.",
+  "_note": "Posts from the LAISH Substack. New posts are added automatically from the Substack feed when the site builds (see src/lib/substack.mjs); you only need to add a post here to correct how it is shown (kind, authors, byline). kind: essay | reflection | newsletter. authors: names as in the Substack byline (empty if none). byline: fellows (written by fellowship participants), team (LAISH team), or unknown. Titles stay in the language they were published in.",
+  "substackFeed": "https://lisbonaisafetyhub.substack.com/feed",
   "posts": [
     {
       "date": "2026-11-16",
