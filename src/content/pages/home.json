@@ -26,7 +26,7 @@
         {
           "icon": "courses",
           "title": "Fellowship",
-          "status": "Winter 2027 · Applications open",
+          "status": "Winter 2027 · Apply by 25 January",
           "text": "Six weeks in Lisbon, on a technical or a governance track.",
           "href": "fellowship",
           "cta": "About the fellowship"
@@ -120,7 +120,7 @@
         {
           "icon": "courses",
           "title": "Fellowship",
-          "status": "Inverno 2027 · Candidaturas abertas",
+          "status": "Inverno 2027 · Candidaturas até 25 de janeiro",
           "text": "Seis semanas em Lisboa, numa vertente técnica ou de governação.",
           "href": "fellowship",
           "cta": "Sobre o fellowship"

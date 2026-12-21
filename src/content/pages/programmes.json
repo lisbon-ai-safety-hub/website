@@ -15,7 +15,7 @@
       {
         "id": "fellowship",
         "feature": true,
-        "status": "Applications open · Starts Feb 2027",
+        "status": "Apply by 25 Jan · Starts Feb 2027",
         "title": "AI Safety Fellowship, Winter 2027",
         "text": "6 weeks, in person in Lisbon. Technical or governance track, with a weekly lecture and your own project. For people who know the basics of AI safety.",
         "href": "fellowship",
@@ -100,7 +100,7 @@
       {
         "id": "fellowship",
         "feature": true,
-        "status": "Candidaturas abertas · Início em fev. de 2027",
+        "status": "Candidaturas até 25 jan. · Início em fev. de 2027",
         "title": "Fellowship em Segurança da IA, inverno de 2027",
         "text": "6 semanas, presencial em Lisboa. Vertente técnica ou de governação, com uma palestra semanal e o teu próprio projeto. Para quem já conhece o básico da segurança da IA.",
         "href": "fellowship",
