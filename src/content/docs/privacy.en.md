@@ -27,6 +27,7 @@ We never sell or rent your data. We use these services to run LAISH:
 
 - Luma and Meetup (event registration)
 - Airtable (our contact list)
+- Resend (sending emails to our event email list)
 - Substack (newsletter)
 - Google Workspace (email and documents)
 - Discord (community)

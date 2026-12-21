@@ -27,6 +27,7 @@ Nunca vendemos nem alugamos os teus dados. Usamos estes serviços para gerir a L
 
 - Luma e Meetup (inscrições em eventos)
 - Airtable (a nossa lista de contactos)
+- Resend (envio de emails para a nossa lista de email de eventos)
 - Substack (newsletter)
 - Google Workspace (email e documentos)
 - Discord (comunidade)
