@@ -363,7 +363,7 @@ ${ctx.noindex ? '' : `<link rel="alternate" hreflang="en" href="${esc(ctx.site.s
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${esc(canonical)}">
-${ctx.hasShareImage ? `<meta property="og:image" content="${esc(ctx.site.siteUrl)}/laish-share.png">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">` : ''}
+${ctx.hasShareImage ? `<meta property="og:image" content="${esc(ctx.site.siteUrl)}/laish-share-globe.jpg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="${esc(t.orgName)}">` : ''}
 <meta property="og:locale" content="${ctx.lang === 'pt' ? 'pt_PT' : 'en_GB'}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f4f7f4">
@@ -457,7 +457,7 @@ ${ctx.noindex ? '' : `<link rel="canonical" href="${esc(canonical)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${esc(canonical)}">
-${ctx.hasShareImage ? `<meta property="og:image" content="${esc(ctx.site.siteUrl)}/laish-share.png">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">` : ''}
+${ctx.hasShareImage ? `<meta property="og:image" content="${esc(ctx.site.siteUrl)}/laish-share-globe.jpg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:image:alt" content="${esc(t.orgName)}">` : ''}
 <meta property="og:locale" content="${ctx.lang === 'pt' ? 'pt_PT' : 'en_GB'}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b1410">
