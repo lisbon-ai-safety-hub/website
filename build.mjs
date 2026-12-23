@@ -128,7 +128,7 @@ function makeCtx(lang, route) {
     hasWordmark: has('laish-wordmark.svg'),
     hasFont: has('fonts/archivo.woff2'),
     hasTouchIcon: has('apple-touch-icon.png'),
-    hasShareImage: has('laish-share.png'),
+    hasShareImage: has('laish-share-globe.jpg'),
     href: (id) => urlFor(id, lang),
     page: (name) => {
       const c = pages[name]?.[lang];
@@ -224,6 +224,8 @@ write('_redirects', `# Old routes from the Lovable site
 /admin-login  /  301
 /vision  /about/vision  301
 /team  /about#team  301
+# Old share image: apps that saved the old address get the new picture
+/laish-share.png  /laish-share-globe.jpg  301
 # Get involved now leads to Programmes
 /get-involved  /programmes  301
 /pt/get-involved  /pt/programmes  301
