@@ -63,7 +63,7 @@ function quoteCarousel(r) {
   if (!list.length) return '';
   const slides = list.map((q, i) => `<figure class="q" id="quote-${i + 1}" role="group" aria-roledescription="slide" aria-label="${i + 1} / ${list.length}">
       <blockquote class="q__text">${inline(q.text)}</blockquote>
-      <figcaption class="q__by">${q.photo ? `<img src="${esc(q.photo)}" alt="" width="112" height="112" loading="lazy">` : `<span class="q__initials" aria-hidden="true">${esc(initials(q.name || q.by))}</span>`}<span>${inline(q.by)}</span></figcaption>
+      <figcaption class="q__by">${q.photo ? `<img src="${esc(q.photo)}" alt="" width="112" height="112" loading="lazy">` : `<span class="q__initials" aria-hidden="true">${esc(initials(q.name || q.by))}</span>`}<span>${inline(q.by)}${q.linkedin ? `<a class="coord__link q__link" href="${esc(q.linkedin)}" rel="noopener">LinkedIn<span class="visually-hidden">: ${esc(q.name)}</span>${arrow}</a>` : ''}</span></figcaption>
     </figure>`).join('');
   if (list.length === 1) return `<div class="quotes quotes--v2">${slides}</div>`;
   return `<div class="quotes quotes--v2" data-quotes aria-roledescription="carousel">

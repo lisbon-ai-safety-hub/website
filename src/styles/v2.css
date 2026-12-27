@@ -492,6 +492,7 @@ ul, ol { list-style: none; }
 .coord__role { color: var(--sage); margin-top: 4px; font-size: 15px; }
 .coord__link { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; font-size: 14px; color: var(--on-dark-muted); }
 .coord__link:hover { color: #fff; }
+.q__link { position: relative; display: flex; width: fit-content; margin-top: 4px; }
 .coord__link .arw { width: 14px; height: 14px; }
 .sessions { border-top: 1px solid rgba(14, 21, 18, 0.14); }
 .session { display: grid; grid-template-columns: 150px minmax(0, 1fr) 170px; gap: 40px; padding: 40px 0; border-bottom: 1px solid rgba(14, 21, 18, 0.14); }
