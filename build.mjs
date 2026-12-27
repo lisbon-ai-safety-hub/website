@@ -229,6 +229,8 @@ write('_redirects', `# Old routes from the Lovable site
 # Get involved now leads to Programmes
 /get-involved  /programmes  301
 /pt/get-involved  /pt/programmes  301
+# Short link to the Discord server (302, so the invite can change in site.json)
+/discord  ${site.links.discord}  302
 `);
 
 console.log(`Built ${count} pages in ${Date.now() - started} ms → dist/ (date used for events: ${today})`);
